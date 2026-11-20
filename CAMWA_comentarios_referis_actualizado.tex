@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+
+\usepackage[T1]{fontenc}
+
+\usepackage{lmodern}
+
+\usepackage{amsmath,amssymb}
+
+\usepackage{enumitem}
+
+\usepackage{xcolor}
+
+\usepackage{hyperref}
+
+\usepackage[a4paper,margin=2.5cm]{geometry}
+
+\setlength{\parindent}{0pt}
+
+\setlength{\parskip}{4pt}
+
+\newcommand{\resp}[1]{\par\medskip\noindent{\color{blue!50!black}\textbf{Response.} #1}\par\medskip}
+
+\title{Response to the Reviewers\\[2pt]
+
+\large Manuscript ``Analysis and High-Order Splitting Methods for Multi-Beam\\ Interactions in Nematic Liquid Crystals''\\[2pt]
+
+\normalsize Manuscript CAMWA-D-26-01378}
+
+\author{}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Reviewer 1}
+
+\noindent\textit{Source: ``Review report for CAMWA-D-26-01378''.}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=0.5em]
+
+\item In accordance with common journal formatting requirements, the abstract of the paper should be merged into a single paragraph.
+
+\resp{}
+
+\item The high-order extrapolated splitting approach used in this manuscript has already been analyzed within a general framework for irreversible semigroup problems in Ref. [9]. The present numerical contribution appears mainly to consist of adapting that framework to the nonlocal liquid-crystal model. The authors should clearly distinguish the existing general theory from the genuinely new contributions of this work, identify the mathematical or computational difficulties specific to the nonlocal model, and provide a more comprehensive comparison with recent high-order methods for nonlocal nonlinear Schr\"odinger equations, gradient flows, and ground-state computations.
+
+\resp{}
+
+\item Proposition 3.1 establishes existence for $P>P_0$ and nonexistence for $P<P_0$, but it does not address the critical case $P=P_0$. Therefore, the statements in the abstract and conclusion claiming that the gap between the existence and nonexistence regimes has been removed, or that a complete threshold characterization has been obtained, appear too strong. The authors should determine whether the infimum is attained at the critical power. If this cannot be established, the critical case should be explicitly identified as an open issue and the corresponding claims should be moderated.
+
+\resp{}
+
+\item In Eq.~(20), the authors define $w(t)=\sum_{j=1}^{N}\gamma_j|v_j(t)|^2$, but the integral term is written as the convolution of the heat kernel with $|w(t)|^2$. According to Eq.~(19b), the correct source term should be $w(t)$, not $|w(t)|^2$. This discrepancy also affects Eq.~(21) and the subsequent local Lipschitz estimates. The formula should be corrected, and the well-posedness arguments in Propositions 3.2 and 3.3 should be carefully rechecked.
+
+\resp{}
+
+\item Table 3 compares execution times of schemes of different orders using the same time step, but does not report their corresponding errors. Consequently, the experiment only measures how cost changes with order; it does not demonstrate a superior accuracy-cost balance or show that higher-order methods permit larger time steps. The authors should provide error-versus-CPU-time curves and compare the methods at equal target accuracy. The number of subflow evaluations, number of parallel workers, number of timing repetitions, and timing variability should also be reported.
+
+\resp{}
+
+\item The manuscript repeatedly states that system (19) converges to a stationary solution or computes a ground state. However, Proposition 3.2 establishes only global well-posedness, conservation of power, and monotonic decay of the energy. Energy monotonicity alone does not imply convergence of the full trajectory to a single stationary point. The authors should either prove long-time convergence, for example by establishing precompactness, characterizing the omega-limit set, and applying a \L{}ojasiewicz--Simon argument, or weaken the claim to a numerical search for possible stationary states. In the latter case, the decay of the stationary residual should be reported numerically.
+
+\resp{}
+
+\item The original problem is posed on $\mathbb{R}^2$, whereas the computations truncate it to a bounded domain with homogeneous Dirichlet boundary conditions. The influence of the domain radius $r$ is not quantified, and no genuine spatial-convergence test is provided.
+
+\resp{}
+
+\item Reproducibility and internal consistency should be substantially improved. The authors should provide complete algorithmic pseudocode, including the extrapolation coefficients for arbitrary order, the sequence of subflow evaluations, the parallelization strategy, the stopping criterion for stationary-state computations, and the definition of the stationary residual. Several experiments omit essential parameters such as the time step, domain size, and the constant $c$ in $\hat{\varphi}_0=c|v_0|$.
+
+\resp{}
+
+\item The perfectly symmetric initial condition in Fig. 2 undergoes symmetry breaking. Attributing this directly to physical instability is insufficient, since the breakup may be triggered by round-off errors, Cartesian-grid anisotropy, boundary truncation, or aliasing. The authors should introduce controlled asymmetric perturbations, measure their growth rates, and perform sensitivity studies with respect to spatial resolution, time step, and domain size.
+
+\resp{}
+
+\item Should the computational results be supported by comparisons with physical experiments?
+
+\resp{}
+
+\end{enumerate}
+
+\clearpage
+
+\section*{Reviewer 2}
+
+\subsection*{General comments (additional)}
+\noindent\textit{Source: ``CAMWA\_answer.pdf'', General comments from Reviewer 2.}
+
+\begin{enumerate}[label=\arabic*.,start=0,leftmargin=*,itemsep=0.5em]
+
+\item The manuscript studies a coupled nonlinear Schr\"odinger-elliptic system arising in the modeling of interacting laser beams in nematic liquid crystals. It extends analytical results for stationary solutions from the single-beam case to multiple interacting beams and proposes high-order time-splitting methods combined with spectral discretization. The topic is relevant and the contributions are potentially valuable. However, the manuscript is currently too long, and the abstract is excessively detailed. The main required revision is substantial condensation and tightening of the presentation.
+
+\resp{}
+
+\item The abstract reads more like an extended summary than a concise abstract. It contains too much background, motivation, and general description. Please shorten it to approximately 150--200 words. The abstract should state the problem, the main analytical contributions, the numerical method, and the key findings. Remove repetitive statements and general claims that are not essential.
+
+\resp{}
+
+\item The paper is significantly longer than necessary. Please reduce the overall length, ideally by 20--30 percent. Many sections contain standard preliminaries, well-known results, and detailed derivations that can be shortened, summarized, or moved to an appendix. The main focus should be on the novel contributions.
+
+\resp{}
+
+\item Section 2 contains extensive standard material on inequalities, radial and vortex functions, and discrete sine transforms. Much of this material is classical and not specific to the present problem. Please condense this section, keep only what is directly used later, and move standard definitions or inequalities to an appendix or simply cite them.
+
+\resp{}
+
+\end{enumerate}
+
+\subsection*{Comments/Questions (other report)}
+\noindent\textit{Source: ``Report\_\_CAMWA\_D\_26\_01378'', dated September 3, 2026.}
+
+\begin{enumerate}[label=(\arabic*),leftmargin=*,itemsep=0.5em]
+
+\item I'm not sure about the equality in Sect.~2.1:
+ \[
+ ab=\min_{t>0}\left(\frac{t^{p_1}a^{p_1}}{p_1}+\frac{t^{-p_2}b^{p_2}}{p_2}\right).
+ \]
+ Please check it, and add a reference.
+
+\resp{}
+
+\item I think it should be $K(\frac{\nu t}{2})$ instead of $K(\nu t)$ in (20) and hence other places as the coefficient appearing with $\Delta$ in (19b) is $\frac{\nu}{2}$. Please check it with your notations, and correct accordingly.
+
+\resp{}
+
+\item In Proposition 3.1, the authors didn't discuss the case of $P=P_0$. It is suggested to include this or add a remark why it's not included. Furthermore, the authors claim that they characterize the threshold $P_0$, however a dependence on the given coefficients isn't established.
+
+\resp{}
+
+\item p.~6: $V_{n_1}V_{n_2}=V_{n_1+n_2}$ -- is it $u\in V_{n_1}$, $v\in V_{n_2}$, then $uv\in V_{n_1+n_2}$, and other way also? I think an equality of the spaces under a product operation has not been defined and is not generally true in that sense. If so, replace it by an inclusion statement and define the product notation explicitly.
+
+\resp{}
+
+\item The abstract explicitly says that convergence of the schemes was ``previously established in a general framework.'' That is fine, but then the paper's novelty should be made explicit: What exactly is new here?
+
+\resp{}
+
+\item Please read the entire manuscript very carefully as there are many typos and inconsistencies with notations.
+
+\resp{}
+
+\end{enumerate}
+
+\subsection*{Minor Comments/Questions}
+
+\begin{enumerate}[label=(\arabic*),leftmargin=*,itemsep=0.3em]
+
+\item p.~1: in title correct the country, `Agentina' to `Argentina' inn three places.
+
+\resp{}
+
+\item p.~1: Correct `Departamento de Matematica' to `Departamento de Matem\'atica' and `Instituto de Calculo' to `Instituto de C\'alculo'.
+
+\resp{}
+
+\item p.~2: the authors should use MSC 2020 instead of 2008 MSC.
+
+\resp{}
+
+\item p.~6, please define or state -- what is $SO(2)$.
+
+\resp{}
+
+\item p.~15, line 2: Change `reescaling' to `rescaling'.
+
+\resp{}
+
+\item p.~15, lines 9--10: Change `Gagliardo Niremberg's' to `Gagliardo-Nirenberg' (it's `n' not `m'), `Young Inequality' to `Young's inequality'.
+
+\resp{}
+
+\item p.~19: the sentence `\ldots{} is locally Lipschitz continuous application' seems to be awkward. Correct it.
+
+\resp{}
+
+\item p.~22: Change `a (maybe local) minimum' to `a (possibly local) minimum'.
+
+\resp{}
+
+\item p.~26, line 3: I think $M$ should be replaced by $N$ as it denotes the number of beams, see (1).
+
+\resp{}
+
+\item Throughout the manuscript, the authors frequently use `from where we obtain\ldots'. Much more natural is `hence,' `which yields,' `therefore,' `so that', etc.
+
+\resp{}
+
+\item p.~33: what does `the radius of the solution stabilizes\ldots' mean?
+
+\resp{}
+
+\item p.~38: `\ldots this work are formulated in a general spatial dimension $N$', $N$ is used to denote the number of beams in p.~2.
+
+\resp{}
+
+\item Please maintain the uniformness in the references. In some references, titles are emphasized and in some cases not.
+
+\resp{}
+
+\end{enumerate}
+
+\section*{Reviewer 3}
+
+\noindent\textit{Source: ``Comments on CMA2026a''.}
+
+I have not carefully read every paragraph, but at least the following points require revision by the authors.
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=0.5em]
+
+\item Some parts of the paper are rather verbose and need to be further condensed. For example, the Abstract; the Introduction section (p.~5, from ``The structure of this paper is as follows:'' through the comparison of execution times for different temporal orders); and the Conclusions. The structure and language of the above sections can be condensed and optimized.
+
+\resp{}
+
+\item Some important conclusions or well-known mathematical formulas should be supported with references, so that readers can understand the origin of these conclusions.
+ \par\smallskip\textbf{Page 6:} Section~2.1, Young's inequality, including the displayed identity
+ \[
+ ab=\min_{t>0}\left(\frac{t^{p_1}a^{p_1}}{p_1}+\frac{t^{-p_2}b^{p_2}}{p_2}\right).
+ \]
+ The annotated comment reads: ``Give the reference.''
+ \par\smallskip\textbf{Page 7:} Section~2.3, Gagliardo--Nirenberg inequalities, including the inequality and the derivation of Ladyzhenskaya's inequality. The annotated comment reads: ``G-N inequalities is classic, show the references.''
+ \par\smallskip The time variable is denoted by $z$ on page~9, while in another formula it is denoted by $t$ in the section on page~17.
+
+\resp{}
+
+\item Some notations are used in a somewhat inconsistent manner, and the authors are advised to check them.
+ \par\smallskip\textbf{Page 6:} In the statement ``If $g\in SO(2)$ is a rotation by angle $\theta$, then $u(gr)=e^{in\theta}u(r)$'', the displayed relation is annotated with ``Please check it.''
+ \par\smallskip\textbf{Page 12:} In Section~3.2 (Stationary Problem), the phrase ``solutions $(v,\varphi)$ of the stationary problem'' is annotated with ``Please check if it is OK.
+
+\resp{}
+
+\item The formatting of the references also needs to be unified according to the journal's requirements.
+
+\resp{}
+
+\end{enumerate}
+
+\end{document}
