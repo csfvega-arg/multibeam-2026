@@ -109,6 +109,13 @@ Este archivo resume el trabajo hecho en conversaciones anteriores. Las respuesta
   - el modelo no local trae dificultades propias;
   - cada subproblema se resuelve exactamente en tiempo.
 - **Párrafo de estructura:** queda la versión corta de las autoras, no la propuesta en azul.
+- **$\delta$ se deja como está.** Es el paso de la grilla (Sección 2.2) y también el parámetro del Lema 3.1, donde además se usa dos veces.
+- **$V_n$ con $n<0$:** se deja la definición $(x+\mathbf iy)^n\check u(r)$. Se agregó un comentario: la parte radial puede compensar la singularidad.
+- **Notación de la Sección 3.4:**
+  - perfil radial: $\check u$ (antes $u^*$, que chocaba con el reordenamiento $v^*$ de la Proposición 3.1);
+  - ángulo de rotación: $\alpha$ (antes $\theta$, que chocaba con $\theta=\pi/(2R)$ de la DST). Las fases $\theta_j$ quedan igual;
+  - grupo de rotaciones: `\mathrm{SO}(2)` (antes `\mathbb{SO}(2)`).
+- **Lie–Trotter y Strang:** se citan con `Yoshida1990`, que describe ambos métodos.
 
 ---
 
@@ -152,8 +159,30 @@ Este archivo resume el trabajo hecho en conversaciones anteriores. Las respuesta
 
 - **Introducción (línea 137):** párrafo sobre la novedad numérica.
 - **Después de la prueba de la Proposición 3.1 (línea ~373):** el caso $P=P_0$ queda abierto.
-- **Conclusiones (línea ~1152):** se mantiene "we remove the gap" y se agrega que los regímenes quedan separados por un único $P_0$ y que solo el caso crítico sigue abierto. Se quitó "complete description".
+- **Conclusiones (línea ~1151):** se mantiene "we remove the gap" y se agrega que los regímenes quedan separados por un único $P_0$ y que solo el caso crítico sigue abierto. Se quitó "complete description".
 - **Carta:** respuestas al Reviewer 1, ítem 3, y al Reviewer 2, ítem (3).
+
+### Revisión de las Secciones 2 y 3 (20/11/2026, en azul)
+
+Se leyeron completas contra los pedidos de los referís y se verificaron todas las cuentas. Largo: la Sección 2 pasó de 1578 a 485 palabras y la 3, de 4107 a 2882.
+
+- **Línea 193:** se cita `Yoshida1990` para Lie–Trotter y Strang.
+- **Teorema 3.1 (línea 249):** se borró la segunda cita de (2) (borrado, no se ve en azul).
+- **Inglés:**
+  - "an estimate for $\mathcal B$" (línea 283);
+  - "We now prove" (línea 353);
+  - "by Hölder's inequality and since" (línea 365).
+- **Prueba de la Proposición 3.2:** se descomentó la versión precisa del argumento local (Lipschitz de $H^1$ en $L^2$, efecto regularizante, punto fijo como en Cazenave, regularidad parabólica). La versión vaga anterior quedó comentada.
+- **Observación 3.2(b), residuo estacionario:** se definió como $\mathcal R(t)=(\|\partial_tv\|^2+\|\partial_t\varphi\|^2)^{1/2}$, la norma del lado derecho del flujo.
+- **Observación 3.2(c):**
+  - $\mathcal P(v_0)\le P$ pasa a ser hipótesis explícita; se quitó "considering a rescale";
+  - se agregó que en los cálculos numéricos se usan datos iniciales que la cumplen.
+- **Sección 3.4:**
+  - se borró el marcador `seguir desde aca` (borrado, no se ve en azul);
+  - se agregó el comentario sobre $n<0$;
+  - cambios de notación ($\check u$, $\alpha$, `\mathrm{SO}(2)`), con cada símbolo marcado en azul.
+- **`references.bib`:** `Britanak2007` pasó a ser `@book` con el título completo (*Discrete Cosine and Sine Transforms: General Properties, Fast Algorithms and Integer Approximations*, Academic Press, 2007, ISBN 978-0-12-373624-6).
+- **Para la carta:** la afirmación $V_{n_1}V_{n_2}=V_{n_1+n_2}$ (Reviewer 2, A.4) se eliminó del texto; decirlo en la respuesta.
 
 ---
 
@@ -172,32 +201,17 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
    - Hansen y Ostermann, BIT (2009);
    - Castella, Chartier, Descombes y Vilmart, BIT (2009).
 3. **Afiliaciones** (M1, M2): están comentadas y el PDF muestra "1,1" sin direcciones. Hay que descomentarlas. En las líneas 33–80 queda además un frontmatter viejo comentado que conviene borrar.
-4. **Sección 2:**
-   - citar Lie–Trotter y Strang (línea 193);
-   - la entrada bibliográfica de Britanak2007 figura como "Preface, pages ix–x" y está mal.
-5. **Teorema 3.1** (línea ~249): se cita (2) dos veces seguidas en la prueba.
-6. **Lema 3.1** (líneas ~300–306): $\delta$ se usa a la vez para el enunciado y para el $\varepsilon$ de Young. Hay que separarlos.
-7. **Prueba de la Proposición 3.2** (línea ~556):
-   - el argumento de Lipschitz es vago;
-   - "locally well-posed in $C^\infty((0,\infty),H^\infty)$" es impreciso;
-   - el texto correcto ya está comentado justo arriba (líneas ~550–553): alcanza con reemplazar uno por otro.
-8. **Observación 3.2(c)** (línea ~601): el argumento es correcto **si** $\mathcal P(v_0)\le P$. Lo que no se sostiene es "considering a rescale". Hay dos opciones:
-   - poner $\mathcal P(v_0)\le P$ como hipótesis explícita;
-   - o usar la identidad sin restricción, que es una alternativa rigurosa:
-   $$\tfrac{d}{dt}\mathcal J=-\|\partial_tv\|^2-\|\partial_t\varphi\|^2+\tfrac{2}{P}\mathcal E^2\big(\tfrac{\mathcal P(v)}{P}-1\big).$$
-9. **Línea 637:** borrar `\textcolor{blue}{seguir desde aca}`.
-10. **Vórtices con $n<0$:** $(x+\mathbf i y)^n$ es singular en el origen. Hay que usar $(x-\mathbf i y)^{|n|}$ o restringir a $n\ge0$.
-11. **Coeficientes iguales:** con $\sigma_j=\sigma$ y $\gamma_j=\gamma$, el problema variacional se reduce a un haz, porque $\rho=(\sum|v_j|^2)^{1/2}$ cumple $|\nabla\rho|^2\le\sum|\nabla v_j|^2$. Falta decidir si se incluye. Propuesta:
+4. **Coeficientes iguales:** con $\sigma_j=\sigma$ y $\gamma_j=\gamma$, el problema variacional se reduce a un haz, porque $\rho=(\sum|v_j|^2)^{1/2}$ cumple $|\nabla\rho|^2\le\sum|\nabla v_j|^2$. Falta decidir si se incluye. Propuesta:
     $$\frac{\sigma_{\min}q}{\gamma_{\max}^2}P_0^{(1)*}\le P_0\le qP_0^{(1)*}\min_j\frac{\sigma_j}{\gamma_j^2}.$$
-12. **Citas a verificar:**
+5. **Citas a verificar:**
     - Lieb–Loss: Teorema 4.2, Sección 3.3, Teorema 3.4, Teorema 6.17 y Lema 7.17;
-    - Cazenave: Proposición 1.7.1 (Strauss).
-13. **Observación 3.2(b)** promete que "convergence is assessed numerically in Section 5": la Sección 5 tiene que mostrar el residuo.
+    - Cazenave: Proposición 1.7.1 (Strauss) y Capítulos 4 y 5 (argumento local de la Proposición 3.2).
+6. **Observación 3.2(b)** promete que "convergence is assessed numerically in Section 5": la Sección 5 tiene que mostrar el residuo (ver Sección 5).
 
 ### Sección 4
 
-- **Línea ~698:** "for $m=1,\dots,M$" debe usar $N$ (M9).
-- **Error de signo (línea ~737):** en la solución lineal para $\varphi$ aparece $e^{+\frac12\nu\theta^2(\lambda^2+\mu^2)t}$; debe ser $e^{-\dots}$. Además sobra el índice $j$ en $\widehat\varphi_{j;\lambda,\mu}$.
+- **Línea ~697:** "for $m=1,\dots,M$" debe usar $N$ (M9).
+- **Error de signo (línea ~736):** en la solución lineal para $\varphi$ aparece $e^{+\frac12\nu\theta^2(\lambda^2+\mu^2)t}$; debe ser $e^{-\dots}$. Además sobra el índice $j$ en $\widehat\varphi_{j;\lambda,\mu}$.
 - **Explosión en B1:** las fórmulas exactas explotan cuando el denominador se anula. En el caso $\epsilon=0$ hace falta $h<1/(2\max\varphi)$, y en el caso trigonométrico pasa siempre en tiempo finito. Hay que dar la restricción sobre el paso; es parte de lo que pide el Reviewer 2 sobre estabilidad.
 - **Supuesto $\gamma_j=\gamma$:** choca con la teoría general de la Sección 3. Además, la solución exacta de B1 depende de él. El método solo se describe para una restricción; falta la versión multifase con $\mathcal E_j/P_j$.
 - **Pseudocódigo** (Reviewer 1, punto 8): faltan
@@ -208,6 +222,9 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
 
 ### Sección 5 (requiere cálculos nuevos)
 
+- **Pedido de la autora, chequear al llegar a la Sección 5:**
+  - que el residuo reportado sea **exactamente** el definido en la Observación 3.2(b): $\mathcal R(t)=(\|\partial_tv\|^2+\|\partial_t\varphi\|^2)^{1/2}$, la norma del lado derecho de (grad\_desc);
+  - que los datos iniciales de los cálculos estacionarios cumplan $\mathcal P(v_0)\le P$, como afirma la Observación 3.2(c).
 - **Residuo estacionario** (Reviewer 1, punto 6; lo promete la Observación 3.2(b)).
 - **Convergencia espacial y efecto de $R$** (Reviewer 1, punto 7; recomendación del Reviewer 2). El Cuadro 1 compara contra una referencia con el mismo $L$, así que mide solo error temporal. Además, la referencia con $h=0.01$ está demasiado cerca del $h$ más chico (0.02). "$T=5$ s" lleva unidades cuando $z$ es adimensional.
 - **Cuadro 3:** todas las corridas usan $h=0.01$. Hacen falta:
@@ -224,19 +241,19 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
 - **Parámetros faltantes:** $h$, $R$, $L$, $c$ y el orden del esquema, en 5.1, en el ejemplo de dos haces y en 5.2.
 - **5.2:**
   - "radius stabilizes" (M11);
-  - la última frase quedó incompleta (línea ~993, "If we consider the initial data $\tilde v_0$…"). La idea es comparar $\mathcal J$ del vórtice con el de un dato radial de igual potencia: hay que correr ese caso y terminar la frase;
+  - la última frase quedó incompleta (línea ~992, "If we consider the initial data $\tilde v_0$…"). La idea es comparar $\mathcal J$ del vórtice con el de un dato radial de igual potencia: hay que correr ese caso y terminar la frase;
   - "not the solution of the variational problem" se justifica con la Proposición 3.1(ii): los minimizadores son radiales.
 - **Detalles:**
-  - carácter mal codificado en "Intel" (línea ~1006);
-  - en la línea ~958 debe ser `\ref`, no `\eqref`.
+  - carácter mal codificado en "Intel" (línea ~1005);
+  - en la línea ~957 debe ser `\ref`, no `\eqref`.
 
 ### Sección 6
 
-- **Línea ~1151:** `\cite{Borgna2014}` para el caso $N=1$ debe ser `Panayotaros2014`.
+- **Línea ~1150:** `\cite{Borgna2014}` para el caso $N=1$ debe ser `Panayotaros2014`.
 - **Condensar** (Reviewer 3, punto 1): tiene ~590 palabras; se puede llevar a unas 250.
 - **"ground state":** aparece dos veces; evitarlo (Reviewer 1, punto 6).
 - **"fourth-order":** los esquemas son de orden arbitrario.
-- **"general spatial dimension $N$"** (línea ~1173):
+- **"general spatial dimension $N$"** (línea ~1172):
   - es falso: el análisis es en $\mathbb R^2$ (Ladyzhenskaya es propia de 2D);
   - choca con $N$ = número de haces (M12);
   - hay que reescribir ese párrafo.

@@ -190,7 +190,7 @@ For these properties we refer to \cite{Britanak2007}, and to \cite{Strang1999, K
 \subsection{Time splitting methods}
 \label{sec: TSM}
 
-Time splitting methods (TSM) approximate a solution of $u_{z} = A(u) + B(u)$ by composing the flows $S_{A}$ and $S_{B}$ of the subproblems $u_{z} = A(u)$ and $u_{z} = B(u)$; classical examples are the first-order Lie--Trotter and the second-order Strang schemes.
+Time splitting methods (TSM) approximate a solution of $u_{z} = A(u) + B(u)$ by composing the flows $S_{A}$ and $S_{B}$ of the subproblems $u_{z} = A(u)$ and $u_{z} = B(u)$; classical examples are the first-order Lie--Trotter and the second-order Strang schemes{\color{blue}~\cite{Yoshida1990}}.
 Higher-order compositions \cite{Ruth1983, Neri1987, Yoshida1990} require a number of substeps that grows exponentially with the order and, for orders greater than two, necessarily include negative substeps \cite{Goldman1996}, which is not admissible for irreversible problems such as the gradient flow considered in \Cref{sec: framework}.
 Extrapolation methods based on Lie--Trotter-type integrators avoid this drawback: they combine, with suitable weights, Lie--Trotter approximations computed with different numbers of positive substeps.
 A fourth-order example is shown in \Cref{fig: fourth_order}. Since the combined approximations are independent, they can be computed in parallel.
@@ -246,7 +246,7 @@ Global existence follows from an a priori bound in $H^{1}$. Indeed, by Young's c
 \le \|G_{\nu,q}\| \, \|w(u)\|_{L^{1}} \, \|w(u)\|
 \le C \mathcal{P}(u)^{3/2} \sum_{j=1}^{N} \|\nabla u_{j}\|,
 \end{align*}
-since $\|w(u)\|_{L^{1}} \le C\mathcal{P}(u)$ and $\|w(u)\| \le C \sum_{j} \|u_{j}\|_{L^{4}}^{2} \le C \mathcal{P}(u)^{1/2} \sum_{j} \|\nabla u_{j}\|$ where we have used  \eqref{eq: Ladyzhenskaya} .
+since $\|w(u)\|_{L^{1}} \le C\mathcal{P}(u)$ and $\|w(u)\| \le C \sum_{j} \|u_{j}\|_{L^{4}}^{2} \le C \mathcal{P}(u)^{1/2} \sum_{j} \|\nabla u_{j}\|$.
 Hence, by \eqref{eq: hamiltonian} and the conservation laws,
 $$\frac{1}{4}\min_{j}\sigma_{j} \sum_{j} \|\nabla u_{j}(z)\|^{2} \le \mathcal{H}(u_{0}) + C \mathcal{P}(u_{0})^{3/2} \sum_{j} \|\nabla u_{j}(z)\|,$$
 which, by Young's inequality \cite[Appendix B.2]{Evans2010}, bounds $\|u(z)\|_{H^{1}}$ in terms of $\mathcal{P}(u_{0})$ and $\mathcal{H}(u_{0})$ only.
@@ -280,7 +280,7 @@ We also write $\mathcal{J} = \mathcal{E} + \mathcal{I}$, with $\mathcal{E}(v,\va
 \label{eq: problema_minimizacion}
 I_{P} = \inf\left\{\mathcal{J}(v, \varphi) : (v, \varphi) \in S_{P}\right\}.
 \end{align}
-We begin with an estimation of $\mathcal{B}$,  necessary to prove \Cref{pr: ground_state}.
+We begin with {\color{blue}an estimate for} $\mathcal{B}$, necessary to prove \Cref{pr: ground_state}.
 \begin{lemma}
 \label{le: phi_w}
 For every $\delta > 0$ there exists $C_{\delta} > 0$ such that, for all $(v,\varphi) \in H^{1}(\mathbb{R}^{2},\mathbb{C}^{N}) \times H^{1}(\mathbb{R}^{2},\mathbb{R})$,
@@ -350,7 +350,7 @@ In what follows we prove that there exists $P$ such that $I_P<0$. Let $\psi \in 
 \end{align*}
 If $\alpha$ is chosen so that the last parenthesis is negative, then $\mathcal{J}(v,\varphi) < 0$ for $\lambda$ small enough, so $I_{P} < 0$ for some $P > 0$.
 
-Following we prove that there exists a threshold $P_{0}$. We define $P_{0} = \inf\{P > 0 : I_{P} < 0\}$, so that $\tilde{P} \le P_{0} < \infty$.
+{\color{blue}We now prove} that there exists a threshold $P_{0}$. We define $P_{0} = \inf\{P > 0 : I_{P} < 0\}$, so that $\tilde{P} \le P_{0} < \infty$.
 If $P > P_{0}$, there is $P' < P$ with $I_{P'} < 0$, and \Cref{le: lema_para_prop} gives $I_{P} < 0$.
 If $P < P_{0}$, since $I_P\le 0$ we have $I_P=0$. Moreover if $\mathcal{J}(v,\varphi) \le 0$ for some $(v,\varphi) \in S_{P}$, \Cref{le: lema_para_prop} gives $I_{P'} < 0$ for $P < P' < P_{0}$, which is impossible; this proves (i).
 If $\mathcal{J}(v,\varphi) < 0$ for some $(v,\varphi) \in S_{P_{0}}$, then by continuity $\mathcal{J}(\lambda v,\lambda\varphi) < 0$ for some $\lambda < 1$, with $(\lambda v,\lambda\varphi) \in S_{\lambda^{2}P_{0}}$, contradicting (i); hence $I_{P_{0}} = 0$.
@@ -362,7 +362,7 @@ $\int \varphi|v_{j}|^{2} \le \int \varphi^{*}(v_{j}^{*})^{2}$ \cite[Theorem 3.4]
 so we may take a minimizing sequence $(v_{n},\varphi_{n}) \in S_{P}$ of nonnegative, radial, nonincreasing functions.
 By \Cref{le: phi_w} it is bounded in $H^{1}$, so, up to a subsequence, it converges weakly in $H^{1}$ to some radial $(v,\varphi)$, and strongly in $L^{3}$, by the compactness of
 $H^{1}_{\rm rad}(\mathbb{R}^{2}) \hookrightarrow L^{p}(\mathbb{R}^{2})$, $2 < p < \infty$ (see e.g. \cite[Proposition 1.7.1]{Cazenave2003}).
-Hence from H\"older inequality and using that $|v_n|^2 \to |v|^2$ in $L^{3/2}$  we obtain $\mathcal{B}(v_{n},\varphi_{n}) \to \mathcal{B}(v,\varphi)$ and, by weak lower semicontinuity of $\mathcal{Q}$, $\mathcal{J}(v,\varphi) \le I_{P} < 0$.
+Hence, {\color{blue}by H\"older's inequality and since} $|v_n|^2 \to |v|^2$ in $L^{3/2}$, we obtain $\mathcal{B}(v_{n},\varphi_{n}) \to \mathcal{B}(v,\varphi)$ and, by weak lower semicontinuity of $\mathcal{Q}$, $\mathcal{J}(v,\varphi) \le I_{P} < 0$.
 In particular $v \neq 0$, $\mathcal{E}(v,\varphi) \le \mathcal{J}(v,\varphi) < 0$ and $0 < \mathcal{P}(v) \le P$. Let $\lambda^{2} = P/\mathcal{P}(v) \ge 1$. Then $(\lambda v,\varphi) \in S_{P}$ and
 \begin{align*}
 I_{P} \le \mathcal{J}(\lambda v,\varphi) = \mathcal{J}(v,\varphi) + (\lambda^{2}-1)\,\mathcal{E}(v,\varphi) \le \mathcal{J}(v,\varphi) \le I_{P},
@@ -547,13 +547,13 @@ Since $\|w\|_{L^{1}} + \|\nabla w\|_{L^{1}} \le C\|v\|_{H^{1}}^{2}$, Young's con
 \end{align*}
 The same estimate applied to $w - \tilde{w} = \sum_{j}\gamma_{j}\big(\bar{v}_{j}(v_{j} - \tilde{v}_{j}) + (\bar{v}_{j} - \bar{\tilde{v}}_{j})\tilde{v}_{j}\big)$ shows that the map
 $v \mapsto \varphi$, from $C([0,T],H^{1}(\mathbb{R}^{2},\mathbb{C}^{N}))$ into $C([0,T],H^{1}(\mathbb{R}^{2}))$, is locally Lipschitz.
-%Since $H^{1}(\mathbb{R}^{2}) \hookrightarrow L^{4}(\mathbb{R}^{2})$, the nonlinear terms $2\gamma_{j}\varphi v_{j} + P^{-1}\mathcal{E}(v,\varphi)v_{j}$ in \eqref{eq: grad_desc_u}
-%are then locally Lipschitz from $C([0,T],H^{1})$ into $C([0,T],L^{2})$. Together with the smoothing estimate $\|e^{t\Delta}f\|_{H^{1}} \le C(1 + t^{-1/2})\|f\|$,
-%a fixed-point argument as in Chapters 4 and 5 of \cite{Cazenave2003} gives a unique local solution in $C([0,T],H^{1})$, with $T$ depending on $\|v_{0}\|_{H^{1}} + \|\varphi_{0}\|_{H^{1}}$,
-%which is smooth for $t > 0$ by parabolic regularity.
+{\color{blue}Since $H^{1}(\mathbb{R}^{2}) \hookrightarrow L^{4}(\mathbb{R}^{2})$ by \eqref{eq: Ladyzhenskaya}, the nonlinear terms $2\gamma_{j}\varphi v_{j} + P^{-1}\mathcal{E}(v,\varphi)v_{j}$ in \eqref{eq: grad_desc_u}
+are then locally Lipschitz from $C([0,T],H^{1})$ into $C([0,T],L^{2})$. Together with the smoothing estimate $\|e^{t\Delta}f\|_{H^{1}} \le C(1 + t^{-1/2})\|f\|$,
+a fixed-point argument as in Chapters 4 and 5 of \cite{Cazenave2003} gives a unique local solution in $C([0,T],H^{1})$, with $T$ depending on $\|v_{0}\|_{H^{1}} + \|\varphi_{0}\|_{H^{1}}$,
+which is smooth for $t > 0$ by parabolic regularity.}
 
-From \eqref{eq: Ladyzhenskaya}, the nonlinear terms $2\gamma_{j}\varphi v_{j} + P^{-1}\mathcal{E}(v,\varphi)v_{j}$ in \eqref{eq: grad_desc_u} are also locally Lipschitz continuous.
-The arguments presented in Chapters 4 and 5 of \cite{Cazenave2003} show that the problem is locally well-posed in $C^{\infty}((0,\infty), H^{\infty}(\mathbb{R}^{2},\mathbb{C}^{N}) \times H^{\infty}(\mathbb{R}^{2}))$.
+%From \eqref{eq: Ladyzhenskaya}, the nonlinear terms $2\gamma_{j}\varphi v_{j} + P^{-1}\mathcal{E}(v,\varphi)v_{j}$ in \eqref{eq: grad_desc_u} are also locally Lipschitz continuous.
+%The arguments presented in Chapters 4 and 5 of \cite{Cazenave2003} show that the problem is locally well-posed in $C^{\infty}((0,\infty), H^{\infty}(\mathbb{R}^{2},\mathbb{C}^{N}) \times H^{\infty}(\mathbb{R}^{2}))$.
 
 
  
@@ -588,7 +588,7 @@ Together with $\|v(t)\|^{2} = 2P$, this bounds $\|v(t)\|_{H^{1}}$ and $\|\varphi
 \item[a)] A stationary solution of \eqref{eq: grad_desc} in $S_{P}$ solves \eqref{eq: stationary} with $\omega = -\mathcal{E}(v,\varphi)/P$; similarly, a stationary solution of \eqref{eq: grad_desc_multi} solves \eqref{eq: multi_beam} with $\omega_{j} = -\mathcal{E}_{j}(v,\varphi)/P_{j}$.
 %In both cases, the right-hand sides of the flow are the residuals of the stationary equations.
 
-\item[b)] Since $\mathcal{J} \ge I_{P} > -\infty$ on $S_{P}$, integrating \eqref{eq: evol_J} gives
+\item[b)] {\color{blue}We define the stationary residual as $\mathcal{R}(t)=\big(\|\partial_{t}v\|^{2}+\|\partial_{t}\varphi\|^{2}\big)^{1/2}$, the norm of the right-hand side of \eqref{eq: grad_desc} (or \eqref{eq: grad_desc_multi}); by a), it vanishes exactly at stationary solutions.} Since $\mathcal{J} \ge I_{P} > -\infty$ on $S_{P}$, integrating \eqref{eq: evol_J} gives
 $\int_{0}^{\infty}\big(\|\partial_{t}v\|^{2} + \|\partial_{t}\varphi\|^{2}\big)\,dt \le \mathcal{J}(v_{0},\varphi_{0}) - I_{P} < \infty$,
 so the stationary residual tends to zero along a sequence $t_{n} \to \infty$. We do not prove that the whole trajectory converges to a stationary state;
 the flow is used as a numerical procedure to search for stationary states, and convergence is assessed numerically in \Cref{sec: examples}.
@@ -598,7 +598,7 @@ the flow is used as a numerical procedure to search for stationary states, and c
 \frac{d}{dt}\mathcal{J}(v,\varphi) \le \left(\frac{\mathcal{P}(v)}{P} - 1\right)\|F\|^{2} - \|\partial_{t}\varphi\|^{2}.
 \end{align*}
 On the other hand, \eqref{eq: evol_P} yields $$\mathcal{P}(v(t)) - P = \big(\mathcal{P}(v_{0}) - P\big)\exp\big(\frac{2}{P}\int_{0}^{t}\mathcal{E}(v,\varphi)\,ds\big),$$ so the sign of $\mathcal{P}(v) - P$ is preserved.
-Hence, if the constraint is only approximately satisfied, as happens after discretization, and considering a rescale if necessary we can assume $\mathcal{P}(v_{0}) \le P$, then $\mathcal{P}(v(t)) \le P$ for all $t$, $\mathcal{J}(v(t),\varphi(t))$ is nonincreasing.
+{\color{blue}Hence, if the constraint is only approximately satisfied, as happens after discretization, but $\mathcal{P}(v_{0}) \le P$, then $\mathcal{P}(v(t)) \le P$ for all $t$ and $\mathcal{J}(v(t),\varphi(t))$ is nonincreasing. In the numerical computations we consider initial data satisfying $\mathcal{P}(v_{0}) \le P$.}
 If, in addition, $\mathcal{J}(v_{0},\varphi_{0}) < 0$, then, since $\mathcal{I}(\varphi) \ge 0$,
 \begin{align}
 \label{eq: epsilon_neg}
@@ -611,30 +611,29 @@ and therefore $0 \le P - \mathcal{P}(v(t)) \le \big(P - \mathcal{P}(v_{0})\big)\
 \subsection{Radial and vortex beams}
 \label{ss: vortices}
 
-Let $\mathbb{SO}(2)$ denote the group of rotations of $\mathbb{R}^{2}$. For $n \in \mathbb{Z}$, we define the linear space of vortex functions
+Let ${\color{blue}\mathrm{SO}(2)}$ denote the group of rotations of $\mathbb{R}^{2}$. For $n \in \mathbb{Z}$, we define the linear space of vortex functions
 \begin{align*}
-V_{n} = \left\{ u : \mathbb{R}^{2} \to \mathbb{C} : u(\mathbf{r}) = (x + \mathbf{i} y)^{n} u^{*}(r) \right\}, \qquad r = |\mathbf{r}|,
+V_{n} = \left\{ u : \mathbb{R}^{2} \to \mathbb{C} : u(\mathbf{r}) = (x + \mathbf{i} y)^{n} {\color{blue}\check{u}}(r) \right\}, \qquad r = |\mathbf{r}|,
 \end{align*}
-so that $V_{0}$ is the space of radial functions. A function $u$ belongs to $V_{n}$ if and only if $u(g\mathbf{r}) = e^{\mathbf{i} n\theta} u(\mathbf{r})$ for every rotation $g \in \mathbb{SO}(2)$ of angle $\theta$;
+so that $V_{0}$ is the space of radial functions. {\color{blue}For $n<0$ the factor $(x+\mathbf{i}y)^{n}$ is singular at the origin, but the radial part can compensate this singularity; for instance, $\check{u}(r)=r^{2|n|}e^{-r^{2}}$ gives $u(\mathbf{r})=(x-\mathbf{i}y)^{|n|}e^{-r^{2}}$, which is smooth.} A function $u$ belongs to $V_{n}$ if and only if $u(g\mathbf{r}) = e^{\mathbf{i} n{\color{blue}\alpha}} u(\mathbf{r})$ for every rotation $g \in {\color{blue}\mathrm{SO}(2)}$ of angle ${\color{blue}\alpha}$;
 for the converse, note that $(x + \mathbf{i} y)^{-n} u(\mathbf{r})$ is then invariant under rotations, hence radial. Moreover, if $u \in V_{n}$ then $|u| \in V_{0}$ and, if $u$ is smooth,
 \begin{align*}
-\nabla^{2} u(\mathbf{r}) = (x + \mathbf{i} y)^{n} \left( \frac{d^{2} u^{*}}{dr^{2}}(r) + \frac{2n+1}{r} \frac{d u^{*}}{dr}(r) \right) \in V_{n}.
+\nabla^{2} u(\mathbf{r}) = (x + \mathbf{i} y)^{n} \left( \frac{d^{2} {\color{blue}\check{u}}}{dr^{2}}(r) + \frac{2n+1}{r} \frac{d {\color{blue}\check{u}}}{dr}(r) \right) \in V_{n}.
 \end{align*}
 
 Since $G_{\nu,q}$ is radial and the Laplacian commutes with rotations, \eqref{eq: evol_u_2} is equivariant under rotations and phase shifts:
-if $u$ is a solution, $g \in \mathbb{SO}(2)$ and $\theta_{j} \in \mathbb{R}$, then $\big(e^{\mathbf{i}\theta_{j}}u_{j}(g\mathbf{r},z)\big)_{j}$ is also a solution.
-Let $u_{j}^{0} \in V_{n_{j}}$, $n_{j} \in \mathbb{Z}$, $j = 1,\ldots,N$, and let $g$ be the rotation of angle $\theta$. Then $u$ and $\big(e^{-\mathbf{i}n_{j}\theta}u_{j}(g\mathbf{r},z)\big)_{j}$
+if $u$ is a solution, $g \in {\color{blue}\mathrm{SO}(2)}$ and $\theta_{j} \in \mathbb{R}$, then $\big(e^{\mathbf{i}\theta_{j}}u_{j}(g\mathbf{r},z)\big)_{j}$ is also a solution.
+Let $u_{j}^{0} \in V_{n_{j}}$, $n_{j} \in \mathbb{Z}$, $j = 1,\ldots,N$, and let $g$ be the rotation of angle ${\color{blue}\alpha}$. Then $u$ and $\big(e^{-\mathbf{i}n_{j}{\color{blue}\alpha}}u_{j}(g\mathbf{r},z)\big)_{j}$
 are solutions with the same initial data, so, by uniqueness, $u_{j}(\cdot,z) \in V_{n_{j}}$ for all $z$.
-Writing $u_{j}(\mathbf{r},z) = (x + \mathbf{i}y)^{n_{j}}u_{j}^{*}(r,z)$, the field $\phi$ is radial, since $|u_{j}|^{2} = r^{2n_{j}}|u_{j}^{*}|^{2}$, and \eqref{eq: evol} reduces to
+Writing $u_{j}(\mathbf{r},z) = (x + \mathbf{i}y)^{n_{j}}{\color{blue}\check{u}_{j}}(r,z)$, the field $\phi$ is radial, since $|u_{j}|^{2} = r^{2n_{j}}|{\color{blue}\check{u}_{j}}|^{2}$, and \eqref{eq: evol} reduces to
 \begin{align*}
- 0 & = \mathbf{i} \frac{\partial u_{j}^{*}}{\partial z} + \frac{1}{2} \sigma_{j}
- \left(\frac{\partial^{2} u_{j}^{*}}{\partial r^{2}} + \frac{2n_{j}+1}{r} \frac{\partial u_{j}^{*}}{\partial r}\right) + 2 \gamma_{j} \phi u_{j}^{*}, \\
- 0 & = \frac{\nu}{2} \left(\frac{\partial^{2} \phi}{\partial r^{2}} + \frac{1}{r} \frac{\partial \phi}{\partial r}\right) - q \phi + \sum_{j=1}^{N} \gamma_{j} r^{2n_{j}} |u_{j}^{*}|^{2}.
+ 0 & = \mathbf{i} \frac{\partial {\color{blue}\check{u}_{j}}}{\partial z} + \frac{1}{2} \sigma_{j}
+ \left(\frac{\partial^{2} {\color{blue}\check{u}_{j}}}{\partial r^{2}} + \frac{2n_{j}+1}{r} \frac{\partial {\color{blue}\check{u}_{j}}}{\partial r}\right) + 2 \gamma_{j} \phi {\color{blue}\check{u}_{j}}, \\
+ 0 & = \frac{\nu}{2} \left(\frac{\partial^{2} \phi}{\partial r^{2}} + \frac{1}{r} \frac{\partial \phi}{\partial r}\right) - q \phi + \sum_{j=1}^{N} \gamma_{j} r^{2n_{j}} |{\color{blue}\check{u}_{j}}|^{2}.
 \end{align*}
 The case $n_{j} = 0$ for all $j$ corresponds to radial solutions. The same holds for the gradient flows \eqref{eq: grad_desc} and \eqref{eq: grad_desc_multi}.
 Although vortex-type initial data remain in the same class, the numerical experiments reveal a certain instability in their evolution (see \Cref{se: unstable vortices}).
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\textcolor{blue}{seguir desde aca}
 
 \section{Numerical Methods}
 \label{sec: numerical}
