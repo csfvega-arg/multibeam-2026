@@ -24,6 +24,7 @@ Este archivo resume el trabajo hecho en conversaciones anteriores. Las respuesta
 | `Reportes referis/mail editor con reporte.docx` | Mail del editor, con los comentarios generales del **Reviewer 2**. |
 | `Reportes referis/Report__CAMWA_D_26_01378.pdf` | Informe PDF, también del **Reviewer 2** (así lo asigna la carta). |
 | `Reportes referis/Comments on CMA2026a.pdf` | Informe del **Reviewer 3**. |
+| `programas/` | Códigos en Julia. Evolución: `ModuleEvolution*.jl`, `stable_vortex_512.jl`, `unstable_vortex_511.jl`. Estacionario: `ModuloEstacionario.jl` (un haz), `ModuloEstacionario_N.jl` (N haces), `stationary_52.jl` (experimento de la Sección 5.2). |
 
 ## Convenciones técnicas
 
@@ -116,8 +117,7 @@ Este archivo resume el trabajo hecho en conversaciones anteriores. Las respuesta
   - ángulo de rotación: $\alpha$ (antes $\theta$, que chocaba con $\theta=\pi/(2R)$ de la DST). Las fases $\theta_j$ quedan igual;
   - grupo de rotaciones: `\mathrm{SO}(2)` (antes `\mathbb{SO}(2)`).
 - **Lie–Trotter y Strang:** se citan con `Yoshida1990`, que describe ambos métodos.
-- **Supuesto $\gamma_j=\gamma$ en el problema estacionario (Sección 4.2):** se mantiene, justificado experimentalmente con `Alberucci2006` y `Assanto2023`.
-  - **Falta la entrada `Assanto2023` en `references.bib`.** La autora tiene que pasar la referencia; mientras tanto, en el PDF sale [?].
+- **Supuesto $\gamma_j=\gamma$ en el problema estacionario (Sección 4.2):** se mantiene, justificado experimentalmente con `Alberucci2006` y `Assanto2008`.
   - Nota técnica: el supuesto es necesario para que $B_1$ tenga solución exacta. La opción de partir $B_1$ en $N$ subflujos por haz **no se adoptó**.
 - **Explosión de $B_1$:** solo se dice cualitativamente que las fórmulas valen si el paso $h$ es suficientemente chico, sin cota explícita. Ningún referí lo pidió explícitamente; viene de la recomendación general del Reviewer 2 sobre las afirmaciones de estabilidad.
 
@@ -243,17 +243,26 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
 
 ### Sección 4
 
-- **Esperando los códigos de la autora** para lo que sigue.
-- **Verificar con el código que el paso es suficientemente chico para $B_1$.** El texto ya lo afirma (frase en azul después de $B_2$).
+- **Lo que dicen los códigos (`programas/`, revisados el 20/11/2026):**
+  - **Extrapolación:** los pesos de los códigos (órdenes 4, 6, 8 y hasta 16) coinciden con $c_i/2$, $c_i=\prod_{j\ne i}n_i^2/(n_i^2-n_j^2)$, $n_i=i$. Fórmula **confirmada**.
+  - **Composición:** Lie–Trotter con $s=1,\dots,k$ subpasos, en los dos órdenes ($AB$ y $BA$), combinados con esos pesos.
+  - **Estacionario (`ModuloEstacionario.jl`):** el subflujo $B$ se calcula a su vez con una extrapolación de orden 6 de Lie–Trotter de $B_1$ y $B_2$ (anidada), y el esquema externo es de orden 8 (`tsm_8`). El orden efectivo es entonces 6, no 8. No baja a 1.
+  - **Paralelización:** solo en la evolución (`ModuleEvolution.jl`), con un hilo por cada $i=1,\dots,k$: costo serie $k(k+1)$ composiciones (cuadrático), en paralelo $2k$ (lineal), con $k$ hilos. En el estacionario el bucle paralelo está comentado; solo se paraleliza $B_1$ por filas de la grilla.
+  - **Criterio de parada:** no hay; se integra hasta un tiempo final fijo que se ingresa por teclado. **El residuo $\mathcal R(t)$ no se calcula en el código.**
+  - **Multifase:** no está implementado. `ModuloEstacionario_N.jl` usa la restricción de potencia total $\mathcal E/P$.
+  - **Parámetros de la Sección 5.2 (`stationary_52.jl`):** $N=1$, $R=20$, $L=128$, $\nu=500$, $q=2$, $\sigma=\gamma=1$, $a=2.5$, $\beta=3.5$, $\varphi_0=|v_0|/(5q)$, es decir $c=0.1$; $P=\mathcal P(v_0)$, así que $\mathcal P(v_0)\le P$ se cumple con igualdad. **El paso $h$ y el tiempo final se ingresan por teclado y no quedaron registrados: preguntar a la autora.**
+  - El código confirma el error de signo de la solución lineal de $\varphi$ (en el código el signo está bien).
+- **Verificar con el $h$ real que el paso es suficientemente chico para $B_1$.** El texto ya lo afirma (frase en azul después de $B_2$). El subpaso más grande de $B_1$ es $h$ mismo (caso $s=1$).
+  - Con el perfil final de la Fig. `fig: v_vs_r`, el tiempo de explosión más chico es ~0.13 (en $r\approx1.4$). Cualquier $h<0.13$ sirve.
   - Condición suficiente (no va en el artículo): si $\varphi\ge0$, $a=\varphi$, $b=|v|/\sqrt2$, entonces $(a+b)'\le2(a+b)^2$, y no hay explosión mientras el subpaso cumpla $h_{\rm sub}<1/\big(2\max_{l,m}(\varphi_{l,m}+|v_{l,m}|/\sqrt2)\big)$.
   - Con los perfiles de la Fig. `fig: v_vs_r` ($\max|v|\approx6.8$, $\max\varphi\approx1.85$) alcanza con $h_{\rm sub}\lesssim0.075$.
   - Tiempos exactos de explosión: $\operatorname{artanh}(\kappa/\varphi_0)/(2\kappa)$ si $\epsilon=\kappa^2>0$ y $\varphi_0>\kappa$; $1/(2\varphi_0)$ si $\epsilon=0$ y $\varphi_0>0$; $(\frac\pi2-\arctan(\varphi_0/\kappa))/(2\kappa)$ si $\epsilon=-\kappa^2<0$.
-- **Pseudocódigo** (Reviewer 1, punto 8): faltan
-  - los coeficientes de extrapolación para orden arbitrario. Propuesta a confirmar con Deleo2016 o el código: $c_i=\prod_{j\ne i}n_i^2/(n_i^2-n_j^2)$ con $n_i=i$, $i=1,\dots,k$, aplicados con peso $c_i/2$ a cada orden ($AB$ y $BA$) para obtener orden $2k$. Para $k=2$ da los pesos de la Figura 1 ($-1/6$ y $2/3$). Son $k(k+1)$ composiciones por paso, lo que explica el costo cuadrático;
-  - **cómo se componen $B_1$ y $B_2$.** Si el subflujo $B$ se aproxima con un Lie–Trotter $S_{B_1}S_{B_2}$ dentro de un esquema $A$–$B$ extrapolado, el orden total baja a 1. Hay que confirmar con el código que $A$, $B_1$ y $B_2$ entran los tres en la extrapolación;
-  - la paralelización;
-  - el criterio de parada (con el residuo $\mathcal R$ de la Observación 3.2(b));
-  - cómo se elige $\varphi_0=c|v_0|$.
+- **Pseudocódigo** (Reviewer 1, punto 8): ya hay toda la información en los códigos (ver arriba). Falta escribirlo:
+  - fórmula de los coeficientes;
+  - secuencia de subflujos, incluida la extrapolación anidada de $B_1$ y $B_2$;
+  - paralelización;
+  - criterio de parada (hoy es un tiempo final fijo; habría que pasar a $\mathcal R(t)<$ tol o reportar $\mathcal R$);
+  - $\varphi_0=c|v_0|$.
 - **Largo** (opcional): la notación matricial $\Lambda$ aparece dos veces y el párrafo de las líneas ~651–655 repite en parte la introducción.
 
 ### Sección 5 (requiere cálculos nuevos)
