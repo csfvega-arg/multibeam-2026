@@ -640,7 +640,7 @@ Although vortex-type initial data remain in the same class, the numerical experi
 In practice, problems defined over the entire space are truncated to a bounded computational domain
 $\Omega = [-R, R] \times [-R, R]$, with $R$ sufficiently large, and homogeneous Dirichlet conditions on $\partial\Omega$.
 The domain size must be chosen to prevent wave reflections at the boundaries, which can produce artificial interference and degrade numerical accuracy.
-Furthermore, increasing the number of grid points $L$ helps reduce numerical errors but leads to a quadratic increase in computational time.
+Furthermore, increasing the number of grid points $L$ helps reduce numerical errors but {\color{blue}increases the computational cost as $O(L^{2}\log L)$ (see \Cref{se: DST})}.
 
 As discussed in \Cref{se: DST}, we work on the finite dimensional $X_{L}$ subspace formed by the first elements of the basis.
 Such a subspace is invariant for the flow associated to the linear subproblems for both \eqref{eq: evol_u} and \eqref{eq: grad_desc_u}
@@ -650,14 +650,12 @@ This approximate solution of the nonlinear subproblem is appropriate if the solu
 
 We  numerically solve problems \eqref{eq: evol} and \eqref{eq: grad_desc} using TSM methods, as described in \Cref{sec: TSM}.
 In both cases, the full problem is decomposed into a linear subprob\-lem $u_{t} = A u$, where $A$ is the generator of a continuous semigroup of operators,
-and a nonlinear subproblem $u_{t} = B(U)$, where $B$ is a locally Lipschitz continuous map. The linear problem is solved using spectral techniques,
+and a nonlinear subproblem $u_{t} = B({\color{blue}u})$, where $B$ is a locally Lipschitz continuous map. The linear problem is solved using spectral techniques,
 while the nonlinear problem is solved exactly as a system of decoupled equations.
 In the case of problem \eqref{eq: grad_desc}, a second decomposition of the nonlinear subproblem is necessary for its resolution.
 
 \subsection{Evolution problem}
-To solve problem \eqref{eq: evol} we decompose equation \eqref{eq: evol_u} into a linear and a nonlinear subproblems.
-Since equation \eqref{eq: evol_u} conserves the value $|u_j|^2$ constant with respect to $z$, in each step of the scheme,
-equation \eqref{eq: evol_phi} can be obtained from the value of $u$ at the beginning of each integration interval.
+To solve problem \eqref{eq: evol} we decompose equation \eqref{eq: evol_u} into a linear and a nonlinear {\color{blue}subproblem}.
 
 We decompose \eqref{eq: evol_u} into the subproblems
 
@@ -673,33 +671,32 @@ The linear problem is solved using spectral techniques with the Discrete Sine Tr
 \dfrac{\partial \widehat{u}_{j;\lambda,\mu}}{\partial z}
 & = -\frac{\mathbf{i}}{2} \sigma_{j} \theta^{2} (\lambda^{2} + \mu^{2}) \widehat{u}_{j;\lambda,\mu},
 \end{align*}
-with the solution given by
-$\widehat{u}_{j;\lambda,\mu}(\zeta + z) = e^{-\frac{\mathbf{i}}{2} \sigma_{j} \theta^{2} (\lambda^{2} + \mu^{2}) z} \, \widehat{u}_{j;\lambda,\mu}(\zeta)$.
+with the solution {\color{blue}over a step of length $h$} given by
+$\widehat{u}_{j;\lambda,\mu}(\zeta + {\color{blue}h}) = e^{-\frac{\mathbf{i}}{2} \sigma_{j} \theta^{2} (\lambda^{2} + \mu^{2}) {\color{blue}h}} \, \widehat{u}_{j;\lambda,\mu}(\zeta)$.
 We define the diagonal matrix $\Lambda_{\lambda,\mu}(\eta) = e^{-\eta \lambda^{2}} \delta_{\lambda,\mu}$ so that
-$\widehat{u}_{j}(\zeta + z)
-= \Lambda\left(\tfrac{\mathbf{i}}{2} \sigma_{j} \theta^{2} z\right) \widehat{u}_{j}(\zeta)
-\Lambda\left(\tfrac{\mathbf{i}}{2} \sigma_{j} \theta^{2} z\right)$
-and $u_{j}(\zeta + z) = \mathrm{DST}(\widehat{u}_{j}(\zeta + z))$.
+$\widehat{u}_{j}(\zeta + {\color{blue}h})
+= \Lambda\left(\tfrac{\mathbf{i}}{2} \sigma_{j} \theta^{2} {\color{blue}h}\right) \widehat{u}_{j}(\zeta)
+\Lambda\left(\tfrac{\mathbf{i}}{2} \sigma_{j} \theta^{2} {\color{blue}h}\right)$
+and $u_{j}(\zeta + {\color{blue}h}) = \mathrm{DST}(\widehat{u}_{j}(\zeta + {\color{blue}h}))$.
 
 Subsequently, problem \eqref{eq: evol_nolinear} can be solved as
 \begin{align*}
- u_{j;l,m}(\zeta + z) = e^{\mathbf{i} 2 \gamma_{j} z \phi_{l,m}(\zeta)} \, u_{j;l,m}(\zeta).
+ u_{j;l,m}(\zeta + {\color{blue}h}) = e^{\mathbf{i} 2 \gamma_{j} {\color{blue}h} \phi_{l,m}(\zeta)} \, u_{j;l,m}(\zeta).
 \end{align*}
 Observe that, since $2 \gamma_{j} \phi \in \mathbb{R}$, $|u_{j}|^{2}$ remains constant, and therefore so does $\phi$.
 In spectral form, $\phi$ can be computed as
-$\widehat{\phi}_{\lambda,\mu}(\zeta) = 2 \hat{G}_{\lambda,\mu} \, \widehat{w}_{\lambda,\mu}(\zeta)$,
-with $w(\zeta) = \sum_{k = 1}^{N} \gamma_{k} \, |u_{k}(\zeta)|^{2}$
-and $G$ is the kernel defined by $\hat{G}_{\lambda,\mu} = \left(\nu \theta^{2} (\lambda^{2} + \mu^{2}) + 2 q\right)^{-1}$.
+{\color{blue}$\widehat{\phi}_{\lambda,\mu}(\zeta) = \widehat{w}_{\lambda,\mu}(\zeta)\big/\big(\tfrac{1}{2}\nu \theta^{2} (\lambda^{2} + \mu^{2}) + q\big)$,
+with $w(\zeta) = \sum_{k = 1}^{N} \gamma_{k} \, |u_{k}(\zeta)|^{2}$.}
 
 \subsection{Stationary problem}
 In order to obtain a stationary solution of equation \eqref{eq: stationary}, we propose a numerical method to solve the evolution problem
 \eqref{eq: grad_desc}.
-To simplify the method, we will assume that $\gamma_{j} = \gamma$ for $m = 1,\ldots,M$, and therefore the system \eqref{eq: stationary} can be written as:
+To simplify the method, we will assume that $\gamma_{j} = \gamma$ for ${\color{blue}j = 1,\ldots,N}$, and therefore the system \eqref{eq: stationary} can be written as:
 \begin{align*}
  0 & = \frac{1}{2} \sigma_{j} \nabla^{2} v_{j} + 2 \gamma \varphi v_{j} - \omega v_{j}, \\
  0 & = \frac{1}{2} \nu \nabla^{2} \varphi - q \varphi + \gamma \sum_{j = 1}^{N} |v_{j}|^{2}.
 \end{align*}
-The coupling coefficients $\gamma_{j}$ can be distinct for each beam. However, for the near-infrared and visible light employed in experiments, the differences between the coefficients are negligible, making it a reasonable approximation to treat them as equal (see \cite{Alberucci2006}).
+The coupling coefficients $\gamma_{j}$ can be distinct for each beam. However, for the near-infrared and visible light employed in experiments, the differences between the coefficients are negligible, making it a reasonable approximation to treat them as equal{\color{blue}, as justified experimentally in \cite{Alberucci2006, Assanto2023}}.
 Considering the variable change $\gamma v_{j} \mapsto v_{j}$ and $\gamma \varphi \mapsto \varphi$, we can assume $\gamma = 1$.
 
 We decompose the evolution problem \eqref{eq: grad_desc} into the linear subproblem
@@ -718,32 +715,32 @@ and the nonlinear subproblem
 \end{align}
 \end{subequations}
 The linear subproblem \eqref{eq: linear_stationary}
-can be solved by Discrete Sine Transform. Indeed, $\hat{v_{j}}$ and $\hat{\varphi}$ have to verify
+can be solved by Discrete Sine Transform. Indeed, ${\color{blue}\widehat{v}_{j}}$ and ${\color{blue}\widehat{\varphi}}$ have to verify
 \begin{align*}
 \left\{
  \begin{array}{l}
   \dfrac{\partial \widehat{v}_{j;\lambda, \mu}}{\partial t}
   = -\frac{1}{2} \sigma_{j} \theta^{2} (\lambda^{2} + \mu^{2}) \widehat{v}_{j;\lambda, \mu}, \\[10pt]
-  \dfrac{\partial \widehat{\varphi}_{j;\lambda, \mu}}{\partial t}
-  = -\frac{1}{2} \nu \theta^{2} (\lambda^{2} + \mu^{2})\widehat{\varphi}_{j;\lambda, \mu} - q \widehat{\varphi}_{j;\lambda, \mu},
+  \dfrac{\partial {\color{blue}\widehat{\varphi}_{\lambda, \mu}}}{\partial t}
+  = -\frac{1}{2} \nu \theta^{2} (\lambda^{2} + \mu^{2}){\color{blue}\widehat{\varphi}_{\lambda, \mu}} - q {\color{blue}\widehat{\varphi}_{\lambda, \mu}},
  \end{array}
  \right.
 \end{align*}
 and then the solution is given by
 \begin{align*}
  \widehat{v}_{j;\lambda, \mu}(\tau + t) & = e^{-\frac{1}{2} \sigma_{j} \theta^{2} (\lambda^{2} + \mu^{2}) t} \widehat{v}_{j;\lambda, \mu}(\tau), \\
- \widehat{\varphi}_{j;\lambda, \mu}(\tau + t) & = e^{-q t}
- e^{\frac{1}{2} \nu \theta^{2} (\lambda^{2} + \mu^{2}) t} \widehat{\varphi}_{j;\lambda, \mu}(\tau).
+ {\color{blue}\widehat{\varphi}_{\lambda, \mu}}(\tau + t) & = e^{-q t}
+ e^{{\color{blue}-}\frac{1}{2} \nu \theta^{2} (\lambda^{2} + \mu^{2}) t} {\color{blue}\widehat{\varphi}_{\lambda, \mu}}(\tau).
 \end{align*}
 Therefore, we have
 \begin{align*}
  \widehat{v}_{j}(\tau + t)
- & = \Lambda\left(\tfrac{1}{2} \sigma_{j} \theta^{2} t\right).\widehat{v}_{j}(\tau).\Lambda\left(\tfrac{1}{2} \sigma_{j} \theta^{2} t\right), \\
+ & = \Lambda\left(\tfrac{1}{2} \sigma_{j} \theta^{2} t\right)\,\widehat{v}_{j}(\tau)\,\Lambda\left(\tfrac{1}{2} \sigma_{j} \theta^{2} t\right), \\
  \widehat{\varphi}(\tau + t)
- & = e^{-q t}\Lambda\left(\tfrac{1}{2}\nu \theta^{2} t\right).\widehat{\varphi}(\tau).\Lambda\left(\tfrac{1}{2}\nu \theta^{2} t\right).
+ & = e^{-q t}\Lambda\left(\tfrac{1}{2}\nu \theta^{2} t\right)\,\widehat{\varphi}(\tau)\,\Lambda\left(\tfrac{1}{2}\nu \theta^{2} t\right).
 \end{align*}
-The nonlinear subproblem \eqref{eq: non_linear_stationary} can be solved by any method of integration of equations, for example Runge-Kutta.
-However, we use TSM again by decomposing the non linear subproblem as follows
+The nonlinear subproblem \eqref{eq: non_linear_stationary} can be solved by {\color{blue}any ODE integrator, for example a Runge--Kutta method}.
+However, we use TSM again by decomposing the {\color{blue}nonlinear} subproblem as follows
 \begin{align*}
  B_{1} : \left\{
  \begin{array}{l}
@@ -759,9 +756,9 @@ However, we use TSM again by decomposing the non linear subproblem as follows
  \end{array}
  \right.
 \end{align*}
-Problem $B_{1}$ can be solved analytically using
+Problem $B_{1}$ can be solved analytically {\color{blue}using that}
 $\epsilon_{l,m}(t) =  \varphi^{2}_{l,m}(t) - \frac{1}{2}\sum_{j = 1}^{N}|v_{j;l,m}(t)|^{2}$
-is a constant of motion. Indeed, by deriving $\epsilon_{l,m}(t)$ and using the differential equations we have
+is a constant of motion. Indeed, by {\color{blue}differentiating} $\epsilon_{l,m}(t)$ and using the differential equations we have
 \begin{align*}
  \frac{\partial \epsilon_{l,m}}{\partial t} = 2 \varphi_{l,m} \frac{\partial \varphi_{l,m}}{\partial t}
  - \sum_{j = 1}^{N} \mathrm{Re}\left(\bar{v}_{j;l,m} \frac{\partial v_{j;l,m}}{\partial t}\right)
@@ -771,7 +768,7 @@ where we can see that $\epsilon_{l,m}(\tau + t)
 = \epsilon_{l,m}(\tau)$.
 We consider three cases
 \begin{enumerate}
- \item For $\epsilon_{l,m} = \kappa_{l,m}^{2} > 0$, it is verified
+ \item For $\epsilon_{l,m} = \kappa_{l,m}^{2} > 0$, {\color{blue}we have}
  \begin{align*}
  \varphi_{l,m}(\tau + t) & =  \kappa_{l,m} \dfrac{\varphi_{l,m}(\tau)
  \cosh(2 \kappa_{l,m} t) - \kappa_{l,m} \sinh(2 \kappa_{l,m} t)}
@@ -798,26 +795,29 @@ We consider three cases
  \end{align*}
 
 \end{enumerate}
+{\color{blue}These formulas define the flow of $B_{1}$ as long as the denominators do not vanish. Since $B_{1}$ is a Riccati-type system, its solutions may blow up in finite time; however, the discrete fields are bounded, so the denominators remain positive at every grid point provided the time step $h$ is sufficiently small.}
 
 Let us now study problem $B_{2}$. That is, we search for a solution
 \begin{align} \label{eq: B2_a}
  \dfrac{\partial v_{j}}{\partial t} = \frac{1}{P} \mathcal{E}(v,\varphi) v_{j},
 \end{align}
 with $\varphi_{l,m}(\tau + t) = \varphi_{l,m}(\tau)$.
-Since $\mathcal{E}(\rho v, \phi) = \rho^{2} \mathcal{E}(v,\phi)$ for $\rho > 0$,
+Since $\mathcal{E}(\rho v, {\color{blue}\varphi}) = \rho^{2} \mathcal{E}(v,{\color{blue}\varphi})$ for $\rho > 0$,
 we propose the solution in the form
 $v_{j;l,m}(\tau + t) = \rho(\tau + t) v_{j;l,m}(\tau)$.
 By substituting this expression into equation~\eqref{eq: B2_a} and solving the resulting ordinary differential equation with
 initial condition $\rho(\tau) = 1$, we obtain
 $\rho(\tau + t) = \left(1 - \frac{2 t}{P} \mathcal{E}(v(\tau), \varphi(\tau))\right)^{-1/2}$ and then
 \begin{align*}
- v_{j;l,m}(\tau + t) & = \frac{v_{j;l,m}(\tau)}{\sqrt{1 - \frac{2 t}{P} \mathcal{E}(v(\tau), \phi(\tau))}}.
+ v_{j;l,m}(\tau + t) & = \frac{v_{j;l,m}(\tau)}{\sqrt{1 - \frac{2 t}{P} \mathcal{E}(v(\tau), {\color{blue}\varphi}(\tau))}}.
 \end{align*}
-From identities \eqref{eq: plancherel} and \eqref{eq: norma2_laplaciano}, the calculation of $\mathcal{E}(v, \varphi)$ can be done in the following way
+{\color{blue}For the multi-phase flow \eqref{eq: grad_desc_multi}, $\mathcal{E}/P$ is replaced by $\mathcal{E}_{j}/P_{j}$; since $\mathcal{E}_{j}(\rho_{j} v,\varphi) = \rho_{j}^{2}\mathcal{E}_{j}(v,\varphi)$ depends only on $v_{j}$ and $\varphi$, each beam is rescaled independently, $v_{j;l,m}(\tau + t) = \rho_{j}(\tau + t)\, v_{j;l,m}(\tau)$, with $\rho_{j}(\tau + t) = \big(1 - \frac{2t}{P_{j}}\mathcal{E}_{j}(v(\tau),\varphi(\tau))\big)^{-1/2}$.
+These formulas require $1 - \frac{2t}{P}\mathcal{E}(v(\tau),\varphi(\tau)) > 0$ (resp. $1 - \frac{2t}{P_{j}}\mathcal{E}_{j}(v(\tau),\varphi(\tau)) > 0$), which holds for every $t > 0$ if $\mathcal{E} \le 0$ (resp. $\mathcal{E}_{j} \le 0$), as is the case along the flow when $\mathcal{J}(v_{0},\varphi_{0}) < 0$ (see \eqref{eq: epsilon_neg}), and otherwise for $t$ sufficiently small. In the numerical experiments of \Cref{sec: examples}, $\mathcal{E}$ remains negative (see \Cref{fig: PyE}) and the time step is small enough for the formulas of $B_{1}$ to be well defined.}
+{\color{blue}Using \eqref{eq: norma2_laplaciano} for the gradient terms and approximating $\int\varphi|v_{j}|^{2}$ by the grid sum, as in \eqref{eq: plancherel}, we compute}
 \begin{align*}
 \mathcal{E}(v, \varphi) = \frac{4 R^{2}}{L^{2}}\sum_{j = 1}^{N} \left(
 \frac{1}{4} \sigma_{j} \sum_{\lambda,\mu = 1}^{L-1} \theta^{2} (\lambda^{2} + \mu^{2}) |\widehat{v}_{j;\lambda,\mu}|^{2}
-- \gamma_{j}  \sum_{l, m = 1}^{L - 1} \varphi_{l,m} |v_{j;l,m}|^{2} \right).
+- {\color{blue}\sum_{l, m = 1}^{L - 1} \varphi_{l,m} |v_{j;l,m}|^{2}} \right).
 \end{align*}
 
 \section{Examples and Results}

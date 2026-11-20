@@ -116,6 +116,10 @@ Este archivo resume el trabajo hecho en conversaciones anteriores. Las respuesta
   - ángulo de rotación: $\alpha$ (antes $\theta$, que chocaba con $\theta=\pi/(2R)$ de la DST). Las fases $\theta_j$ quedan igual;
   - grupo de rotaciones: `\mathrm{SO}(2)` (antes `\mathbb{SO}(2)`).
 - **Lie–Trotter y Strang:** se citan con `Yoshida1990`, que describe ambos métodos.
+- **Supuesto $\gamma_j=\gamma$ en el problema estacionario (Sección 4.2):** se mantiene, justificado experimentalmente con `Alberucci2006` y `Assanto2023`.
+  - **Falta la entrada `Assanto2023` en `references.bib`.** La autora tiene que pasar la referencia; mientras tanto, en el PDF sale [?].
+  - Nota técnica: el supuesto es necesario para que $B_1$ tenga solución exacta. La opción de partir $B_1$ en $N$ subflujos por haz **no se adoptó**.
+- **Explosión de $B_1$:** solo se dice cualitativamente que las fórmulas valen si el paso $h$ es suficientemente chico, sin cota explícita. Ningún referí lo pidió explícitamente; viene de la recomendación general del Reviewer 2 sobre las afirmaciones de estabilidad.
 
 ---
 
@@ -184,6 +188,35 @@ Se leyeron completas contra los pedidos de los referís y se verificaron todas l
 - **`references.bib`:** `Britanak2007` pasó a ser `@book` con el título completo (*Discrete Cosine and Sine Transforms: General Properties, Fast Algorithms and Integer Approximations*, Academic Press, 2007, ISBN 978-0-12-373624-6).
 - **Para la carta:** la afirmación $V_{n_1}V_{n_2}=V_{n_1+n_2}$ (Reviewer 2, A.4) se eliminó del texto; decirlo en la respuesta.
 
+### Revisión de la Sección 4 (20/11/2026, en azul)
+
+La Sección 4 era idéntica a la del original. Se verificaron todas las cuentas: flujos lineales, rotación de fase, $\widehat\phi$, cambio de variables $\gamma v\mapsto v$, conservación de $\epsilon_{l,m}$, las tres soluciones de $B_1$ y la de $B_2$.
+
+- **Errores corregidos:**
+  - signo en la solución lineal de $\widehat\varphi$ ($e^{-\frac12\nu\dots}$) y el índice $j$ de sobra en $\widehat\varphi_{\lambda,\mu}$;
+  - se borró la frase que decía que (`evol_u`) conserva $|u_j|^2$ (borrado, no se ve en azul): lo conserva el subproblema no lineal, como ya dice el texto más abajo;
+  - $\widehat\phi=\widehat w/(\frac12\nu\theta^2(\lambda^2+\mu^2)+q)$, sin el núcleo $G$, que chocaba con el $G_{\nu,q}$ de la Sección 3.1;
+  - $\mathcal E$ discreto: se aclara que el término $\int\varphi|v_j|^2$ es una suma en la grilla (cuadratura) y se quitó $\gamma_j$, porque $\gamma=1$;
+  - $\phi\to\varphi$ en $B_2$.
+- **M9:** $j=1,\dots,N$.
+- **Typos:**
+  - costo $O(L^2\log L)$;
+  - $B(u)$;
+  - "subproblem";
+  - el paso de la Sección 4.1 se llama $h$ (antes $z$);
+  - `\widehat`;
+  - el producto con "." pasó a `\,` (sin azul);
+  - "any ODE integrator… Runge--Kutta";
+  - "nonlinear";
+  - "using that";
+  - "differentiating";
+  - "we have".
+- **Párrafo nuevo después de las soluciones de $B_1$:** las fórmulas valen mientras los denominadores no se anulen; como los campos discretos son acotados, eso vale si $h$ es suficientemente chico.
+- **Después de la solución de $B_2$:**
+  - versión multifase con $\rho_j=(1-2t\mathcal E_j/P_j)^{-1/2}$;
+  - condición $1-2t\mathcal E/P>0$, automática si $\mathcal E\le0$ (por (`eq: epsilon_neg`) cuando $\mathcal J_0<0$);
+  - frase de que en los experimentos de la Sección 5 $\mathcal E<0$ (Fig. `fig: PyE`) y el paso es suficientemente chico para $B_1$.
+
 ---
 
 ## Pendiente
@@ -210,15 +243,18 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
 
 ### Sección 4
 
-- **Línea ~697:** "for $m=1,\dots,M$" debe usar $N$ (M9).
-- **Error de signo (línea ~736):** en la solución lineal para $\varphi$ aparece $e^{+\frac12\nu\theta^2(\lambda^2+\mu^2)t}$; debe ser $e^{-\dots}$. Además sobra el índice $j$ en $\widehat\varphi_{j;\lambda,\mu}$.
-- **Explosión en B1:** las fórmulas exactas explotan cuando el denominador se anula. En el caso $\epsilon=0$ hace falta $h<1/(2\max\varphi)$, y en el caso trigonométrico pasa siempre en tiempo finito. Hay que dar la restricción sobre el paso; es parte de lo que pide el Reviewer 2 sobre estabilidad.
-- **Supuesto $\gamma_j=\gamma$:** choca con la teoría general de la Sección 3. Además, la solución exacta de B1 depende de él. El método solo se describe para una restricción; falta la versión multifase con $\mathcal E_j/P_j$.
+- **Esperando los códigos de la autora** para lo que sigue.
+- **Verificar con el código que el paso es suficientemente chico para $B_1$.** El texto ya lo afirma (frase en azul después de $B_2$).
+  - Condición suficiente (no va en el artículo): si $\varphi\ge0$, $a=\varphi$, $b=|v|/\sqrt2$, entonces $(a+b)'\le2(a+b)^2$, y no hay explosión mientras el subpaso cumpla $h_{\rm sub}<1/\big(2\max_{l,m}(\varphi_{l,m}+|v_{l,m}|/\sqrt2)\big)$.
+  - Con los perfiles de la Fig. `fig: v_vs_r` ($\max|v|\approx6.8$, $\max\varphi\approx1.85$) alcanza con $h_{\rm sub}\lesssim0.075$.
+  - Tiempos exactos de explosión: $\operatorname{artanh}(\kappa/\varphi_0)/(2\kappa)$ si $\epsilon=\kappa^2>0$ y $\varphi_0>\kappa$; $1/(2\varphi_0)$ si $\epsilon=0$ y $\varphi_0>0$; $(\frac\pi2-\arctan(\varphi_0/\kappa))/(2\kappa)$ si $\epsilon=-\kappa^2<0$.
 - **Pseudocódigo** (Reviewer 1, punto 8): faltan
-  - los coeficientes de extrapolación para orden arbitrario (solo están los de orden 4, en la Figura 1);
-  - el orden de los subflujos A, B1 y B2;
+  - los coeficientes de extrapolación para orden arbitrario. Propuesta a confirmar con Deleo2016 o el código: $c_i=\prod_{j\ne i}n_i^2/(n_i^2-n_j^2)$ con $n_i=i$, $i=1,\dots,k$, aplicados con peso $c_i/2$ a cada orden ($AB$ y $BA$) para obtener orden $2k$. Para $k=2$ da los pesos de la Figura 1 ($-1/6$ y $2/3$). Son $k(k+1)$ composiciones por paso, lo que explica el costo cuadrático;
+  - **cómo se componen $B_1$ y $B_2$.** Si el subflujo $B$ se aproxima con un Lie–Trotter $S_{B_1}S_{B_2}$ dentro de un esquema $A$–$B$ extrapolado, el orden total baja a 1. Hay que confirmar con el código que $A$, $B_1$ y $B_2$ entran los tres en la extrapolación;
   - la paralelización;
-  - el criterio de parada.
+  - el criterio de parada (con el residuo $\mathcal R$ de la Observación 3.2(b));
+  - cómo se elige $\varphi_0=c|v_0|$.
+- **Largo** (opcional): la notación matricial $\Lambda$ aparece dos veces y el párrafo de las líneas ~651–655 repite en parte la introducción.
 
 ### Sección 5 (requiere cálculos nuevos)
 
