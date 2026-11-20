@@ -9,6 +9,9 @@
 \usepackage{subfigure}
 \usepackage{enumerate}
 \usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
 \usepackage{cleveref}
 \usepackage{color}
 \usepackage{booktabs}
@@ -136,7 +139,7 @@ Nematicons are often called solitons in the optics literature, but they do not i
 
 In this paper we present new results on the propagation and interaction of multiple solitary waves in NLC. On the analytical side, we extend to configurations with multiple beams the existence result for stationary solutions established in \cite{Panayotaros2014} for $N=1$, and we give a sharper characterization of the threshold separating the existence and non-existence regimes, closing the gap left by previous works. On the numerical side, we discretize the original system \eqref{eq: evol} directly, without predefined trial solutions, combining the discrete sine transform with time-splitting schemes. Stationary states are computed through a gradient flow, whose parabolic and irreversible nature is a difficulty: standard high-order splitting schemes require negative time steps \cite{Goldman1996}, which may cause instabilities or loss of accuracy. We therefore use splitting schemes combined with extrapolation techniques, which yield high-order integrators with positive time steps only. {\color{blue}Their convergence for irreversible problems was established in a general framework in \cite{Deleo2016}; the contribution of this work is their adaptation to the present nonlocal model. The material response couples all beams through a nonlocal elliptic equation; in the gradient flow it becomes a dynamical variable, and the power constraint introduces an additional nonlocal term. We decompose the system so that every subproblem is solved exactly in time: the linear parts are diagonal in the sine basis, the nonlinear parts are integrated in closed form at each grid point, and the constraint reduces to a scalar equation. Thus no inner iterations or auxiliary integrators are needed, and the temporal accuracy is determined only by the splitting and the extrapolation.} The resulting methods can be constructed with arbitrarily high order, their computational cost grows quadratically (rather than exponentially) with the order and becomes linear when they are implemented in parallel; unlike classical splitting methods, they do not guarantee exact conservation of a perturbed Hamiltonian, although a good approximation of the analytical Hamiltonian is observed in the numerical examples. Finally, we present simulations of multi-beam interactions and vortex-type solutions, and we analyze the temporal accuracy and computational cost of the schemes, showing that higher-order methods are obtained with moderate additional cost. The results agree with known qualitative features of the model, and the methodology can be adapted to other nonlocal nonlinear systems with similar structure.
 
-{The structure of this paper is as follows: \Cref{sec: preliminaries} introduces the necessary preliminaries. \Cref{sec: framework} establishes global well-posedness and conserved quantities (\Cref{th: well_posedness}), the existence of a threshold below which no stationary solutions exist (\Cref{pr: ground_state}), and the well-posedness of the associated parabolic system (\Cref{pr: well_posedness_parabolic}). \Cref{sec: numerical} describes the numerical method, and \Cref{sec: examples} presents numerical examples, including a convergence analysis in the time step and a comparison of execution times for different temporal orders.
+The structure of this paper is as follows: \Cref{sec: preliminaries} introduces the necessary preliminaries. \Cref{sec: framework} establishes global well-posedness and conserved quantities (\Cref{th: well_posedness}), the existence of a threshold below which no stationary solutions exist (\Cref{pr: ground_state}), and the well-posedness of the associated parabolic system (\Cref{pr: well_posedness_parabolic}). \Cref{sec: numerical} describes the numerical method, and \Cref{sec: examples} presents numerical examples, including a convergence analysis in the time step and a comparison of execution times for different temporal orders.
 
 \section{Preliminaries and Notation}
 \label{sec: preliminaries}
@@ -819,6 +822,59 @@ These formulas require $1 - \frac{2t}{P}\mathcal{E}(v(\tau),\varphi(\tau)) > 0$ 
 \frac{1}{4} \sigma_{j} \sum_{\lambda,\mu = 1}^{L-1} \theta^{2} (\lambda^{2} + \mu^{2}) |\widehat{v}_{j;\lambda,\mu}|^{2}
 - {\color{blue}\sum_{l, m = 1}^{L - 1} \varphi_{l,m} |v_{j;l,m}|^{2}} \right).
 \end{align*}
+
+{\color{blue}
+\subsection{Implementation}
+\label{ss: implementation}
+
+Both problems are integrated with the extrapolation method of \Cref{sec: TSM}, summarized in \Cref{alg: extrapolation}.
+Given the flows $S_{A}$ and $S_{B}$ of two subproblems and an integer $k \ge 1$, a step of size $h$ combines the $2k$ Lie--Trotter approximations computed with $i = 1,\ldots,k$ substeps of size $h/i$, in both orders, with the weights
+\begin{align}
+\label{eq: weights}
+c_{i} = \frac{1}{2}\prod_{\substack{l = 1\\ l \neq i}}^{k} \frac{i^{2}}{i^{2} - l^{2}}, \qquad i = 1,\ldots,k.
+\end{align}
+Since the two orders are adjoint to each other, the error expansion of their average contains only even powers of $h/i$, and the combination \eqref{eq: weights} yields a method of order $2k$ \cite{Chin2010, Deleo2016}; for $k = 2$ we recover the weights $-1/6$ and $2/3$ of \Cref{fig: fourth_order}.
+Each step requires $k(k+1)$ evaluations of each of the flows $S_{A}$ and $S_{B}$.
+The $2k$ approximations are independent: in our implementation, $k$ threads are used, the $i$-th one computing the two approximations with $i$ substeps, so that the wall-clock time of a step is that of $2k$ Lie--Trotter substeps.
+
+For the evolution problem \eqref{eq: evol}, $S_{A}$ is the flow of \eqref{eq: free_Schrodinger} and $S_{B}$ is the phase rotation \eqref{eq: evol_nolinear}, with $\phi$ computed from $u$ at the beginning of each substep.
+For the gradient flow \eqref{eq: grad_desc}, $S_{A}$ is the flow of \eqref{eq: linear_stationary}, and the flow $S_{B}$ of \eqref{eq: non_linear_stationary} is in turn approximated by \Cref{alg: extrapolation} applied to $S_{B_{1}}$ and $S_{B_{2}}$ with an integer $k'$; the overall order is then $\min(2k,2k')$.
+The computation of stationary states is summarized in \Cref{alg: stationary}.
+The initial datum is $(v_{0}, c\,|v_{0}|)$ with $c > 0$, and the constraint is $P = \mathcal{P}(v_{0})$, so that $\mathcal{P}(v_{0}) \le P$ holds (see \Cref{re: grad_flow}).
+The integration is carried out up to a final time $t_{f}$, and convergence is monitored through $\mathcal{P}$, $\mathcal{E}$, $\mathcal{J}$ and the stationary residual $\mathcal{R}$ of \Cref{re: grad_flow}, whose norms are computed with \eqref{eq: plancherel}, the Laplacians being evaluated with the DST.
+}
+
+\begin{algorithm}[ht!]
+\color{blue}
+\caption{{\color{blue}One step of the extrapolated splitting method of order $2k$ for $u' = A(u) + B(u)$.}}
+\label{alg: extrapolation}
+\begin{algorithmic}[1]
+\Require $u^{n}$, step $h$, integer $k \ge 1$, flows $S_{A}$ and $S_{B}$
+\For{$i = 1,\ldots,k$} \Comment{independent iterations, computed in parallel}
+  \State $\tau \gets h/i$, \quad $U_{i} \gets u^{n}$, \quad $W_{i} \gets u^{n}$
+  \For{$m = 1,\ldots,i$}
+    \State $U_{i} \gets S_{B}(\tau)\, S_{A}(\tau)\, U_{i}$ \Comment{$A$ first}
+    \State $W_{i} \gets S_{A}(\tau)\, S_{B}(\tau)\, W_{i}$ \Comment{$B$ first}
+  \EndFor
+\EndFor
+\State $u^{n+1} \gets \sum_{i=1}^{k} c_{i}\,(U_{i} + W_{i})$, with $c_{i}$ given by \eqref{eq: weights}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[ht!]
+\color{blue}
+\caption{{\color{blue}Computation of stationary states with the gradient flow \eqref{eq: grad_desc}.}}
+\label{alg: stationary}
+\begin{algorithmic}[1]
+\Require $v_{0}$, constant $c > 0$, step $h$, final time $t_{f}$, integers $k$ and $k'$
+\State $\varphi_{0} \gets c\,|v_{0}|$, \quad $P \gets \mathcal{P}(v_{0})$, \quad $(v,\varphi) \gets (v_{0},\varphi_{0})$, \quad $t \gets 0$
+\While{$t < t_{f}$}
+  \State $(v,\varphi) \gets$ one step of \Cref{alg: extrapolation} with $k$, where $S_{A}$ is the flow of \eqref{eq: linear_stationary} and $S_{B}$ is approximated by \Cref{alg: extrapolation} with $k'$ and the flows $S_{B_{1}}$, $S_{B_{2}}$
+  \State $t \gets t + h$
+  \State compute $\mathcal{P}(v)$, $\mathcal{E}(v,\varphi)$, $\mathcal{J}(v,\varphi)$ and $\mathcal{R}(t)$
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
 
 \section{Examples and Results}
 \label{sec: examples}

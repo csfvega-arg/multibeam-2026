@@ -37,7 +37,8 @@ Este archivo resume el trabajo hecho en conversaciones anteriores. Las respuesta
   - tocar solo lo pedido;
   - conservar todas las etiquetas `\label` que se referencian en otras secciones;
   - no inventar referencias bibliográficas.
-- **Compilación:** en las sesiones en la nube no hay LaTeX instalado, así que no se puede compilar ahí.
+- **Compilación:** las sesiones en la nube no traen LaTeX, pero se puede instalar con `apt-get install texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-publishers texlive-science texlive-bibtex-extra`. Compilar en una copia fuera del repo (para no dejar archivos auxiliares). Al 20/11/2026 compila sin errores ni referencias indefinidas.
+- **Paquetes agregados al preámbulo** (sin azul, porque es el preámbulo): `algorithm` y `algpseudocode`, antes de `cleveref`, con `\renewcommand{\algorithmicrequire}{\textbf{Input:}}`.
 
 ---
 
@@ -216,6 +217,16 @@ La Sección 4 era idéntica a la del original. Se verificaron todas las cuentas:
   - versión multifase con $\rho_j=(1-2t\mathcal E_j/P_j)^{-1/2}$;
   - condición $1-2t\mathcal E/P>0$, automática si $\mathcal E\le0$ (por (`eq: epsilon_neg`) cuando $\mathcal J_0<0$);
   - frase de que en los experimentos de la Sección 5 $\mathcal E<0$ (Fig. `fig: PyE`) y el paso es suficientemente chico para $B_1$.
+- **Cita del supuesto $\gamma_j=\gamma$:** `Alberucci2006` y `Assanto2008`.
+- **Pseudocódigo (Reviewer 1, punto 8): nueva Subsección 4.3, "Implementation"** (`ss: implementation`), todo en azul. Hecho a partir de los códigos.
+  - Pesos $c_i=\frac12\prod_{l\ne i}i^2/(i^2-l^2)$ para orden $2k$ (`eq: weights`).
+  - Justificación del orden: los dos órdenes son adjuntos, así que su promedio tiene desarrollo de error en potencias pares. Se cita `Chin2010` y `Deleo2016`.
+  - Costo: $k(k+1)$ evaluaciones de cada flujo por paso; con $k$ hilos, el tiempo de un paso es el de $2k$ subpasos.
+  - Qué son $S_A$ y $S_B$ en cada problema. En el estacionario, $S_B$ se aproxima a su vez con el mismo algoritmo aplicado a $B_1$ y $B_2$ con $k'$, y el orden total es $\min(2k,2k')$.
+  - Dato inicial $(v_0,c|v_0|)$, $P=\mathcal P(v_0)$, tiempo final $t_f$, monitoreo de $\mathcal P$, $\mathcal E$, $\mathcal J$ y $\mathcal R$.
+  - **Algoritmo 1** (`alg: extrapolation`): un paso del método de orden $2k$.
+  - **Algoritmo 2** (`alg: stationary`): cálculo de estados estacionarios.
+- **Llave sin cerrar de la línea 139:** se borró la `{` (borrado, no se ve en azul). Ya no aparece el aviso "\end occurred inside a group".
 
 ---
 
@@ -225,21 +236,20 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
 
 ### Secciones 1–3
 
-1. **Llave sin cerrar en la línea 139:** `{The structure of this paper...` abre una llave que nunca se cierra. El archivo tiene una `{` más que `}`. Compila con un aviso, pero conviene borrar esa `{`.
-2. **Comparación con métodos recientes de alto orden** (Reviewer 1, punto 2). No hay marcadores `[REF]` en el archivo. Candidatas, **a verificar**:
+1. **Comparación con métodos recientes de alto orden** (Reviewer 1, punto 2). No hay marcadores `[REF]` en el archivo. Candidatas, **a verificar**:
    - Bao, Jaksch y Markowich, JCP (2003);
    - Antoine, Bao y Besse, CPC (2013);
    - Bao y Du, SISC (2004);
    - Bao, Jiang, Tang y Zhang, JCP (2015);
    - Hansen y Ostermann, BIT (2009);
    - Castella, Chartier, Descombes y Vilmart, BIT (2009).
-3. **Afiliaciones** (M1, M2): están comentadas y el PDF muestra "1,1" sin direcciones. Hay que descomentarlas. En las líneas 33–80 queda además un frontmatter viejo comentado que conviene borrar.
-4. **Coeficientes iguales:** con $\sigma_j=\sigma$ y $\gamma_j=\gamma$, el problema variacional se reduce a un haz, porque $\rho=(\sum|v_j|^2)^{1/2}$ cumple $|\nabla\rho|^2\le\sum|\nabla v_j|^2$. Falta decidir si se incluye. Propuesta:
+2. **Afiliaciones** (M1, M2): están comentadas y el PDF muestra "1,1" sin direcciones. Hay que descomentarlas. En las líneas 33–80 queda además un frontmatter viejo comentado que conviene borrar.
+3. **Coeficientes iguales:** con $\sigma_j=\sigma$ y $\gamma_j=\gamma$, el problema variacional se reduce a un haz, porque $\rho=(\sum|v_j|^2)^{1/2}$ cumple $|\nabla\rho|^2\le\sum|\nabla v_j|^2$. Falta decidir si se incluye. Propuesta:
     $$\frac{\sigma_{\min}q}{\gamma_{\max}^2}P_0^{(1)*}\le P_0\le qP_0^{(1)*}\min_j\frac{\sigma_j}{\gamma_j^2}.$$
-5. **Citas a verificar:**
+4. **Citas a verificar:**
     - Lieb–Loss: Teorema 4.2, Sección 3.3, Teorema 3.4, Teorema 6.17 y Lema 7.17;
     - Cazenave: Proposición 1.7.1 (Strauss) y Capítulos 4 y 5 (argumento local de la Proposición 3.2).
-6. **Observación 3.2(b)** promete que "convergence is assessed numerically in Section 5": la Sección 5 tiene que mostrar el residuo (ver Sección 5).
+5. **Observación 3.2(b)** promete que "convergence is assessed numerically in Section 5": la Sección 5 tiene que mostrar el residuo (ver Sección 5).
 
 ### Sección 4
 
@@ -259,12 +269,7 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
   - Condición suficiente (no va en el artículo): si $\varphi\ge0$, $a=\varphi$, $b=|v|/\sqrt2$, entonces $(a+b)'\le2(a+b)^2$, y no hay explosión mientras el subpaso cumpla $h_{\rm sub}<1/\big(2\max_{l,m}(\varphi_{l,m}+|v_{l,m}|/\sqrt2)\big)$.
   - Con los perfiles de la Fig. `fig: v_vs_r` ($\max|v|\approx6.8$, $\max\varphi\approx1.85$) alcanza con $h_{\rm sub}\lesssim0.075$.
   - Tiempos exactos de explosión: $\operatorname{artanh}(\kappa/\varphi_0)/(2\kappa)$ si $\epsilon=\kappa^2>0$ y $\varphi_0>\kappa$; $1/(2\varphi_0)$ si $\epsilon=0$ y $\varphi_0>0$; $(\frac\pi2-\arctan(\varphi_0/\kappa))/(2\kappa)$ si $\epsilon=-\kappa^2<0$.
-- **Pseudocódigo** (Reviewer 1, punto 8): ya hay toda la información en los códigos (ver arriba). Falta escribirlo:
-  - fórmula de los coeficientes;
-  - secuencia de subflujos, incluida la extrapolación anidada de $B_1$ y $B_2$;
-  - paralelización;
-  - criterio de parada (hoy es un tiempo final fijo; habría que pasar a $\mathcal R(t)<$ tol o reportar $\mathcal R$);
-  - $\varphi_0=c|v_0|$.
+- **El Algoritmo 2 dice que se calcula $\mathcal R(t)$ en cada paso, pero el código todavía no lo hace.** Hay que agregarlo a `ModuloEstacionario.jl` / `stationary_52.jl` antes de reportar la Sección 5.
 - **Largo** (opcional): la notación matricial $\Lambda$ aparece dos veces y el párrafo de las líneas ~651–655 repite en parte la introducción.
 
 ### Sección 5 (requiere cálculos nuevos)
@@ -285,7 +290,7 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
   - perturbaciones controladas $\varepsilon\cos(m\theta)$, con sus tasas de crecimiento;
   - sensibilidad en $L$, $h$ y $R$;
   - tener en cuenta que la grilla cuadrada solo tiene simetría $D_4$.
-- **Parámetros faltantes:** $h$, $R$, $L$, $c$ y el orden del esquema, en 5.1, en el ejemplo de dos haces y en 5.2.
+- **Parámetros faltantes:** $h$, $R$, $L$, $c$ y el orden del esquema, en 5.1, en el ejemplo de dos haces y en 5.2. En 5.2, según el código: $k=4$ y $k'=3$ (Algoritmos 1 y 2), es decir orden efectivo 6, además de $R=20$, $L=128$, $c=0.1$ y $t_f=16$; el $h$ está a confirmar (ver Sección 4).
 - **5.2:**
   - "radius stabilizes" (M11);
   - la última frase quedó incompleta (línea ~992, "If we consider the initial data $\tilde v_0$…"). La idea es comparar $\mathcal J$ del vórtice con el de un dato radial de igual potencia: hay que correr ese caso y terminar la frase;
