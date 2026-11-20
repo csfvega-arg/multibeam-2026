@@ -1,0 +1,1545 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage[latin1]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage[english]{babel}
+\usepackage{subfigure}
+\usepackage{enumerate}
+\usepackage{graphicx}
+\usepackage{cleveref}
+\usepackage{color}
+\usepackage{booktabs}
+\usepackage{siunitx}
+
+\sisetup{
+  scientific-notation = true,
+  exponent-product = \times,
+  round-mode = figures,
+  round-precision = 3
+}
+
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{remark}{Remark}[section]
+
+\begin{document}
+	%%%%%%%%%%%%% chat %%%%%%%%%%%
+	\title{Analysis and high-order splitting methods for multi-beam interactions in nematic liquid crystals}
+			
+\author[IMAS,DM]{Roc\'io Balderrama}
+\ead{rbalde@dm.uba.ar}
+\author[IMAS,DM]{Diego Rial}
+\ead{drial@dm.uba.ar}
+\author[DM,IC]{Constanza S\'anchez de la Vega \corref{cor1}}
+\ead{csfvega@ic.fcen.uba.ar}
+	
+	\begin{abstract}
+		We study a coupled nonlinear Schrödinger--elliptic system arising in the modeling of interacting laser beams in nematic liquid crystals. The work addresses both the evolution problem and the computation of stationary states.
+		
+		On the analytical side, we extend known existence results for stationary solutions from the single-beam setting to configurations involving multiple interacting beams. In addition, we characterize the threshold separating existence and non-existence regimes for these stationary states.
+		
+		On the numerical side, we consider a class of time-splitting schemes combined with extrapolation techniques to construct high-order integrators adapted to the parabolic system associated with a gradient flow formulation. While the convergence of these schemes has been previously established in a general framework, their application to the present nonlocal model requires a suitable decomposition and careful implementation. The resulting approach avoids negative time steps and remains computationally efficient as the order increases.
+		
+		Numerical experiments illustrate the performance of the method in representative scenarios, including multi-beam interactions and vortex-type solutions. We analyze both accuracy and computational cost, showing that high-order approximations can be achieved with moderate additional computational effort. The results are consistent with qualitative behaviors reported in the literature and demonstrate that the proposed approach provides an efficient and reliable framework for the numerical simulation of nonlocal nonlinear wave models.
+	\end{abstract}
+	
+
+\cortext[cor1]{Constanza S\'anchez de la Vega}
+		          
+\affiliation[IMAS]{organization={IMAS (UBA-CONICET)},
+			addressline={Intendente G\"uiraldes 2160 - Ciudad Universitaria}, 
+			postcode={C1428EGA}, 
+			city={Buenos Aires},
+			state={CABA},
+			country={Agentina}}
+		
+\affiliation[DM]{organization={Departamento de Matematica, FCEyN-UBA},
+	addressline={Intendente G{\"u}iraldes 2160 - Ciudad Universitaria}, 
+	postcode={C1428EGA}, 
+	city={Buenos Aires},
+	state={CABA},
+	country={Agentina}}
+		
+\affiliation[IC]{organization={Instituto de Calculo (UBA-CONICET)},
+				addressline={Intendente G{\"u}iraldes 2160 - Ciudad Universitaria}, 
+				postcode={C1428EGA}, 
+				city={Buenos Aires},
+				state={CABA},
+				country={Agentina}}            
+		
+	
+
+\begin{keyword}
+nematicons, time splitting methods, spectral methods
+
+\MSC[2008]
+76A15, 65P10, 65K05
+\end{keyword}
+
+\maketitle
+
+\section{Introduction}
+
+The propagation of light beams in nematic liquid crystals has attracted considerable attention due to its relevance in nonlinear optics and its ability to sustain self-localized structures such as nematicons. These phenomena are typically described by coupled systems consisting of a nonlinear Schrödinger-type equation for the optical field and an elliptic equation modeling the material response. Such models incorporate nonlocal interactions and exhibit a wide range of behaviors, including beam interaction, pattern formation, and vortex dynamics.
+
+The mathematical analysis of these systems has been extensively developed in the case of a single beam, where existence and stability properties of stationary solutions can be obtained using variational or integral formulations. In contrast, the multi-beam setting remains less understood, particularly regarding the existence and structure of stationary states.
+
+In this work, we examine the equations governing the propagation of $N$ in\-co\-her\-ent\-ly  interacting beams in nematic liquid crystals, as derived in \cite{Assanto2020}. These equations, which describe the evolution of the beam amplitudes and the material response, are given by:
+\begin{subequations}
+\label{eq: evol}
+\begin{align}
+\label{eq: evol_u}
+0 & = \mathbf{i} \frac{\partial u_{j}}{\partial z} + \frac{1}{2} \sigma_{j} \nabla^{2} u_{j} + 2 \gamma_{j} \phi u_{j}, \quad j = 1,\ldots,N, \\
+\label{eq: evol_phi}
+0 & = \frac{1}{2}\nu \nabla^{2} \phi - q \phi + \sum_{j=1}^{N} \gamma_{j} |u_{j}|^{2},
+\end{align}
+\end{subequations}
+where $u_{j}(\mathbf{r},z) \in \mathbb{C}$ represents the envelope of the dominant transverse component of the electric field, and
+$\phi(\mathbf{r},z) \in \mathbb{R}$ denotes the scalar field associated with the material response.
+The variables $\mathbf{r} = (x,y) \in \mathbb{R}^{2}$ and $z \in \mathbb{R}$ are spatial coordinates.
+In these equations, $\sigma_{j}$ are the diffraction coefficients, and $\gamma_{j}$ are the coupling coefficients,
+while $\nu$ and $q$ represent the strength of the elastic response and the low-frequency pre-tilting field, respectively.
+All parameters are assumed to be positive constants.
+
+The equations \eqref{eq: evol} are generalized to account for the fact that the $N$ beams may have distinct wavelengths.
+As such, the diffraction coefficients $\sigma_{j}$ and coupling coefficients $\gamma_{j}$ can vary for each beam.
+However, for the near-infrared and visible light typically used in experiments, these coefficients usually differ by only a few percent,
+making it reasonable to approximate them as equal, see \cite{Alberucci2006, Laudyn2017}.
+
+In \cite{Assanto2020}, Assanto et al. explored the application of nonlinear wave theory to light beams in nematic liquid crystals (NLC),
+with a focus on nematicons--stable optical solitary waves based on molecular reorientation.
+These structures are governed by coupled ($2+1$)-dimensional equations:
+a nonlinear Schr\"odinger (NLS) type equation for the light beam and an elliptic equation describing the material response.
+While nematicons are often termed solitons in the optics literature, they do not interact in the conventional manner and lack explicit analytical solutions.
+As a result, numerical methods are essential for studying these nonlinear dispersive waves.
+
+The interaction of two spinning solitary waves ($N=2$), also known as two-color nematicons, in bulk nematic liquid crystals was studied in
+\cite{Assanto2008, Skuse2009}.
+In these articles, the authors derived modulation equations for the evolution of the beams by inserting a suitable trial function into an averaged Lagrangian
+formulation of the governing equations for the two-color nematicons. Their results demonstrate a strong agreement between approximate and numerical
+solutions.
+
+For the case $N = 1$, Yakimenko et al. \cite{Yakimenko2005} obtained stationary vortex solutions by transforming the system into an integral eigenvalue
+problem. The stability of these solutions was analyzed by studying small perturbations.
+
+In this paper, we present new results on the propagation and interaction of multiple solitary waves in nematic liquid crystals.
+We extend the existence result of stationary solutions for the case $N=1$, established in \cite{Borgna2014}, to configurations involving multiple beams.
+Moreover, our result provides a sharper characterization than previous works, as they eliminate the gap in the threshold separating the existence
+and non-existence regimes for stationary solutions.
+
+From a computational perspective, numerical simulations play a central role in exploring these regimes, as explicit solutions are generally not available.
+Time-splitting methods combined with spectral discretizations are widely used for nonlinear dispersive equations due to their efficiency and flexibility. However, when computing stationary solutions via gradient flow formulations, the resulting systems are parabolic and irreversible. In this context, standard high-order splitting schemes  involve negative time steps \cite{Goldman1996}, which may lead to instabilities or loss of accuracy.
+
+
+In previously cited works, a variational approach based on trial solutions with a finite number of parameters to be determined is employed to find approximate solutions, see \cite{Assanto2020}. In contrast, we propose a different numerical method that directly discretizes the original system \eqref{eq: evol}, without relying on predefined trial solutions.
+We adopt a class of time-splitting schemes combined with extrapolation techniques that allow the construction of high-order integrators without negative time steps. Although the convergence of these methods has been established in a general setting \cite{Deleo2016}, their application to the present nonlocal model requires a suitable decomposition of the system and an efficient numerical implementation. In particular, we combine these techniques with spectral discretization based on the discrete sine transform, leading to an approach that is both accurate and computationally tractable.
+ The proposed approach is well suited to this model, easy to implement, and computationally inexpensive, while providing accurate results. 
+
+In addition, these methods can be constructed to achieve arbitrarily high order accuracy, exhibit quadratic rather than exponential growth in computational complexity with respect to the order, and are well suited for parallel implementation, in which case the computational complexity is linear. 
+
+Furthermore, unlike classical splitting methods, these extrapolation-based methods do not naturally guarantee the exact conservation of a perturbed Hamiltonian in the discrete sense. Instead, a good approximation of the analytical Hamiltonian is observed, as illustrated in the numerical examples.
+
+We present numerical simulations illustrating the behavior of the system in several relevant configurations, including multi-beam interactions and vortex-type solutions. We analyze the accuracy and computational cost of the proposed schemes, showing that higher-order methods can be achieved with moderate additional cost. The numerical results are in agreement with known qualitative features of the model and provide further insight into the dynamics of interacting beams.
+
+The combination of analytical results and efficient numerical techniques provides a practical framework for the study of nonlinear wave propagation in nematic liquid crystals. Moreover, the methodology can be adapted to other systems with similar structure, making it a useful tool for the numerical investigation of nonlocal nonlinear models.
+
+
+The structure of this paper is as follows: In \Cref{sec: preliminaries}, we introduce the necessary preliminaries that will be used throughout the
+article. In \Cref{sec: TSM}, we discuss the general concepts of temporal decomposition methods, which are utilized to find approximate solutions for
+the evolution problem and the stationary solutions using gradient descent. \Cref{sec: framework} provides the theoretical foundation for these
+methods, analyzing global well-posedness and conserved quantities. \Cref{th: well_posedness} establishes the existence, uniqueness, and power
+conservation of each beam, as well as the conservation of the associated Hamiltonian function. \Cref{pr: ground_state} demonstrates the existence
+of a threshold below which no stationary solutions exist, consistent with results from \cite{Panayotaros2014} and \cite{Borgna2018}.
+In \Cref{pr: well_posedness_parabolic}, we prove the well-posedness of the parabolic system associated with the gradient descent method.
+\Cref{sec: numerical} describes the numerical method used to solve both the evolution and stationary problems.
+It shows how the problems are decomposed into two or more subproblems and how to solve them.
+Finally, in \Cref{sec: examples}, we present several numerical examples of interest for potential applications.
+We also analyze the temporal accuracy and computational cost of the proposed numerical schemes for the
+beam interaction model in nematic liquid crystals. The study includes a convergence analysis with respect to the time step and a
+comparison of execution times for different temporal orders.
+
+\section{Preliminaries and Notation}
+\label{sec: preliminaries}
+
+This section provides the theoretical foundations and notational tools necessary for the analysis and numerical solution of the problems
+discussed in this work.
+We begin by reviewing key results that will be used to establish the well-posedness and other properties of the system
+\eqref{eq: evol}, as detailed in \Cref{sec: framework}.
+In particular, we present Young's inequality, which plays a central role in bounding various terms in the analysis.
+Next, we define radial and vortex functions, which are important for describing the symmetries of the problem in two-dimensional spaces.
+These functions are used to model certain types of solutions that exhibit rotational invariance, and their properties are crucial for the
+subsequent numerical treatment.
+We also recall the Gagliardo--Nirenberg inequalities, which provide estimates for the norms of functions and their derivatives.
+These inequalities will be useful for controlling the behavior of solutions in different spaces.
+Finally, we introduce the Discrete Sine Transform (DST), which is employed in the discretization process.
+This transform is particularly effective for problems defined on bounded domains with Dirichlet boundary conditions,
+and it will be used to efficiently handle the numerical solution of the subproblems in \Cref{sec: numerical}.
+These preliminaries set the stage for the more detailed analysis and computation presented later in the paper.
+
+\subsection{Young's inequality}
+
+Let $a, b > 0$ and $1 < p_{1},p_{2} < \infty$ with $1/p_{1} + 1/p_{2} = 1$. Then, we have
+\begin{align*}
+ a b = \min_{t > 0} \frac{t^{p_{1}} a^{p_{1}}}{p_{1}} +  \frac{t^{-p_{2}} b^{p_{2}}}{p_{2}}.
+\end{align*}
+Therefore, for any $\alpha > 0$ there exists $\beta > 0$ such that $a b \le \alpha a^{p_{1}} +  \beta b^{p_{2}}$.
+
+\subsection{Radial and vortex functions}
+\label{se: radial and vortex}
+A function $u : \mathbb{R}^2 \to \mathbb{C}$ is said to be radial if there exists a function $u^* : \mathbb{R}_+ \to \mathbb{C}$ such that
+$u(\mathbf{r}) = u^*(r)$, where $\mathbf{r} = (x, y)$ and $r = |\mathbf{r}|$.
+It follows that if $u$ and $v$ are radial functions, then both $u . v$ and $u * v$ are also radial.
+It is straightforward to prove that the following statements are equivalent:
+\begin{enumerate}[{\rm (i)}]
+  \item $u$ is radial.
+  \item For all $g \in \mathbb{SO}(2)$, we have $u(g \mathbf{r}) = u(\mathbf{r})$.
+\end{enumerate}
+More generally, for any $n \in \mathbb{Z}$, we define the linear space of vortex functions
+\begin{align*}
+  V_n = \left\{ u : \mathbb{R}^2 \to \mathbb{C} : u(\mathbf{r}) = (x + \mathbf{i} y)^n u^*(r), \text{ with } u^* \text{ radial} \right\},
+\end{align*}
+where it is clear that $V_{0}$ is the space of radial functions. Moreover, we have the relation $V_{n_1} \, V_{n_2} = V_{n_1 + n_2}$.
+A direct calculation shows that if $u \in V_{n}$, then $|u| \in V_{0}$. In addition, if $u$ is smooth, we have
+\begin{align*}
+  \nabla^2 u(\mathbf{r}) = (x + i y)^n \left( \frac{2n + 1}{r} \frac{d u^*}{dr}(r) + \frac{d^2 u^*}{dr^2}(r) \right),
+\end{align*}
+therefore, $\nabla^{2} u \in V_{n}$.
+The following statements are also equivalent:
+\begin{enumerate}[{\rm (i)}]
+  \item\label{it: u in V} $u \in V_n$.
+  \item\label{it: u vortice} If $g \in \mathbb{SO}(2)$ is a rotation by angle $\theta$, then $u(g \mathbf{r}) = e^{\mathbf{i} n \theta} u(\mathbf{r})$.
+  \begin{align*}
+    u(g \mathbf{r}) = e^{\mathbf{i} n \theta} u(\mathbf{r}).
+  \end{align*}
+\end{enumerate}
+The implication $\eqref{it: u in V} \Rightarrow \eqref{it: u vortice}$ is straightforward. For the converse, we define the function
+$w(\mathbf{r}) = (x + \mathbf{i} y)^{-n} u(\mathbf{r})$. Using \eqref{it: u vortice}, for any $g \in \mathbb{SO}(2)$, we have
+\begin{align*}
+  w(g \mathbf{r}) &= e^{-\mathbf{i} n \theta} (x + \mathbf{i} y)^{-n} u(g \mathbf{r})
+  = (x + \mathbf{i} y)^{-n} u(\mathbf{r}) = w(\mathbf{r}).
+\end{align*}
+Therefore, $w(\mathbf{r}) = w^*(r)$ is radial, which implies that $u(\mathbf{r}) = (x + \mathbf{i} y)^n w^*(r)$,
+and then $u \in V_{n}$.
+
+\subsection{Gagliardo--Nirenberg inequalities}
+
+We recall the well-known inequalities:
+\begin{align}
+\label{eq: Gagliardo-Nirenberg-ineq}
+\|v\|_{L^{q}(\mathbb{R}^{2})} \le C_{p,q,r} \|v\|_{L^{r}(\mathbb{R}^{2})}^{1-\theta} \|\nabla v\|_{L^{p}(\mathbb{R}^{2})}^{\theta},
+\end{align}
+where
+\begin{align*}
+\frac{1}{q} - \frac{1}{r} = \left( \frac{1}{p} - \frac{1}{2} - \frac{1}{r} \right) \theta,
+\end{align*}
+and $0 \le \theta < 1$, $1 \leq p, q, r \leq \infty$.
+By taking $q = 4$, $p = 2$, $r = 2$ and $\theta = \frac{1}{2}$, we obtain the Ladyzhenskaya inequality:
+\begin{align}
+\label{eq: Ladyzhenskaya}
+\|v\|_{L^{4}(\mathbb{R}^{2})} \le C \|v\|_{L^{2}(\mathbb{R}^{2})}^{1/2} \|\nabla v\|_{L^{2}(\mathbb{R}^{2})}^{1/2}.
+\end{align}
+For $q = 3$, $p = 2$, $r = 2$ and $\theta = \frac{1}{3}$, it holds
+\begin{align}
+\label{eq: L3}
+\|v\|_{L^{3}(\mathbb{R}^{2})} \le C \|v\|_{L^{2}(\mathbb{R}^{2})}^{2/3} \|\nabla v\|_{L^{2}(\mathbb{R}^{2})}^{1/3}.
+\end{align}
+
+In what follows we describe the discrete sine transform and its properties which will be used in \Cref{sec: numerical} to discretize the solutions of the subproblems.
+
+\subsection{Discrete sine transform}
+\label{se: DST}
+We focus on functions defined on a bounded domain $\Omega = \left[-R, R\right] \times \left[-R, R\right]$,
+where $R > 0$, and subject to homogeneous Dirichlet boundary conditions on $\partial \Omega$.
+Any function can be expressed as
+\begin{align*}
+v(\mathbf{r}) = \sum_{\lambda, \mu \in \mathbb{N}} \tilde{v}_{\lambda, \mu} \psi_{\lambda, \mu}(\mathbf{r}),
+\end{align*}
+where $\psi_{\lambda, \mu}(\mathbf{r}) = \sin\left(\lambda \theta (x + R)\right) \sin\left(\mu \theta (y + R)\right)$, and $\theta = \frac{\pi}{2 R}$.
+The functions $\psi_{\lambda, \mu}$ form an orthogonal basis for $L^{2}(\Omega)$, i.e.
+\begin{align*}
+ \int_{\Omega} \psi_{\lambda', \mu'}(\mathbf{r}) \psi_{\lambda, \mu}(\mathbf{r}) \, d\mathbf{r} = \delta_{\lambda',\lambda} \delta_{\mu',\mu} R^{2}.
+\end{align*}
+Considering the linear subspace $X_{L}$ spanned by $\left\{\psi_{\lambda, \mu} : \lambda, \mu = 1, \ldots, L-1\right\}$, for $v, w \in X_{L}$, we have:
+\begin{align} \label{eq: cuadratura}
+ \int_{\Omega} \overline{w}(\mathbf{r}) v(\mathbf{r}) \, d\mathbf{r} = R^{2}
+ \sum_{\lambda, \mu = 1}^{L-1} \overline{\tilde{w}}_{\lambda, \mu} \tilde{v}_{\lambda, \mu}.
+\end{align}
+If we consider the discretization of the interior of $\Omega$ with the grid $(x_{l}, y_{m})$ where $x_{l} = -R + l \delta$, $y_{m} = -R + m \delta$, with
+$l, m = 1, \ldots, L-1$ and $\delta = \frac{2 R}{L}$, we get:
+\begin{align}
+\label{eq: Parseval}
+ \int_{\Omega} \overline{w}(\mathbf{r}) v(\mathbf{r}) \, d\mathbf{r}
+ = \frac{4 R^{2}}{L^{2}} \sum_{l, m = 1}^{L-1} \overline{w}(x_{l}, y_{m}) v(x_{l}, y_{m}).
+\end{align}
+In particular, the coefficients of $v$ can be computed using the formula
+\begin{align} \label{eq: vmonios}
+\tilde{v}_{\lambda, \mu} & = \frac{4}{L^{2}} \sum_{l, m = 1}^{L-1} \psi_{\lambda, \mu}(x_{l}, y_{m}) v(x_{l}, y_{m})\\
+& = \frac{4}{L^{2}} \sum_{l, m = 1}^{L-1} \sin\left(\tfrac{\pi}{L} \lambda l\right) \sin\left(\tfrac{\pi}{L} \mu m\right) v(x_{l}, y_{m}) \nonumber,
+\end{align}
+and at the grid points, we have
+\begin{align} \label{eq: vlm}
+v(x_{l}, y_{m}) = \sum_{\lambda, \mu = 1}^{L-1} \psi_{\lambda, \mu}(x_{l}, y_{m}) \tilde{v}_{\lambda, \mu}
+ = \sum_{\lambda, \mu = 1}^{L-1} \sin\left(\tfrac{\pi}{L} \lambda l\right) \sin\left(\tfrac{\pi}{L} \mu m\right) \tilde{v}_{\lambda, \mu}.
+\end{align}
+If $v \in \mathbb{C}^{(L-1) \times (L-1)}$ is the matrix given by $v_{l,m} = v(x_{l}, y_{m})$, the Discrete Sine Transform of type I (DST-I) is defined as
+\begin{align} \label{eq: dstI}
+ \widehat{v}_{\lambda,\mu} = \mathrm{DST}(v)_{\lambda, \mu} = \frac{2}{L} \sum_{l, m = 1}^{L-1} \psi_{\lambda, \mu}(x_{l}, y_{m}) v_{l,m}
+ = \frac{L}{2} \tilde{v}_{\lambda, \mu},
+\end{align}
+where we have used \eqref{eq: vmonios} in the last equality. Also using \eqref{eq: vlm} and \eqref{eq: dstI} we obtain
+\begin{align*}
+ v_{l,m} = \mathrm{DST}(\widehat{v})_{l, m} = \frac{2}{L} \sum_{l, m = 1}^{L-1} \psi_{\lambda, \mu}(x_{l}, y_{m}) \widehat{v}_{\lambda,\mu}.
+\end{align*}
+Therefore, from \eqref{eq: cuadratura} and \eqref{eq: Parseval}, the Plancherel equality is verified
+\begin{align} \label{eq: plancherel}
+ \sum_{l, m = 1}^{L-1} \overline{w}(x_{l}, y_{m}) v(x_{l}, y_{m})
+ = \sum_{\lambda, \mu = 1}^{L-1} \overline{\widehat{w}}_{\lambda, \mu} \widehat{v}_{\lambda, \mu}
+ = \frac{L^{2}}{4 R^{2}} \int_{\Omega} \overline{w}(\mathbf{r}) v(\mathbf{r}) \, d\mathbf{r}.
+\end{align}
+For its definition and properties, we refer to \cite{Britanak2007} (see also \cite{Strang1999, Konyaev2011} for efficient implementations).
+Similar to the discrete Fourier transform, when $L$ is a power of 2, the computational cost of calculating DST is $O(L^{2} \log(L))$.
+
+Finally, we have
+\begin{align*}
+ \left(\nabla^{2} v \right)_{l, m}
+ = -\sum_{\lambda, \mu = 1}^{L-1} \theta^{2} (\lambda^{2} + \mu^{2}) \psi_{\lambda, \mu}(x_{l}, y_{m}) \tilde{v}_{\lambda, \mu},
+\end{align*}
+and then $\widehat{(\nabla^{2} v)}_{\lambda, \mu}= -\theta^{2} (\lambda^{2} + \mu^{2}) \widehat{v}_{\lambda, \mu}$.
+From Green identity, if $v \in X_{L}$
+\begin{align} \label{eq: norma2_laplaciano}
+ \int_{\Omega} |\nabla v(\mathbf{r})|^{2} \, d\mathbf{r}
+ = -\int_{\Omega} \overline{v}(\mathbf{r}) \nabla^{2} v(\mathbf{r}) \, d\mathbf{r}
+ = \frac{4 R^{2}}{L^{2}} \sum_{\lambda,\mu = 1}^{L-1} \theta^{2} (\lambda^{2} + \mu^{2}) |\widehat{v}_{\lambda,\mu}|^{2}.
+\end{align}
+
+\subsection{Time Splitting Methods}
+\label{sec: TSM}
+The \textit{Time Splitting Method (TSM)} is based on decomposing a complex problem $u_z = A(u) + B(u)$ into two simpler subproblems,
+$u_z = A(u)$ and $u_z = B(u)$, which are solved independently. An approximate solution to the original problem is then obtained by alternately solving these
+subproblems. For instance, the \textit{Lie-Trotter method} solves the first subproblem for one time step and then uses the result as the initial condition
+for the second subproblem. This process is repeated to produce an approximation of the original solution.
+
+The \textit{Strang method} improves upon this by modifying the order in which the subproblems are solved, achieving second-order accuracy. More sophisticated
+TSM variants allow for arbitrary convergence orders by considering compositions of flows with varying step sizes. This involves combining resolutions of each
+subproblem with different time steps to ensure the desired accuracy.
+
+Higher-order TSMs are presented in \cite{Ruth1983, Neri1987, Yoshida1990}. These methods are particularly advantageous for semilinear problems, as the linear
+subproblem can be efficiently handled using spectral methods, which can be solved via Fast Fourier Transforms (FFT). However, these methods have two main
+drawbacks: the number of steps increases exponentially with the order, and some steps involve negative time intervals. This issue is not exclusive to
+Yoshida's method, but affects all methods of order greater than two, as noted by Goldman and Kaper (\cite{Goldman1996}).
+
+The \textit{extrapolation methods} based on Lie-Trotter-type integrators provide high accuracy without requiring negative time intervals, overcoming some of
+the limita\-tions encountered in reaction-diffusion problems.
+
+An example of a fourth-order integrator is shown in \Cref{fig: fourth_order}, which utilizes different combinations of steps along with a
+weighted scheme.
+\begin{figure}[ht!]
+\centering
+\includegraphics[scale=0.7]{graphics/paralelo_bn.eps}
+\caption{\label{fig: fourth_order} Fourth-order integrator: \( S_A \) and \( S_B \) represent the flows associated with subproblems A and B, respectively.
+The weights are \( w_1 = -1/6 \) and \( w_2 = 2/3 \).}
+\end{figure}
+This approach can be implemented in parallel, distributing the computational workload among multiple processors.
+For further details on these methods, we refer to the works in \cite{Chin2010, Borgna2014, Deleo2016}.
+
+\section{Theoretical Framework}
+\label{sec: framework}
+\subsection{Evolution Problem}
+The field $\phi$ can be obtained  from \eqref{eq: evol_phi} as
+\begin{align*}
+\phi = \Phi(u) = G_{\nu,q} * \sum_{j=1}^{N} \gamma_{j} |u_{j}|^{2},
+\end{align*}
+with $G_{\nu,q}(\mathbf{r}) = (\pi \nu)^{-1} K_{0}(\sqrt{2q/\nu} |\mathbf{r}|)$,
+where $K_{0}$ is the modified Bessel function of the second kind, order $0$.
+Indeed, by applying the Fourier Transform to \eqref{eq: evol_phi} we obtain
+$2 \pi^{2}  \nu |\mathbf{\xi}|^{2} \widehat{\phi} + q \widehat{\phi} = \widehat{w}$, where
+\begin{align*}
+w = \sum_{j=1}^{N} \gamma_{j} (|u_{j}|^{2}),
+\end{align*}
+and using $\widehat{G}_{\nu,q}(\mathbf{\xi}) = (2 \pi^{2}  \nu |\mathbf{\xi}|^{2} + q)^{-1}$, we see that the statement holds.
+Then, we can rewrite \eqref{eq: evol_u} as
+\begin{align}
+\label{eq: evol_u_2}
+0 & = \mathbf{i} \frac{\partial u_{j}}{\partial z} + \frac{1}{2} \sigma_{j} \nabla^{2} u_{j}
++ 2 \gamma_{j} \left(\sum_{k = 1}^{N} \gamma_{k} G_{\nu,q}*|u_{k}|^{2}\right) u_{j}.
+\end{align}
+
+Classical theory allows us to obtain the following result:
+\begin{theorem}
+\label{th: well_posedness}
+For all $u_{0} \in H^{1}(\mathbb{R}^{2},\mathbb{C}^{N})$, the Cauchy problem associated with equations
+\eqref{eq: evol_u_2} with $u(0) = u_{0}$ is well-posed, i.e., there exists a unique solution
+$u \in C(\mathbb{R}, H^{1}(\mathbb{R}^{2},\mathbb{C}^{N}))$ to the initial value problem,
+and the solution depends continuously on the initial data $u_{0}$.
+Furthermore, $\mathcal{P}(u)$ and $\mathcal{H}(u)$ are conserved quantities, where
+\begin{subequations}
+\label{eq: cons_quant}
+\begin{align}
+\label{eq: charge}
+\mathcal{P}(u) & = \sum_{j=1}^{N} \int_{\mathbb{R}^{2}} \frac{1}{2} |u_{j}|^{2} d\mathbf{r}, \\
+\label{eq: hamiltonian}
+\mathcal{H}(u) & = \sum_{j=1}^{N} \int_{\mathbb{R}^{2}} \left(\frac{1}{4} \sigma_{j} |\nabla u_{j}|^{2}
+- \frac{1}{2} \sum_{k = 1}^{N} \gamma_{j} \gamma_{k} \left( G_{\nu,q} * |u_{k}|^{2} \right) |u_{j}|^{2} \right) d\mathbf{r}.
+\end{align}
+\end{subequations}
+\end{theorem}
+\begin{proof}
+The proof follows the ideas in (\cite{Panayotaros2014}), corresponding to the case $N = 1$.
+For the general form of the nonlinear Schr\"odinger equation with a Hartree-type potential, we
+refer to \cite{Cazenave2003}.
+\end{proof}
+% \begin{remark}
+% The Hamiltonian can be written in the form $\mathcal{H}(u) = \sum_{j = 1}^{N} \mathcal{H}_{j}(u)$, where
+%  \begin{align*}
+%  \mathcal{H}_{j}(u) & = \int_{\mathbb{R}^{2}} \left( \frac{1}{4} \sigma_{j} |\nabla u_{j}|^{2}
+%  - \frac{1}{2} \sum_{k = 1}^{N} \gamma_{j} \gamma_{k} \left( G_{\nu,q} * |u_{k}|^{2} \right) |u_{j}|^{2} \right) d\mathbf{r} \\
+%  & = \int_{\mathbb{R}^{2}} \left( \frac{1}{4} \sigma_{j} |\nabla u_{j}|^{2} - \frac{1}{2} \gamma_{j} \phi |u_{j}|^{2} \right) d\mathbf{r}.
+%  \end{align*}
+% \end{remark}
+
+\begin{remark} \label{re: norma_uj_se_conserva} In fact, each of the quantities $\|u_{j}\|_{L^{2}(\mathbb{R}^{2})}^{2}$ is conserved,
+given that for all $(\mathbf{r},z) \in \mathbb{R}^{2} \times [0,\zeta]$, it holds that $\phi(\mathbf{r},z) \in \mathbb{R}$. Also, since $G_{\nu,q} \in L^{2}(\mathbb{R}^{2})$, by Young's inequality we have
+\begin{align*}
+  \|G_{\nu,q}*|u_{k}|^{2}\|_{L^{2}(\mathbb{R}^{2})} \le \|G_{\nu,q}\|_{L^{2}(\mathbb{R}^{2})} \||u_{k}|^{2}\|_{L^{1}(\mathbb{R}^{2})}
+  = \|G_{\nu,q}\|_{L^{2}(\mathbb{R}^{2})} \|u_{k}\|_{L^{2}(\mathbb{R}^{2})}^{2}.
+\end{align*}
+From \eqref{eq: Ladyzhenskaya} we get
+$\|u_{j}\|_{L^{4}(\mathbb{R}^{2})}^{2} \le C \|\nabla u_{j}\|_{L^{2}(\mathbb{R}^{2})} \|u_{j}\|_{L^{2}(\mathbb{R}^{2})}$,
+therefore, by H\"older's inequality, we obtain
+\begin{align*}
+  \int_{\mathbb{R}^{2}} \left(G_{\nu,q}*|u_{k}|^{2}\right) |u_{j}|^{2} d\mathbf{r} & \le
+  \|G_{\nu,q}*|u_{k}|^{2}\|_{L^{2}(\mathbb{R}^{2})} \||u_{j}|^{2}\|_{L^{2}(\mathbb{R}^{2})} \\ & \le
+  C \|G_{\nu,q}\|_{L^{2}(\mathbb{R}^{2})} \mathcal{P}(u_{0})^{3/2} \|\nabla u_{j}\|_{L^{2}(\mathbb{R}^{2})}.
+\end{align*}
+Thus, we have
+\begin{align*}
+	\|u(t)\|^{2}_{H^{1}(\mathbb{R}^{2})} &= \sum_{j=1}^{N}\|u_{j}(t)\|^{2}_{L^{2}(\mathbb{R}^{2})}+
+	\sum_{j=1}^{N}\|\nabla u_{j}(t)\|^{2}_{L^{2}(\mathbb{R}^{2})} \\
+	& \le 2 \mathcal{P}(u_0)+ C \sum_{j=1}^{N} \frac{1}{4} \sigma_j \|\nabla u_{j}(t)\|^{2}_{L^{2}(\mathbb{R}^{2})} \\
+		& = 2\mathcal{P}(u_0)+ C \mathcal{H}(u_0)+ C \|G_{\nu,q}\|_{L^{2}(\mathbb{R}^{2})} \mathcal{P}(u_{0})^{3/2} \sum_{j=1}^{N} \|\nabla u_{j}\|_{L^{2}(\mathbb{R}^{2})}
+\end{align*}
+from where, using Young's inequality, we obtain that $\|u(t)\|_{H^{1}(\mathbb{R}^{2})}$ is controlled by $\mathcal{P}(u_0)$ and $\mathcal{H}(u_0)$.
+\end{remark}
+
+\subsection{Stationary Problem}
+
+In this section we study the existence of solutions $(v, \varphi)$ of the stationary
+problem associated to the system \eqref{eq: evol}. More precisely, we search for solutions
+$u_j(\mathbf{r}, z) = e^{i \omega z} v_j(\mathbf{r})$ with $\omega \in \mathbb{R}$ and $\phi(\mathbf{r},z) = \varphi(\mathbf{r})$, from where
+system \eqref{eq: evol} becomes
+\begin{subequations}
+\label{eq: stationary}
+\begin{align}
+ 0 & = \frac{1}{2} \sigma_{j} \nabla^{2} v_{j} + 2 \gamma_{j} \varphi v_{j} - \omega v_{j}, \\
+ 0 & = \frac{1}{2} \nu \nabla^{2} \varphi - q \varphi + \sum_{j = 1}^{N} \gamma_{j} |v_{j}|^{2}.
+\end{align}
+\end{subequations}
+To find a solution of \eqref{eq: stationary}, we study a variational problem.
+% Define
+% $I_{P} = \inf\left\{\mathcal{J}(v, \varphi): (v, \varphi) \in S_{P}\right\}$ where
+% $S_{P} = \left\{(v,\varphi) \in H^{1}(\mathbb{R}^{2},\mathbb{C}^{N}) \times H^{1}(\mathbb{R}^{2}): \mathcal{P}(v) = P\right\}$,
+Consider the functional
+\begin{align}
+\label{eq: variational}
+ \mathcal{J}(v, \varphi) & = \mathcal{E}(v, \varphi) + \mathcal{I}(\varphi)
+\end{align}
+with
+\begin{align*}
+ \mathcal{E}(v, \varphi) & = \sum_{j = 1}^{N} \int_{\mathbb{R}^{2}} \left(\frac{1}{4} \sigma_{j} |\nabla v_{j}|^{2}
+ - \gamma_{j} \varphi |v_{j}|^{2}\right) d\mathbf{r}
+\end{align*}
+and
+\begin{align*}
+\mathcal{I}(\varphi)=\int_{\mathbb{R}^{2}}
+\left(
+% \sum_{j = 1}^{N}\frac{1}{4} \sigma_{j} |\nabla v_{j}|^{2} - \gamma_{j} \varphi |v_{j}|^{2} +
+\frac{1}{4} \nu |\nabla \varphi|^{2}
++ \frac{1}{2} q \varphi^{2} \right) d\mathbf{r},
+\end{align*}
+depending only on $\varphi$. We study the quantity
+\begin{align} \label{eq: problema_minimizacion}
+	I_{P} = \inf\left\{\mathcal{J}(v, \varphi): (v, \varphi) \in S_{P}\right\}
+	\end{align}
+	 where
+% \begin{align*}
+ $S_{P} = \left\{(v,\varphi) \in H^{1}(\mathbb{R}^{2},\mathbb{C}^{N}) \times H^{1}(\mathbb{R}^{2},\mathbb{R}): \mathcal{P}(v) = P\right\}$.
+% \end{align*}
+We begin with an estimation of the second term in $\mathcal{E}$,  necessary to prove \Cref{pr: ground_state}.
+\begin{lemma}
+\label{le: phi_w}
+ There exists $C > 0$ such that for any $(v, \varphi) \in S_{P}$, it holds
+ \begin{align*}
+  \left|\sum_{j = 1}^{N} \gamma_{j} \int_{\mathbb{R}^{2}} \varphi   |v_{j}|^{2} \, d\mathbf{r} \right| & \le
+  C \mathcal{P}(v)^{4} + \frac{1}{4}\sum_{j = 1}^{N}  \sigma_{j} \|\nabla v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{2}
+  + \mathcal{I}(\varphi).
+ \end{align*}
+% where $w = \sum_{j = 1}^{N} \gamma_{j} |v_{j}|^{2}$.
+\end{lemma}
+\begin{proof}
+Calling $w = \sum_{j = 1}^{N} \gamma_{j} |v_{j}|^{2}$, from the embedding $H^{1}(\mathbb{R}^{2}) \hookrightarrow L^{p}(\mathbb{R}^{2})$ for $1 \le p < \infty$,
+and H\"older's inequality with $p_{1} = 3, p_{2} = 3/2$
+\begin{align*}
+ \left|\int_{\mathbb{R}^{2}}  \varphi w \, d\mathbf{r} \right|
+ & \le C \sum_{j = 1}^{N} \int_{\mathbb{R}^{2}}  |\varphi| |v_{j}|^{2} \, d\mathbf{r}
+ \le C \sum_{j = 1}^{N} \|\varphi\|_{L^{3}(\mathbb{R}^{2})} \|v_{j}\|_{L^{3}(\mathbb{R}^{2})}^{2}.
+\end{align*}
+From Gagliardo-Nirenberg inequality \eqref{eq: L3}
+\begin{align*}
+ \left|\int_{\mathbb{R}^{2}}  \varphi w \, d\mathbf{r} \right|
+ & \le \sum_{j = 1}^{N} C \|\varphi\|_{L^{2}(\mathbb{R}^{2})}^{2/3} \|\nabla\varphi\|_{L^{2}(\mathbb{R}^{2})}^{1/3}
+ \|v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{4/3} \|\nabla v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{2/3}.
+\end{align*}
+Using Young's inequality with $p_{1} = p_{2} = 2$:
+\begin{align*}
+ \left|\int_{\mathbb{R}^{2}}  \varphi w \, d\mathbf{r} \right|
+ & \le \sum_{j = 1}^{N} \left(\frac{3 q^{2/3} \nu^{1/3}}{4N}\|\varphi\|_{L^{2}(\mathbb{R}^{2})}^{4/3}
+ \|\nabla\varphi\|_{L^{2}(\mathbb{R}^{2})}^{2/3} +
+ C \|v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{8/3} \|\nabla v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{4/3} \right).
+\end{align*}
+Using again Young's inequality with $p_{1} = 3/2, p_{2} = 3$
+\begin{align*}
+ \frac{3 q^{2/3} \nu^{1/3}}{4 N}\|\varphi\|_{L^{2}(\mathbb{R}^{2})}^{4/3} \|\nabla\varphi\|_{L^{2}(\mathbb{R}^{2})}^{2/3}
+ & \le \frac{1}{2 N} q \|\varphi\|_{L^{2}(\mathbb{R}^{2})}^{2} + \frac{1}{4 N} \nu \|\nabla\varphi\|_{L^{2}(\mathbb{R}^{2})}^{2}, \\
+ C \|v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{8/3} \|\nabla v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{4/3}
+ & \le C \|v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{8} + \frac{1}{4} \sigma_{j} \|\nabla v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{2}.
+\end{align*}
+Combining the previous inequalities, we obtain
+\begin{align*}
+% \left|\int_{\mathbb{R}^{2}}  \varphi w \, d\mathbf{r} \right|
+  \left|\sum_{j = 1}^{N} \gamma_{j} \int_{\mathbb{R}^{2}} \varphi   |v_{j}|^{2} \, d\mathbf{r} \right|
+ & \le \frac{1}{2} q \|\varphi\|_{L^{2}(\mathbb{R}^{2})}^{2} + \frac{1}{4} \nu \|\nabla\varphi\|_{L^{2}(\mathbb{R}^{2})}^{2} \\
+ & + \sum_{j = 1}^{N}\frac{1}{4} \sigma_{j} \|\nabla v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{2} + C \sum_{j = 1}^{N} \|v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{8}.
+\end{align*}
+from where  is deduced the desired result.
+\end{proof}
+We prove another result useful for the next proposition.
+\begin{lemma} \label{le: lema_para_prop}
+Let $P>0$ and $(v,\varphi) \in S_{P}$ with $\mathcal{J}(v, \varphi)\leq 0$, then for all $P'>P$ there exists $(v',\varphi') \in S_{P'}$ such that
+$\mathcal{J}(v',\varphi')<0$ and therefore $I_{P'}<0$.
+\end{lemma}
+\begin{proof}
+	Let $(v,\varphi) \in S_{P}$ with $\mathcal{J}(v, \varphi)\le 0$, then we have the inequality:
+	\begin{align*}
+		\sum_{j = 1}^{N} \gamma_{j} \int_{\mathbb{R}^{2}} \varphi   |v_{j}|^{2} \, d\mathbf{r} \ge
+		\sum_{j = 1}^{N} \frac{1}{4} \sigma_{j} \|\nabla v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{2}
+		+ \frac{1}{4} \nu \|\nabla \varphi\|_{L^{2}(\mathbb{R}^{2})}^{2} + \frac{1}{2} q \|\varphi\|_{L^{2}(\mathbb{R}^{2})}^{2} > 0.
+	\end{align*}
+	Thus, if $P' > P$, by setting $\lambda^{2} = P'/P > 1$, we obtain that $\mathcal{P}(\lambda v) = P'$, proving that $(\lambda v,\lambda \varphi)\in S_{P'}$, and
+	\begin{align*}
+		\mathcal{J}(\lambda v, \lambda \varphi) = \lambda^{2} & \left( \sum_{j = 1}^{N} \frac{1}{4} \sigma_{j} \|\nabla v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{2}
+		+ \frac{1}{4} \nu \|\nabla \varphi\|_{L^{2}(\mathbb{R}^{2})}^{2} + \frac{1}{2} q \|\varphi\|_{L^{2}(\mathbb{R}^{2})}^{2}\right. \\
+		& \left.  - \lambda  \sum_{j = 1}^{N} \gamma_{j} \int_{\mathbb{R}^{2}} \varphi   |v_{j}|^{2} \, d\mathbf{r} \right)
+		< \lambda^{2} \mathcal{J}(v, \varphi) \le 0.
+	\end{align*}
+\end{proof}
+
+In the next proposition we characterize the values of $P$ for which the minimum of $\mathcal{J}$ is attained for $(v,\varphi)\in S_{P}$.
+\begin{proposition}
+\label{pr: ground_state}
+For all $P > 0$, it holds that $-\infty < I_{P} \le 0$.
+In addition, there is a threshold $P_{0} > 0$ such that:
+\begin{itemize}
+ \item[-] If $P > P_{0}$, $I_{P} < 0$ and is attained at $(v, \varphi) \in S_{P}$.\smallskip
+ \item[-] If $P < P_{0}$, $I_{P} = 0$ and there is no $(v, \varphi) \in S_{P}$ with $\mathcal{J}(v, \varphi) = 0$.
+\end{itemize}
+\end{proposition}
+\begin{proof}%[Proof of \Cref{pr: ground_state}]
+% We begin by showing that $\mathcal{J}(v, \varphi)$ is bounded from below.
+% From \Cref{le: phi_w} we have
+We first show that $\mathcal{J}(v, \varphi)$ is bounded from below. From \Cref{le: phi_w}, we have
+\begin{align*}
+ \mathcal{J}(v, \varphi) & \ge \sum_{j = 1}^{N} \frac{1}{4} \sigma_{j} \|\nabla v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{2}
+  + \frac{1}{4} \nu \|\nabla \varphi\|_{L^{2}(\mathbb{R}^{2})}^{2}+\frac{1}{2} q \|\varphi\|_{L^{2}(\mathbb{R}^{2})}^{2} \\ &
+   \hspace{0.5cm} - \left| \sum_{j = 1}^{N} \gamma_{j} \int_{\mathbb{R}^{2}} \varphi   |v_{j}|^{2} \, d\mathbf{r} \right|  \ge -C \mathcal{P}(v)^{4} = -C P^{4}.
+ \end{align*}
+% where $w = \sum_{j = 1}^{N} \gamma_{j} |v_{j}|^{2}$.
+
+We aim to demonstrate that $I_{P} \le 0$ for all $P > 0$. Let $v \in L^{2}(\mathbb{R}^{2}, \mathbb{C}^{N})$ with $\mathcal{P}(v) = P$.
+We define the reescaling $v_{j}^{(\varepsilon)}(\mathbf{r}) = \varepsilon v_{j}(\varepsilon \mathbf{r})$, for which
+$\mathcal{P}(v^{(\varepsilon)}) = P$ is satisfied. Also
+\begin{align*}
+ \mathcal{J}(v^{(\varepsilon)},0) = \varepsilon^{2} \sum_{j = 1}^{N} \int_{\mathbb{R}^{2}}
+ \frac{1}{4} \sigma_{j} |\nabla v_{j}(\varepsilon \mathbf{r})|^{2} \varepsilon^{2} d\mathbf{r}
+ = \varepsilon^{2} \mathcal{J}(v,0).
+\end{align*}
+Thus, $\mathcal{J}(v^{(\varepsilon)},0) \to 0$ as $\varepsilon \to 0$ proving that $I_{P} = \inf \mathcal{J}(v,\varphi) \le 0$ for all $P>0$. Thus, we have that $I_{P}=0$ if and only if $\mathcal{J}(v,\varphi) \ge 0$ for all $(v,\varphi) \in S_{P}$.
+
+Now, we will prove the existence of $\tilde{P}>0$ such that $I_{P} = \inf\mathcal{J}(v, \varphi) = 0$ for all $P<\tilde{P}$.
+Using Cauchy-Schwarz inequality, Gagliardo Niremberg's inequality \eqref{eq: Ladyzhenskaya} and Young Inequality, we get
+\begin{align*}
+% \left|\int_{\mathbb{R}^{2}} \varphi w \, d\mathbf{r} \right|
+  \left|\sum_{j = 1}^{N} \gamma_{j} \int_{\mathbb{R}^{2}} \varphi   |v_{j}|^{2} \, d\mathbf{r} \right|
+ & %\le\|\varphi\|_{L^{2}(\mathbb{R}^{2})} \|w\|_{L^{2}(\mathbb{R}^{2})}
+ \le C \sum_{j = 1}^{N} \gamma_{j} \|\varphi\|_{L^{2}(\mathbb{R}^{2})}\|v_{j}\|_{L^{2}(\mathbb{R}^{2})}
+ \|\nabla v_{j}\|_{L^{2}(\mathbb{R}^{2})} \\
+ & \le C \|\varphi\|_{L^{2}(\mathbb{R}^{2})}^{2} \sum_{j = 1}^{N} \|v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{2}
+ + \sum_{j = 1}^{N} \frac{1}{4} \sigma_{j} \|\nabla v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{2} \\
+ & = C P \|\varphi\|_{L^{2}(\mathbb{R}^{2})}^{2}
+ + \sum_{j = 1}^{N} \frac{1}{4} \sigma_{j} \|\nabla v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{2}.
+\end{align*}
+Therefore, if $ P \le \tilde{P}=\frac{q}{2C}$, then
+\begin{align*}
+		\mathcal{J}(v, \varphi)& \ge
+		C P \|\varphi\|_{L^{2}(\mathbb{R}^{2})}^{2} + \sum_{j = 1}^{N} \frac{1}{4} \sigma_{j} \|\nabla v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{2}
+		-  \left|\sum_{j = 1}^{N} \gamma_{j} \int_{\mathbb{R}^{2}} \varphi   |v_{j}|^{2} \, d\mathbf{r} \right|\\
+		&\hspace{0.5cm}  + \frac{1}{4} \nu \|\nabla \varphi\|_{L^{2}(\mathbb{R}^{2})}^{2}  \ge 0,
+\end{align*}
+ and thus $I_{P}=0$.
+
+
+We now prove that there exists $P$ such that $I_{P}<0$. Consider some $\phi_{1}\in H^{1}(\mathbb{R}^{2})$ satisfying
+	$\phi_{1}\not\equiv 0$ and let $\phi_{\lambda}(x)=\phi_{1}(\lambda x)$. We have
+	$\|\phi_{\lambda}\|_{L^{2}}^{2}=\lambda^{-2}\|\phi_{1}\|_{L^{2}}^{2}$,
+	$\|\phi_{\lambda}\|_{L^{3}}^{3}=\lambda^{-2}\|\phi_{1}\|_{L^{3}}^{3}$ and
+	$\|\nabla\phi_{\lambda}\|_{L^{2}}^{2}=\|\nabla\phi_{1}\|_{L^{2}}^{2}$.
+	Then, for all $\alpha\in \mathbb{R}$, defining $(v_{j})_{\lambda}=\alpha \phi_{\lambda}$ for all $j$ then
+	\begin{align*}
+		\mathcal{J}(v_{\lambda},\phi_{\lambda})=&\,
+		\frac{1}{4} \left(\alpha^{2} \sum_{j=1}^{N} \sigma_{j}+\nu\right)
+		\|\nabla\phi_{1}\|_{L^{2}}^{2}
+		+\lambda^{-2} \left( \frac{1}{2} q \|\phi_{1}\|_{L^{2}}^{2}
+		-\alpha^{2} \sum_{j=1}^{N} \gamma_{j} \|\phi_{1}\|_{L^{3}}^{3} \right).
+	\end{align*}
+	Fixing
+	$\alpha>\left(\frac{ q\|\phi_1\|_{L^2}^2}{2 \sum_{j=1}^{N} \gamma_{j} \|\phi_1\|_{L^3}^3}\right)^{1/2}$,
+	we see that there exists $\lambda_0 > 0$ (depending on $\alpha$, $\|\nabla\phi_{1}\|_{L^{2}}$)
+	such that
+	$ 0< \lambda <  \lambda_0$ implies
+	$\mathcal{J}(v_{\lambda},\phi_{\lambda})<0$. Thus, we have proved that there exists $P>0$ and $(v,\varphi) \in S_{P}$ such that $\mathcal{J}(v, \varphi) < 0$ and therefore $I_{P}<0$.
+
+
+ Therefore, we can define $P_{0} = \inf\left\{P > 0: I_{P} < 0\right\}$ satisfying  $P_{0}\ge \tilde{P} > 0$.
+For $P < P_{0}$, it holds that $I_{P} = 0$. Moreover,   $\mathcal{J}(v, \varphi)>0$ for all $(v,\varphi) \in S_{P}$,
+otherwise, from \Cref{le: lema_para_prop}, choosing $P<P'<P_0$ we have that $I_{P'} < 0$, which contradicts the definition of $P_{0}$.
+On the other hand, assume $P>P_0$, then there exists $\tilde{P} \in [P_0,P)$ such that $I_{\tilde{P}}<0$. Thus, there exists $(v,\varphi) \in S_{\tilde{P}}$ such that $\mathcal{J}(v,\varphi)<0$. From \Cref{le: lema_para_prop} we obtain that $I_{P}<0$.
+
+We will now show that if $I_{P} < 0$, there exists $(v,\varphi) \in S_{P}$ such that $\mathcal{J}(v, \varphi) = I_{P}$.
+The ideas behind this proof are similar to those used in the existence proof of stationary states in \cite{Panayotaros2014} and \cite{Borgna2018}.
+Given $(v,\varphi) \in S_{P}$, let $v_{j}^{*}$ and $\varphi^{*}$ denote the symmetric-decreasing rearrangements
+of the functions $v_{j}$ and $\varphi$, respectively.
+By Equation (4) in Section 3.3 in \cite{Lieb2001}, we know:
+\begin{align*}
+ \|v_{j}^{*}\|_{L^{2}(\mathbb{R}^{2})} & = \||v_{j}|\|_{L^{2}(\mathbb{R}^{2})} = \|v_{j}\|_{L^{2}(\mathbb{R}^{2})}, \\
+ \|\varphi^{*}\|_{L^{2}(\mathbb{R}^{2})} & = \||\varphi|\|_{L^{2}(\mathbb{R}^{2})} = \|\varphi\|_{L^{2}(\mathbb{R}^{2})}.
+\end{align*}
+Using Theorem 3.4 and item (v) of Section 3.3 in \cite{Lieb2001}, we have:
+\begin{align*}
+ \left|\int_{\mathbb{R}^{2}} \varphi |v_{j}|^{2} \, d\mathbf{r}\right|
+ & \leq \int_{\mathbb{R}^{2}} |\varphi| |v_{j}|^{2} \, d\mathbf{r}
+ \leq \int_{\mathbb{R}^{2}} \varphi^{*} \left(|v_{j}|^{2}\right)^{*}\, d\mathbf{r}
+ = \int_{\mathbb{R}^{2}} \varphi^{*} \left(v_{j}^{*}\right)^{2}\, d\mathbf{r}.
+\end{align*}
+By Theorem 6.17 and Lemma 7.17 in \cite{Lieb2001}, we also know:
+\begin{align*}
+ \|\nabla v_{j}^{*}\|_{L^{2}(\mathbb{R}^{2})} & \leq \|\nabla |v_{j}|\|_{L^{2}(\mathbb{R}^{2})}
+  \leq \|\nabla v_{j}\|_{L^{2}(\mathbb{R}^{2})}, \\
+ \|\nabla \varphi^{*}\|_{L^{2}(\mathbb{R}^{2})} & \leq \|\nabla |\varphi|\|_{L^{2}(\mathbb{R}^{2})} = \|\nabla \varphi\|_{L^{2}(\mathbb{R}^{2})}.
+\end{align*}
+Thus, if $v^{*} = (v_{1}^{*}, \dots, v_{N}^{*})$, then $(v^{*}, \varphi^{*}) \in S_{P}$ and
+$\mathcal{J}(v^{*}, \varphi^{*}) \leq \mathcal{J}(v, \varphi)$.
+
+Now, if we consider a minimizing sequence $(v_{n},\varphi_{n}) \in S_{P}$, then the symmetric-decreasing rearrangement (which we will continue to denote
+as $(v_{n},\varphi_{n})$) is also a minimizing sequence and is bounded in
+$H_{\rm rad}^{1}(\mathbb{R}^{2}, \mathbb{C}^{N}) \times H_{\rm rad}^{1}(\mathbb{R}^{2},\mathbb{R})$.
+Thus, there exists $(v,\varphi) \in H_{\rm rad}^{1}(\mathbb{R}^{2}, \mathbb{C}^{N}) \times H_{\rm rad}^{1}(\mathbb{R}^{2},\mathbb{R})$ such that
+(a subsequence) $(v_{n},\varphi_{n}) \rightharpoonup (v,\varphi)$ weakly. Additionally, we have:
+\begin{subequations} \label{eq: ineq_normas_1}
+\begin{align}
+ \|\nabla v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{2} & \leq \liminf_{n \to \infty} \|\nabla v_{j,n}\|_{L^{2}(\mathbb{R}^{2})}^{2}, \\
+ \|\nabla \varphi\|_{L^{2}(\mathbb{R}^{2})}^{2} & \leq \liminf_{n \to \infty} \|\nabla v_{n}\|_{L^{2}(\mathbb{R}^{2})}^{2}, \\
+ \|\varphi\|_{L^{2}(\mathbb{R}^{2})}^{2} & \leq \liminf_{n \to \infty} \|\varphi_{n}\|_{L^{2}(\mathbb{R}^{2})}^{2}.
+\end{align}
+\end{subequations}
+Since the embedding $H_{\rm rad}^{1}(\mathbb{R}^{2}) \hookrightarrow L^{p}(\mathbb{R}^{2})$ is compact for $2 < p < 4$, there exist subsequences such that
+$\varphi_{n} \to \varphi$ and $v_{j,n} \to v_{j}$ in $L^{3}(\mathbb{R}^{2})$. By H\"older's inequality,
+$|v_{j,n}|^{2} \to |v_{j}|^{2}$ in $L^{3/2}(\mathbb{R}^{2})$, and
+\begin{align} \label{eq: ineq_normas_2}
+ \lim_{n \to \infty} \int_{\mathbb{R}^{2}} \varphi_{n} |v_{j,n}|^{2} d\mathbf{r} = \int_{\mathbb{R}^{2}} \varphi |v_{j}|^{2} d\mathbf{r}.
+\end{align}
+Thus, from \eqref{eq: ineq_normas_1}-\eqref{eq: ineq_normas_2}, $\mathcal{J}(v,\varphi) \leq \liminf_{n\to\infty} \mathcal{J}(v_{n},\varphi_{n}) = I_{P} < 0$. Since $v_n \rightharpoonup v$, calling $P'= \mathcal{P}(v)$, we have that $P' \leq P$. Then, letting $\lambda^2 = P/P' \geq 1$, we obtain  $\mathcal{P}(\lambda v) = P$. Using that $\mathcal{J}(v,\varphi)<0$, we obtain
+\begin{align*}
+	{\mathcal J}(\lambda v,\varphi)& =\lambda^2 \left( \|\nabla v\|_{L^{2}(\mathbb{R}^{2})}^{2} - \int_{\mathbb{R}^{2}} \varphi |v|^{2} d\mathbf{r} \right)+
+	 \|\nabla \varphi\|_{L^{2}(\mathbb{R}^{2})}^{2} +  \|\varphi\|_{L^{2}(\mathbb{R}^{2})}^{2}  \\
+	 & \le {\mathcal J}(v,\varphi)  \leq I_{P}.
+\end{align*}
+Therefore $\mathcal{J}(\lambda v,\varphi) = I_{P}$. Moreover $\lambda=1$ yielding $\mathcal{P}(v)=P$ and $v_{n} \to v$
+strongly in $L^2(\mathbb{R}^2,\mathbb{C}^{N})$.
+\end{proof}
+
+Assume $P>P_{0}$. From \Cref{pr: ground_state}, there exist a minimum $(v, \varphi)\in S_{P}$ of the functional $\mathcal{J}$  restricted to $S_{P}$
+that verifies
+\begin{align*}
+	(0,0) & =\nabla_{(v,\varphi)}  \mathcal{J} (v, \varphi) +\omega \nabla_{(v,\varphi)}  \mathcal{P}(v)
+\end{align*} from where we obtain
+
+\begin{align*}
+ 0 &
+ =  -\frac{1}{2} \sigma_{j} \nabla^{2} v_{j} - 2 \gamma_{j} \varphi v_{j} + \omega v_{j}, \\
+ 0 &
+ =  -\frac{1}{2} \nu \nabla^{2} \varphi + q \varphi - \sum_{j = 1}^{N} \gamma_{j} |v_{j}|^{2},
+\end{align*}
+where $\omega$ is the Lagrange multiplier of the problem. This proves that there exists $(v, \varphi)$ a stationary solution of \eqref{eq: evol} solution of equation \eqref{eq: stationary}.
+We use the gradient descent method to find a (maybe local) minimum of the minimization problem.  In order to maintain the condition $\mathcal{P}(v) = P$ we take the projection of $-\nabla_{v}\mathcal{J}(v,\varphi)$ orthogonal to $v$. Thus, for the equation of $v$ we consider the evolution problem
+\begin{align*}
+ \frac{\partial v}{\partial t} = -\nabla_{v} \mathcal{J}
+ + \frac{1}{2\mathcal{P}(v)} \left(\sum_{k = 1}^{N}\int_{\mathbb{R}^{2}} \mathrm{Re}\left(
+ \overline{v}_{k} \nabla_{v_k} \mathcal{J} \right) d\mathbf{r} \right) v.
+\end{align*}
+Then, using  $\mathcal{P}(v)=P$,
+the corresponding equations are written as follows
+\begin{subequations}
+\label{eq: grad_desc}
+\begin{align}
+\label{eq: grad_desc_u}
+\frac{\partial v_{j}}{\partial t} &
+= \frac{1}{2} \sigma_{j} \nabla^{2} v_{j} + 2 \gamma_{j} \varphi v_{j} + \frac{1}{P} \mathcal{E}(v,\varphi) v_{j}, \\
+\label{eq: grad_desc_phi}
+\frac{\partial \varphi}{\partial t} &
+% = -G(v,\varphi)
+= \frac{1}{2} \nu \nabla^{2} \varphi - q \varphi + \sum_{j = 1}^{N} \gamma_{j} |v_{j}|^{2},
+\end{align}
+\end{subequations}
+for $t \geq 0$.
+It is worth mentioning that the variable $t$ does not represent real time; it is an artificial variable. As the system \eqref{eq: grad_desc} progresses, we will prove that it converges to a stationary solution of the problem \eqref{eq: stationary}.
+\begin{proposition}
+\label{pr: well_posedness_parabolic}
+Given $(v_{0}, \varphi_{0}) \in S_{P}$, the Cauchy problem of the system
+\eqref{eq: grad_desc} with initial data $(v_{0}, \varphi_{0})$ has a unique solution
+$(v,\varphi) \in C([0,\infty), H^{1}(\mathbb{R}^{2},\mathbb{C}^{N}) \times H^{1}(\mathbb{R}^{2}))$.
+Moreover, $(v,\varphi) \in C^{\infty}((0,\infty), H^{\infty}(\mathbb{R}^{2},\mathbb{C}^{N}) \times H^{\infty}(\mathbb{R}^{2}))$,
+$\mathcal{P}(v(t))=P$ and $\mathcal{J}(v(t), \varphi(t))$ is a non-increasing function of $t \ge 0$.
+\end{proposition}
+\begin{proof}
+The initial value problem \eqref{eq: grad_desc} for the semilinear heat equation has been extensively studied in both Lebesgue and Sobolev spaces.
+To make the work self-contained, we will provide an outline of the proof.
+For further references, see, for example, \cite{Cazenave2003, Smoller1994, Ibrahim2014}.
+
+Let $\varphi_{0} \in H^{1}(\mathbb{R}^{2})$ and $v \in C([0,T],H^{1}(\mathbb{R}^{2}, \mathbb{C}^{N}))$,
+calling $w(t) = \sum_{j = 1}^{N} \gamma_{j} |v_{j}(t)|^{2}$
+the solution of \eqref{eq: grad_desc_phi} is given by
+\begin{align}
+\label{eq: phi_from_v}
+ \varphi(t) & = e^{-q t} K(\nu t)*\varphi_{0}
+ + \int_{0}^{t} e^{-q (t - t')} K(\nu (t - t'))*|w(t')|^{2} dt'
+\end{align}
+satisfying the equation
+\begin{align} \label{eq: phi_from_v_grad}
+\nabla \varphi(t) & = e^{-q t} K(\nu t)*\nabla \varphi_{0}
++ \int_{0}^{t} e^{-q (t - t')} K(\nu (t - t'))*\nabla|w(t')|^{2} dt'
+\end{align}
+where $K$ is the kernel given by $K(\mathbf{r},t) = (4 \pi  t)^{-1} e^{-\frac{|\mathbf{r}|^{2}}{4 t}}$.
+Using that $\|K(t)\|_{L^{1}(\mathbb{R}^{2})} = 1$ and $\|K(t)\|_{L^{2}(\mathbb{R}^{2})} = \big(2 \sqrt{\pi \nu t}\big)^{-1}$ we can see that
+$\varphi \in C([0,T],H^{1}(\mathbb{R}^{2}, \mathbb{C}^{N}))$ and
+\begin{align*}
+ \|\varphi(t)\|_{H^{1}(\mathbb{R}^{2})} & \le e^{-q t} \|\varphi_{0}\|_{H^{1}(\mathbb{R}^{2})}
+ + \frac{1}{\sqrt{2 \pi}} \|v\|_{C([0,T], H^{1})}^{2} \int_{0}^{t} \frac{e^{-q (t - t')}}{\sqrt{\nu (t - t')}} dt' \\
+ & \le \|\varphi_{0}\|_{H^{1}(\mathbb{R}^{2})} + \frac{1}{2\sqrt{q \nu}} \|v\|_{C([0,T], H^{1})}^{2}.
+\end{align*}
+Using the identities
+\begin{align*}
+ |v_{j}|^{2} - |w_{j}|^{2} & = \bar{v}_{j} (v_{j} - w_{j}) + (\bar{v}_{j} - \bar{w}_{j}) w_{j}, \\
+ \bar{v}_{j} \nabla v_{j} - \bar{w}_{j} \nabla w_{j} & = \bar{v}_{j} \nabla (v_{j} - w_{j}) + (\bar{v}_{j} - \bar{w}_{j}) \nabla w_{j},
+\end{align*}
+along with \eqref{eq: phi_from_v}-\eqref{eq: phi_from_v_grad}, we have $T:C([0,T],H^{1}(\mathbb{R}^{2}, \mathbb{C}^{N}))\to
+C([0,T],H^{1}(\mathbb{R}^{2}))$ defined by $T(v)=\varphi$ is locally Lipschitz continuous application.
+From \eqref{eq: Ladyzhenskaya}, the maps $\tilde{T}_{j}(v)= 2 \gamma_{j} \varphi v_{j} + \frac{1}{P} \mathcal{E}(v,\varphi) v_{j}$ are also locally Lipschitz continuous.
+The arguments presented in Chapters 4 and 5 of \cite{Cazenave2003} show that the problem is locally well-posed in $C^{\infty}((0,\infty), H^{\infty}(\mathbb{R}^{2},\mathbb{C}^{N}) \times H^{\infty}(\mathbb{R}^{2}))$.
+
+The functional $\mathcal{P}(v) - P$ evolves according to the equation:
+\begin{align*}
+ \frac{d}{dt} \left(\mathcal{P}(v) - P\right)
+ & = \mathrm{Re}\sum_{j = 1}^{N}\int_{\mathbb{R}^{2}} \bar{v}_{j} \frac{\partial v_{j}}{\partial t} d\mathbf{r} \\
+ & = \mathrm{Re}\sum_{j = 1}^{N} \int_{\mathbb{R}^{2}} \left(\frac{1}{2} \sigma_{j} \bar{v}_{j} \nabla^{2} v_{j} + 2 \gamma_{j} \varphi |v_{j}|^{2}
+ + \frac{1}{P} \mathcal{E}(v,\varphi) |v_{j}|^{2}\right) d\mathbf{r}.
+\end{align*}
+Using integration by parts we obtain
+\begin{align}
+\label{eq: evol_P}
+\begin{split}
+ \frac{d}{dt} \left(\mathcal{P}(v) - P\right) & = \frac{2}{P} \mathcal{E}(v,\varphi) (\mathcal{P}(v) - P),
+\end{split}
+\end{align}
+then, using that $\mathcal{P}(v_{0}) - P = 0$ we get $\mathcal{P}(v(t)) = P$ for any $t > 0$ where the solution is defined.
+
+Now, we compute the total derivative of $\mathcal{J}({v},\varphi)$
+\begin{align}
+\label{eq: evol_V}
+ \frac{d}{dt} \mathcal{J}(v, \varphi) & =
+ \int_{\mathbb{R}^{2}} \sum_{j=1}^{N} \mathrm{Re} \left( \overline{\nabla_{v_{j}} \mathcal{J}} (v, \varphi)
+  \frac{\partial v_{j}}{\partial t} \right)+ \nabla_{\varphi} \mathcal{J}(v, \varphi)
+ \frac{\partial \varphi}{\partial t}
+  d\mathbf{r}.
+\end{align}
+For the first term we compute
+\begin{align*}
+ \int_{\mathbb{R}^{2}} \sum_{j=1}^{N} \mathrm{Re} \left( \overline{\nabla_{v_{j}} \mathcal{J}} (v, \varphi)
+ \frac{\partial v_{j}}{\partial t} \right)
+ & = - \sum_{j=1}^{N} \left\|\frac{1}{2} \sigma_{j}\nabla^{2} v_{j} + 2 \gamma_{j} \varphi v_{j}\right\|_{L^{2}(\mathbb{R}^{2})}^{2} \\
+ & \hspace{-0cm}- \frac{\mathcal{E}(v,\varphi)}{P} \sum_{j=1}^{N} \mathrm{Re}\int_{\mathbb{R}^{2}} \bar{v}_{j} \left(\frac{1}{2} \sigma_{j}\nabla^{2} v_{j}
+ + 2 \gamma_{j} \varphi v_{j}\right) d\mathbf{r}
+\end{align*}
+and using that
+\begin{align*}
+\mathcal{E}(v,\varphi)=-\frac12  \sum_{j=1}^{N} \mathrm{Re}\int_{\mathbb{R}^{2}} \bar{v}_{j} \left(\frac{1}{2} \sigma_{j}\nabla^{2} v_{j}
++ 2 \gamma_{j} \varphi v_{j}\right) d\mathbf{r}
+\end{align*}
+we get
+\begin{align*}
+ \int_{\mathbb{R}^{2}} \sum_{j=1}^{N} \mathrm{Re} \left( \overline{\nabla_{v_{j}} \mathcal{J}} (v, \varphi)
+ \frac{\partial v_{j}}{\partial t} \right)
+ & = - \sum_{j=1}^{N} \left\|\frac{1}{2} \sigma_{j}\nabla^{2} v_{j} + 2 \gamma_{j} \varphi v_{j}\right\|_{L^{2}(\mathbb{R}^{2})}^{2} \\
+ & +\frac{1}{2 P} \left(\sum_{j=1}^{N} \mathrm{Re}\int_{\mathbb{R}^{2}} \bar{v}_{j} \left(\frac{1}{2} \sigma_{j}\nabla^{2} v_{j}
+ + 2 \gamma_{j} \varphi v_{j}\right) d\mathbf{r} \right)^{2}.
+\end{align*}
+From Cauchy Schwarz's inequality we obtain
+\begin{align*}
+\left(\sum_{j=1}^{N} \mathrm{Re}\int_{\mathbb{R}^{2}} \bar{v}_{j} \left(\frac{1}{2} \sigma_{j}\nabla^{2} v_{j}
++ 2 \gamma_{j} \varphi v_{j}\right) d\mathbf{r} \right)^{2}
+\le 2 \mathcal{P}(v) \sum_{j=1}^{N}
+\left\|\frac{1}{2} \sigma_{j}\nabla^{2} v_{j} + 2 \gamma_{j} \varphi v_{j}\right\|_{L^{2}(\mathbb{R}^{2})}^{2}
+\end{align*}
+concluding that
+\begin{align*}
+\int_{\mathbb{R}^{2}} \sum_{j=1}^{N} \mathrm{Re} \left( \overline{\nabla_{v_{j}} \mathcal{J}} (v, \varphi)
+\frac{\partial v_{j}}{\partial t} \right) \le \left(\frac{\mathcal{P}(v)}{P}-1\right)
+\sum_{j=1}^{N} \left\|\frac{1}{2} \sigma_{j}\nabla^{2} v_{j} + 2 \gamma_{j} \varphi v_{j}\right\|_{L^{2}(\mathbb{R}^{2})}^{2}.
+\end{align*}
+In addition, for the second term in \eqref{eq: evol_V},
+\begin{align*}
+ \int_{\mathbb{R}^{2}} \nabla_{\varphi} \mathcal{J}(v, \varphi)
+ \frac{\partial \varphi}{\partial t}
+ d\mathbf{r}
+ = - \left\|\frac{1}{2} \nu \nabla^{2} \varphi - q \varphi + \sum_{j = 1}^{N}\gamma_{j} |v_{j}|^{2}\right\|_{L^{2}(\mathbb{R}^{2})}^{2}.
+\end{align*}
+and thus
+\begin{align}
+\begin{split}
+\label{eq: evol_J}
+\frac{d}{dt} \mathcal{J}(v, \varphi)  \le &  \left(\frac{\mathcal{P}(v)}{P}-1\right)
+\sum_{j=1}^{N} \left\|\frac{1}{2} \sigma_{j}\nabla^{2} v_{j} + 2 \gamma_{j} \varphi v_{j}\right\|_{L^{2}(\mathbb{R}^{2})}^{2} \\
+& -\left\|\frac{1}{2} \nu \nabla^{2} \varphi - q \varphi + \sum_{j = 1}^{N}\gamma_{j} |v_{j}|^{2}\right\|_{L^{2}(\mathbb{R}^{2})}^{2}.
+\end{split}
+\end{align}
+Then, since $\mathcal{P}(v)=\mathcal{P}(v_0)=P$, we have that
+$\mathcal{J}(v(t), \varphi(t))$ is non-increasing for all $t\ge 0$ where the solution is defined. Therefore, using \Cref{le: phi_w}, we obtain the inequality
+\begin{align*}
+2 \mathcal{J}(v_{0}, \varphi_{0}) + C P^{4}
+ &
+\ge 2\mathcal{J}(v(t), \varphi(t)) + C P^{4} \\
+& \ge
+\mathcal{J}(v(t), \varphi(t)) +  \left|\sum_{j = 1}^{N}\int_{\mathbb{R}^{2}} \gamma_{j} \varphi(t) |v_{j}(t)|^{2} \, d\mathbf{r}\right| \\
+& \ge \sum_{j = 1}^{N} \frac{1}{4} \sigma_{j} \|\nabla v_{j}(t)\|_{L^{2}(\mathbb{R}^{2})}^{2}
+ + \frac{1}{4} \nu \|\nabla \varphi(t)\|_{L^{2}(\mathbb{R}^{2})}^{2}
+ + \frac{1}{2} q \|\varphi(t)\|_{L^{2}(\mathbb{R}^{2})}^{2},
+\end{align*}
+Then
+we can see that $\|\nabla v_{j}(t)\|_{L^{2}(\mathbb{R}^{2})}$, $\|\nabla \varphi(t)\|_{L^{2}(\mathbb{R}^{2})}$
+and $\|\varphi(t)\|_{L^{2}(\mathbb{R}^{2})}$ are bounded yielding the solution is globally defined.
+\end{proof}
+
+\begin{remark}
+ A stationary solution $(v, \varphi) \in H^{1}(\mathbb{R}^{2}, \mathbb{C}^{N}) \times H^{1}(\mathbb{R}^{2})$ of the system \eqref{eq: grad_desc}
+ satisfies \eqref{eq: stationary} with $\omega = -\mathcal{E}(v, \varphi)/\mathcal{P}(v)$.
+\end{remark}
+
+\begin{remark}
+ If $(v_{0}, \varphi_{0}) \in H^{1}(\mathbb{R}^{2}, \mathbb{C}^{N}) \times H^{1}(\mathbb{R}^{2})$ satisfies $\mathcal{J}(v_{0}, \varphi_{0}) < 0$,
+ then the solution $(v,\varphi) \in C([0,\infty), H^{1}(\mathbb{R}^{2}) \times H^{1}(\mathbb{R}^{2}))$ of system \eqref{eq: grad_desc} with initial data $(v_{0}, \varphi_{0})$,
+ satisfies
+ \begin{align} \label{eq: epsilon_neg}
+  \mathcal{E}(v(t), \varphi(t)) \le \mathcal{J}(v(t), \varphi(t)) \le \mathcal{J}(v_{0}, \varphi_{0}) < 0,
+ \end{align}
+ where we have used that $\mathcal{P}(v_0)=P$.
+ More generally, if $\mathcal{P}(v_{0}) \sim P$, then from \eqref{eq: evol_P}, it follows that $\mathcal{P}(v) \sim P$.
+ Consequently, from \eqref{eq: evol_J}, we deduce that when $\mathcal{P}(v) - P$ is sufficiently small enough, $\mathcal{J}$ decreases.
+ Thus, by \eqref{eq: epsilon_neg}, we conclude that $\mathcal{P}(v(t)) \to P$ as $t \to +\infty$.
+ This asymptotic behavior is also observed numerically.
+\end{remark}
+
+\subsection{Multi-phase beams}
+
+From \Cref{re: norma_uj_se_conserva}, the $L^2$ norm for each $u_j$ is conserved. In this section we will study stationary solutions associated to the system \eqref{eq: evol} with different phases.
+We seek solutions in the form of
+$u_{j}(\mathbf{r}, z) = e^{\mathbf{i} \omega_{j} z} v_{j}(\mathbf{r})$ with $\omega_{j} \in \mathbb{R}$ and $\phi(\mathbf{r},z) = \varphi(\mathbf{r})$. Thus
+equations \eqref{eq: evol} become
+\begin{align*}
+ 0 & = \frac{1}{2} \sigma_{j} \nabla^{2} v_{j} + 2 \gamma_{j} \varphi v_{j} - \omega_{j} v_{j}, \\
+ 0 & = \frac{1}{2} \nu \nabla^{2} \varphi - q \varphi + \sum_{j = 1}^{N} \gamma_{j} |v_{j}|^{2}.
+\end{align*}
+We define $\mathcal{P}_{j}(v)=\frac12  \|v_{j}\|_{L^{2}(\mathbb{R}^{2})}^{2} $ and consider the variational problem
+$$I_{\mathbf{P}} = \inf\left\{\mathcal{J}(v, \varphi): (v, \varphi) \in S_{\mathbf{P}}\right\}$$ where
+\begin{align*}
+ S_{\mathbf{P}} = \left\{(v,\varphi) \in H^{1}(\mathbb{R}^{2},\mathbb{C}^{N}) \times H^{1}(\mathbb{R}^{2}):\mathcal{P}_{j}(v) =  P_{j}\right\}
+\end{align*}
+with $\mathbf{P} = (P_{1},\ldots,P_{N}) \in \mathbb{R}_{+}^{N}$.
+Clearly, $S_{\mathbf{P}} \subset S_{P}$ where $P = P_{1} + \cdots + P_{N}$ and is invariant under the flow of the system of equations \eqref{eq: evol}.
+
+We search for a minimum of the functional $\mathcal{J}$  restricted to $S_{\mathbf{P}}$
+that verifies
+\begin{align*}
+    (0,0) & =\nabla_{(v,\varphi)}  \mathcal{J} (v, \varphi) +\sum_{j=1}^{N} \omega_{j} \nabla_{(v,\varphi)}  \mathcal{P}_{j}(v)
+\end{align*}
+from where we obtain
+\begin{align} \label{eq: multi_beam}
+    0 & =  -\frac{1}{2} \sigma_{j} \nabla^{2} v_{j} - 2 \gamma_{j} \varphi v_{j} + \omega_j v_{j}, \\
+    0 & =  -\frac{1}{2} \nu \nabla^{2} \varphi + q \varphi - \sum_{j = 1}^{N} \gamma_{j} |v_{j}|^{2},
+\end{align}
+with $(\omega_{1},\ldots,\omega_{N})$ the Lagrange multipliers of the problem.
+We use the gradient descent method to find a (maybe local) minimum of the minimization problem.  In order to maintain the condition $\mathcal{P}_{j}(v) = P_j$ we take the projection of $-\nabla_{v}\mathcal{J}(v,\varphi)$ on $S_{\mathbf{P}}$. Thus, for the equation of $v_{j}$ we consider the evolution problem
+\begin{align*}
+    \frac{\partial v_{j}}{\partial t} = -\nabla_{v_{j}} \mathcal{J}
+    +\frac{1}{2\mathcal{P}_{j}(v)} \left(\int_{\mathbb{R}^{2}} \mathrm{Re}\left(
+    \overline{v}_{j} \nabla_{v_j} \mathcal{J} \right) d\mathbf{r} \right) v_{j}.
+\end{align*}
+Then, using that $\mathcal{P}_{j}(v)=P_j$, the corresponding equations are written as follows
+\begin{subequations} 	\label{eq: grad_desc_multi}
+\begin{align}
+\frac{\partial v_{j}}{\partial t} & = \frac{1}{2} \sigma_{j} \nabla^{2} v_{j} + 2 \gamma_{j} \varphi v_{j}
++ \dfrac{1}{P_{j}} \mathcal{E}_{j}(v,\varphi) v_{j}, \\
+\frac{\partial \varphi}{\partial t} & = \frac12 \nu \nabla^{2} \varphi -  q \varphi +  \sum_{j = 1}^{N} \gamma_{j} |v_{j}|^{2},
+\end{align}
+\end{subequations}
+with
+\begin{align*}
+\mathcal{E}_{j}(v,\varphi) = \int_{\mathbb{R}^{2}} \left(\frac{1}{4} \sigma_{j} |\nabla v_{j}|^{2}
+- \gamma_{j} \varphi |v_{j}|^{2}\right) d\mathbf{r}.
+\end{align*}
+
+\begin{proposition}
+% \label{pr: well_posedness_parabolic}
+Given $(v_{0}, \varphi_{0}) \in S_{\mathbf{P}}$, the Cauchy problem of the system
+\eqref{eq: grad_desc_multi} with initial data $(v_{0}, \varphi_{0})$ has a unique solution
+$(v,\varphi) \in C([0,\infty), H^{1}(\mathbb{R}^{2},\mathbb{C}^{N}) \times H^{1}(\mathbb{R}^{2}))$.
+Moreover, $(v,\varphi) \in C^{\infty}((0,\infty), H^{\infty}(\mathbb{R}^{2},\mathbb{C}^{N}) \times H^{\infty}(\mathbb{R}^{2}))$ and for any $t \ge 0$ it holds $(v(t),\varphi(t)) \in S_{\mathbf{P}}$ and
+$\mathcal{J}(v(t), \varphi(t))$ is a non-increasing function of $t$.
+\end{proposition}
+
+\begin{proof}%[Proof of \Cref{pr: well_posedness_parabolic}]
+Similarly to the proof of \Cref{pr: well_posedness_parabolic} we see that the problem is locally well-posed, i.e. there exists $T> 0$ and
+$(v,\varphi) \in C([0,T], H^{1}(\mathbb{R}^{2},\mathbb{C}^{N}) \times H^{1}(\mathbb{R}^{2}))$ and verifies
+$C^{\infty}((0,T), H^{\infty}(\mathbb{R}^{2},\mathbb{C}^{N}) \times H^{\infty}(\mathbb{R}^{2}))$. The functional $\mathcal{P}_{j}(v)$ evolves according to the equation:
+\begin{align*}
+\frac{d}{dt} \left(\mathcal{P}_{j}(v) - P_{j}\right)
+% & = \mathrm{Re}\int_{\mathbb{R}^{2}} \bar{v}_{j} \frac{\partial v_{j}}{\partial t} d\mathbf{r} \\
+& = \mathrm{Re} \int_{\mathbb{R}^{2}} \left(\frac{1}{2} \sigma_{j} \bar{v}_{j} \nabla^{2} v_{j} + 2 \gamma_{j} \varphi |v_{j}|^{2}
++ \frac{1}{P_{j}} \mathcal{E}_{j}(v,\varphi) |v_{j}|^{2}\right) d\mathbf{r},
+\end{align*}
+proving, similarly as in case $N=1$ (see equation \eqref{eq: evol_P}), that $\mathcal{P}_{j}(v)(t)=P_j$ for all $t\ge 0$.
+Moreover, it can be proved that
+\begin{align*}
+\frac{d}{dt} \mathcal{J}(v, \varphi)  \le & \sum_{j=1}^{N} \left(\frac{\mathcal{P}_{j}(v)}{P_{j}}-1\right)
+\left\|\frac{1}{2} \sigma_{j} \nabla^{2} v_{j} + 2 \gamma_{j} \varphi v_{j}\right\|_{L^{2}(\mathbb{R}^{2})}^{2} \\
+& -\left\|\frac{1}{2} \nu \nabla^{2} \varphi
+- q \varphi + \sum_{j = 1}^{N}\gamma_{j} |v_{j}|^{2}\right\|_{L^{2}(\mathbb{R}^{2})}^{2}.
+\end{align*}
+Then, since $\mathcal{P}_{j}(v_0)=P_{j}$, we have that $\mathcal{P}_{j}(v) = P_{j}$ and
+$\mathcal{J}(v(t), \varphi(t))$ is non-increasing for all $t\ge 0$ where the solution is defined.
+Therefore, using \Cref{le: phi_w}, in the same way as in \Cref{pr: well_posedness_parabolic}
+we obtain that the solution is globally defined.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Radial and vortex beams}
+\label{ss: vortices}
+
+Since $G_{\nu,q}$ is  radial and the Laplacian is invariant for rotations, it is possible to see that the equation \eqref{eq: evol_u_2} is equivariant with respect to rotations in the variable
+$\mathbf{r}$, i.e. if $\mathrm{g} \in \mathbb{SO}(2)$ (a rotation in $\mathbb{R}^{2}$) and $u(\mathbf{r}, z)$ is a solution of \eqref{eq: evol_u_2}, then
+$u(\mathrm{g} \mathbf{r}, z)$ is the solution with initial data $u(\mathrm{g} \mathbf{r}, 0)$.
+In particular, if the initial data $u(\mathbf{r}, 0) = u_{0}^{*}(r)$ is radial, then the solution
+$u(\mathbf{r}, z) = u^{*}(r,z)$ is radial. The equations \eqref{eq: evol} for the radial functions $u_{j}^{*}$ and $\phi$ are written as follows
+\begin{align*}
+0 &= \mathbf{i} \frac{\partial u_{j}^{*}}{\partial z} + \frac{1}{2} \sigma_{j}
+\left(
+\frac{\partial^{2} u_{j}^{*}}{\partial r^{2}} + \frac{1}{r} \frac{\partial u_{j}^{*}}{\partial r}
+\right) + 2 \gamma_{j} \phi u_{j}^{*}, \\
+0 &= \frac{1}{2} \nu \left(
+\frac{\partial^{2} \phi}{\partial r^{2}} + \frac{1}{r} \frac{\partial \phi}{\partial r}
+\right) - q \phi + \sum_{j=1}^{N} \gamma_{j} |u_{j}^{*}|^{2}.
+\end{align*}
+Moreover, it can be seen that equation \eqref{eq: evol_u_2} is equivariant also by a  phase shift; i.e. if
+$g  \in \mathbb{SO}(2)$, $\theta_{j} \in \mathbb{R}$, then $e^{\mathbf{i} \theta_{j}} u_{j}(g \mathbf{r}, z)$ is also a solution.
+
+Let $g \in \mathbb{SO}(2)$ be the rotation of angle $\theta$ and $n_{j}\in \mathbb{Z}$,
+if for any $j = 1,\ldots,N$,  it holds $u^{0}_{j} \in V_{n_{j}}$ then from \Cref{se: radial and vortex}
+$u^{0}_{j}(g \mathbf{r}) = e^{\mathbf{i} n_{j} \theta} u^{0}_{j}(\mathbf{r})$.
+Thus, $u_{j}(\mathbf{r},z)$ and $e^{-\mathbf{i} n_{j} \theta} u_{j}(g \mathbf{r},z)$ are solutions of \eqref{eq: evol_u_2} with initial data
+$u^{0}_{j}(\mathbf{r})$.
+Therefore, $u_{j}(\mathbf{r},z) = e^{-\mathbf{i} n_{j} \theta} u_{j}(g \mathbf{r},z)$ proving that $u_{j}(\cdot,z)\in V_{n_{j}}$.
+In this case, equations \eqref{eq: evol} can be expressed as:
+\begin{align*}
+ 0 & = \mathbf{i} \frac{\partial u_{j}^{*}}{\partial z} + \frac{1}{2} \sigma_{j}
+ \left(
+ \frac{\partial^{2} u_{j}^{*}}{\partial r^{2}} + \frac{2n_{j}+1}{r} \frac{\partial u_{j}^{*}}{\partial r}
+ \right) + 2 \gamma_{j} \phi u_{j}^{*}, \\
+ 0 & = \frac{\nu}{2} \left(
+ \frac{\partial^{2} \phi}{\partial r^{2}} + \frac{1}{r} \frac{\partial \phi}{\partial r}
+ \right) - q \phi + \sum_{j=1}^{N} \gamma_{j} r^{2n_{j}} |u_{j}^{*}|^{2}.
+\end{align*}
+Note that the same results can be proved for equation \eqref{eq: grad_desc}.
+
+Although in this section it has been proven that the solutions of the equation \eqref{eq: evol} with an initial vortex-type datum remain in the same class, numerical experi\-ments reveal a certain instability in their evolution (see \Cref{se: unstable vortices}).
+
+\section{Numerical Methods}
+\label{sec: numerical}
+In practice, problems defined over the entire space are truncated to a bounded computational domain
+$\Omega = [-R, R] \times [-R, R]$, with $R$ sufficiently large, and homogeneous Dirichlet conditions on $\partial\Omega$.
+The domain size must be chosen to prevent wave reflections at the boundaries, which can produce artificial interference and degrade numerical accuracy.
+Furthermore, increasing the number of grid points $L$ helps reduce numerical errors but leads to a quadratic increase in computational time.
+
+As discussed in \Cref{se: DST}, we work on the finite dimensional $X_{L}$ subspace formed by the first elements of the basis.
+Such a subspace is invariant for the flow associated to the linear subproblems for both \eqref{eq: evol_u} and \eqref{eq: grad_desc_u}
+(see equations \eqref{eq: free_Schrodinger} and \eqref{eq: linear_stationary} respectively).
+The same is not true for nonlinear flows, so a projection onto $X_{L}$ by means of the DST is considered.
+This approximate solution of the nonlinear subproblem is appropriate if the solutions exhibit sufficient regularity, as shown in \cite{Deleo2016}.
+
+We  numerically solve problems \eqref{eq: evol} and \eqref{eq: grad_desc} using TSM methods, as described in \Cref{sec: TSM}.
+In both cases, the full problem is decomposed into a linear subprob\-lem $u_{t} = A u$, where $A$ is the generator of a continuous semigroup of operators,
+and a nonlinear subproblem $u_{t} = B(U)$, where $B$ is a locally Lipschitz continuous map. The linear problem is solved using spectral techniques,
+while the nonlinear problem is solved exactly as a system of decoupled equations.
+In the case of problem \eqref{eq: grad_desc}, a second decomposition of the nonlinear subproblem is necessary for its resolution.
+
+\subsection{Evolution problem}
+To solve problem \eqref{eq: evol} we decompose equation \eqref{eq: evol_u} into a linear and a nonlinear subproblems.
+Since equation \eqref{eq: evol_u} conserves the value $|u_j|^2$ constant with respect to $z$, in each step of the scheme,
+equation \eqref{eq: evol_phi} can be obtained from the value of $u$ at the beginning of each integration interval.
+
+We decompose \eqref{eq: evol_u} into the subproblems
+
+\begin{align}
+\label{eq: free_Schrodinger}
+-\mathbf{i} \frac{\partial u_{j}}{\partial z} & = \frac{1}{2} \sigma_{j} \nabla^{2} u_{j},\\
+\label{eq: evol_nolinear}
+-\mathbf{i} \frac{\partial u_{j}}{\partial z} & = 2 \gamma_{j} \phi u_{j}.
+\end{align}
+
+The linear problem is solved using spectral techniques with the Discrete Sine Transform. Equation \eqref{eq: free_Schrodinger} is transformed to
+\begin{align*}
+\dfrac{\partial \widehat{u}_{j;\lambda,\mu}}{\partial z}
+& = -\frac{\mathbf{i}}{2} \sigma_{j} \theta^{2} (\lambda^{2} + \mu^{2}) \widehat{u}_{j;\lambda,\mu},
+\end{align*}
+with the solution given by
+$\widehat{u}_{j;\lambda,\mu}(\zeta + z) = e^{-\frac{\mathbf{i}}{2} \sigma_{j} \theta^{2} (\lambda^{2} + \mu^{2}) z} \, \widehat{u}_{j;\lambda,\mu}(\zeta)$.
+We define the diagonal matrix $\Lambda_{\lambda,\mu}(\eta) = e^{-\eta \lambda^{2}} \delta_{\lambda,\mu}$ so that
+$\widehat{u}_{j}(\zeta + z)
+= \Lambda\left(\tfrac{\mathbf{i}}{2} \sigma_{j} \theta^{2} z\right) \widehat{u}_{j}(\zeta)
+\Lambda\left(\tfrac{\mathbf{i}}{2} \sigma_{j} \theta^{2} z\right)$
+and $u_{j}(\zeta + z) = \mathrm{DST}(\widehat{u}_{j}(\zeta + z))$.
+
+Subsequently, problem \eqref{eq: evol_nolinear} can be solved as
+\begin{align*}
+ u_{j;l,m}(\zeta + z) = e^{\mathbf{i} 2 \gamma_{j} z \phi_{l,m}(\zeta)} \, u_{j;l,m}(\zeta).
+\end{align*}
+Observe that, since $2 \gamma_{j} \phi \in \mathbb{R}$, $|u_{j}|^{2}$ remains constant, and therefore so does $\phi$.
+In spectral form, $\phi$ can be computed as
+$\widehat{\phi}_{\lambda,\mu}(\zeta) = 2 \hat{G}_{\lambda,\mu} \, \widehat{w}_{\lambda,\mu}(\zeta)$,
+with $w(\zeta) = \sum_{k = 1}^{N} \gamma_{k} \, |u_{k}(\zeta)|^{2}$
+and $G$ is the kernel defined by $\hat{G}_{\lambda,\mu} = \left(\nu \theta^{2} (\lambda^{2} + \mu^{2}) + 2 q\right)^{-1}$.
+
+\subsection{Stationary problem}
+In order to obtain a stationary solution of equation \eqref{eq: stationary}, we propose a numerical method to solve the evolution problem
+\eqref{eq: grad_desc}.
+To simplify the method, we will assume that $\gamma_{j} = \gamma$ for $m = 1,\ldots,M$, and therefore the system \eqref{eq: stationary} can be written as:
+\begin{align*}
+ 0 & = \frac{1}{2} \sigma_{j} \nabla^{2} v_{j} + 2 \gamma \varphi v_{j} - \omega v_{j}, \\
+ 0 & = \frac{1}{2} \nu \nabla^{2} \varphi - q \varphi + \gamma \sum_{j = 1}^{N} |v_{j}|^{2}.
+\end{align*}
+The coupling coefficients $\gamma_{j}$ can be distinct for each beam. However, for the near-infrared and visible light employed in experiments, the differences between the coefficients are negligible, making it a reasonable approximation to treat them as equal (see \cite{Alberucci2006}).
+Considering the variable change $\gamma v_{j} \mapsto v_{j}$ and $\gamma \varphi \mapsto \varphi$, we can assume $\gamma = 1$.
+
+We decompose the evolution problem \eqref{eq: grad_desc} into the linear subproblem
+\begin{subequations}
+\label{eq: linear_stationary}
+\begin{align}
+  \dfrac{\partial v_{j}}{\partial t} & = \dfrac{1}{2} \sigma_{j} \nabla^{2} v_{j}, \\[2pt]
+  \dfrac{\partial \varphi}{\partial t} & = \frac{1}{2} \nu \nabla^{2} \varphi - q \varphi,
+\end{align}
+\end{subequations}
+and the nonlinear subproblem
+\begin{subequations} \label{eq: non_linear_stationary}
+\begin{align}
+\dfrac{\partial v_{j}}{\partial t} & = 2 \varphi v_{j} + \frac{1}{P} \mathcal{E}(v,\varphi) v_{j}, \\
+\dfrac{\partial \varphi}{\partial t} & = \sum_{j = 1}^{N} |v_{j}|^{2}.
+\end{align}
+\end{subequations}
+The linear subproblem \eqref{eq: linear_stationary}
+can be solved by Discrete Sine Transform. Indeed, $\hat{v_{j}}$ and $\hat{\varphi}$ have to verify
+\begin{align*}
+\left\{
+ \begin{array}{l}
+  \dfrac{\partial \widehat{v}_{j;\lambda, \mu}}{\partial t}
+  = -\frac{1}{2} \sigma_{j} \theta^{2} (\lambda^{2} + \mu^{2}) \widehat{v}_{j;\lambda, \mu}, \\[10pt]
+  \dfrac{\partial \widehat{\varphi}_{j;\lambda, \mu}}{\partial t}
+  = -\frac{1}{2} \nu \theta^{2} (\lambda^{2} + \mu^{2})\widehat{\varphi}_{j;\lambda, \mu} - q \widehat{\varphi}_{j;\lambda, \mu},
+ \end{array}
+ \right.
+\end{align*}
+and then the solution is given by
+\begin{align*}
+ \widehat{v}_{j;\lambda, \mu}(\tau + t) & = e^{-\frac{1}{2} \sigma_{j} \theta^{2} (\lambda^{2} + \mu^{2}) t} \widehat{v}_{j;\lambda, \mu}(\tau), \\
+ \widehat{\varphi}_{j;\lambda, \mu}(\tau + t) & = e^{-q t}
+ e^{\frac{1}{2} \nu \theta^{2} (\lambda^{2} + \mu^{2}) t} \widehat{\varphi}_{j;\lambda, \mu}(\tau).
+\end{align*}
+Therefore, we have
+\begin{align*}
+ \widehat{v}_{j}(\tau + t)
+ & = \Lambda\left(\tfrac{1}{2} \sigma_{j} \theta^{2} t\right).\widehat{v}_{j}(\tau).\Lambda\left(\tfrac{1}{2} \sigma_{j} \theta^{2} t\right), \\
+ \widehat{\varphi}(\tau + t)
+ & = e^{-q t}\Lambda\left(\tfrac{1}{2}\nu \theta^{2} t\right).\widehat{\varphi}(\tau).\Lambda\left(\tfrac{1}{2}\nu \theta^{2} t\right).
+\end{align*}
+The nonlinear subproblem \eqref{eq: non_linear_stationary} can be solved by any method of integration of equations, for example Runge-Kutta.
+However, we use TSM again by decomposing the non linear subproblem as follows
+\begin{align*}
+ B_{1} : \left\{
+ \begin{array}{l}
+  \dfrac{\partial v_{j}}{\partial t} = 2 \varphi v_{j}, \\[10pt]
+  \dfrac{\partial \varphi}{\partial t} = \displaystyle{\sum_{j = 1}^{N}} |v_{j}|^{2},
+ \end{array}
+ \right.
+ \qquad
+ B_{2} : \left\{
+ \begin{array}{l}
+  \dfrac{\partial v_{j}}{\partial t} = \dfrac{1}{P} \mathcal{E}(v,\varphi) v_{j}, \\[10pt]
+  \dfrac{\partial \varphi}{\partial t} = 0.
+ \end{array}
+ \right.
+\end{align*}
+Problem $B_{1}$ can be solved analytically using
+$\epsilon_{l,m}(t) =  \varphi^{2}_{l,m}(t) - \frac{1}{2}\sum_{j = 1}^{N}|v_{j;l,m}(t)|^{2}$
+is a constant of motion. Indeed, by deriving $\epsilon_{l,m}(t)$ and using the differential equations we have
+\begin{align*}
+ \frac{\partial \epsilon_{l,m}}{\partial t} = 2 \varphi_{l,m} \frac{\partial \varphi_{l,m}}{\partial t}
+ - \sum_{j = 1}^{N} \mathrm{Re}\left(\bar{v}_{j;l,m} \frac{\partial v_{j;l,m}}{\partial t}\right)
+ = 0,
+\end{align*}
+where we can see that $\epsilon_{l,m}(\tau + t)
+= \epsilon_{l,m}(\tau)$.
+We consider three cases
+\begin{enumerate}
+ \item For $\epsilon_{l,m} = \kappa_{l,m}^{2} > 0$, it is verified
+ \begin{align*}
+ \varphi_{l,m}(\tau + t) & =  \kappa_{l,m} \dfrac{\varphi_{l,m}(\tau)
+ \cosh(2 \kappa_{l,m} t) - \kappa_{l,m} \sinh(2 \kappa_{l,m} t)}
+ {\kappa_{l,m} \cosh(2 \kappa_{l,m} t) - \varphi_{l,m}(\tau) \sinh(2 \kappa_{l,m} t)}, \\[4pt]
+ v_{j;l,m}(\tau + t) & = \dfrac{\kappa_{l,m} v_{j;l,m}(\tau)}
+ {\kappa_{l,m} \cosh (2 \kappa_{l,m} t) - \varphi_{l,m}(\tau) \sinh(2 \kappa_{l,m} t)}.
+ \end{align*}
+
+ \item In the case $\epsilon_{l,m} = -\kappa_{l,m}^{2} < 0$, we have
+ \begin{align*}
+ \varphi_{l,m}(\tau + t) & =  \kappa_{l,m} \dfrac{\varphi_{l,m}(\tau)
+ \cos(2 \kappa_{l,m} t) + \kappa_{l,m} \sin(2 \kappa_{l,m} t)}
+ {\kappa_{l,m} \cos(2 \kappa_{l,m} t) - \varphi_{l,m}(\tau) \sin(2 \kappa_{l,m} t)}, \\[4pt]
+ v_{j;l,m}(\tau + t) & = \dfrac{\kappa_{l,m} v_{j;l,m}(\tau)}
+ {\kappa_{l,m} \cos (2 \kappa_{l,m} t) - \varphi_{l,m}(\tau) \sin (2 \kappa_{l,m} t)}.
+ \end{align*}
+
+ \item Finally, if $\epsilon_{l,m} = 0$ the solution of $B_{1}$ is given by
+ \begin{align*}
+ \varphi_{l,m}(\tau + t) & =  \dfrac{\varphi_{l,m}(\tau)}
+ {1 - 2 t \varphi_{l,m}(\tau)}, \\[4pt]
+ v_{j;l,m}(\tau + t) & = \dfrac{v_{j;l,m}(\tau)}
+ {1 - 2 t \varphi_{l,m}(\tau)}.
+ \end{align*}
+
+\end{enumerate}
+
+Let us now study problem $B_{2}$. That is, we search for a solution
+\begin{align} \label{eq: B2_a}
+ \dfrac{\partial v_{j}}{\partial t} = \frac{1}{P} \mathcal{E}(v,\varphi) v_{j},
+\end{align}
+with $\varphi_{l,m}(\tau + t) = \varphi_{l,m}(\tau)$.
+Since $\mathcal{E}(\rho v, \phi) = \rho^{2} \mathcal{E}(v,\phi)$ for $\rho > 0$,
+we propose the solution in the form
+$v_{j;l,m}(\tau + t) = \rho(\tau + t) v_{j;l,m}(\tau)$.
+By substituting this expression into equation~\eqref{eq: B2_a} and solving the resulting ordinary differential equation with
+initial condition $\rho(\tau) = 1$, we obtain
+$\rho(\tau + t) = \left(1 - \frac{2 t}{P} \mathcal{E}(v(\tau), \varphi(\tau))\right)^{-1/2}$ and then
+\begin{align*}
+ v_{j;l,m}(\tau + t) & = \frac{v_{j;l,m}(\tau)}{\sqrt{1 - \frac{2 t}{P} \mathcal{E}(v(\tau), \phi(\tau))}}.
+\end{align*}
+From identities \eqref{eq: plancherel} and \eqref{eq: norma2_laplaciano}, the calculation of $\mathcal{E}(v, \varphi)$ can be done in the following way
+\begin{align*}
+\mathcal{E}(v, \varphi) = \frac{4 R^{2}}{L^{2}}\sum_{j = 1}^{N} \left(
+\frac{1}{4} \sigma_{j} \sum_{\lambda,\mu = 1}^{L-1} \theta^{2} (\lambda^{2} + \mu^{2}) |\widehat{v}_{j;\lambda,\mu}|^{2}
+- \gamma_{j}  \sum_{l, m = 1}^{L - 1} \varphi_{l,m} |v_{j;l,m}|^{2} \right).
+\end{align*}
+
+\section{Examples and Results}
+\label{sec: examples}
+In this section we exhibit three numerical examples for the evolution problem \eqref{eq: evol}. The numerical experiments presented in the following subsections reproduce the configurations investigated by Assanto in \cite{Assanto2020} in order to enable a direct comparison and validation of our numerical results. For this reason, we adopt the same medium parameters and initial data as those considered in the aforementioned examples.
+
+\subsection{Evolution problems}
+
+\subsubsection{Unstable optical vortices}
+\label{se: unstable vortices}
+In this example, we investigate the stability of a vortex. We consider the solution of \eqref{eq: evol} with a single beam ($N = 1$), $\sigma = 1$
+and $\gamma = 1$, where the initial condition is given by
+\begin{align*}
+u(\mathbf{r},0) = a \, (x + \mathbf{i} y) \, e^{-r^{2}/\beta^{2}},
+\end{align*}
+with $a\in \mathbb{C}$ and $\beta\in \mathbb{R}$.
+We analyze two distinct cases: the local regime ($\nu \ll 1$), where in the limiting case the system \eqref{eq: evol} corresponds to the cubic nonlinear Schr\"odinger equation; and the nonlocal regime ($\nu \gg 1$).
+In the first case, we observe the instability of the vortex, where the beam breaks up into two vortices.
+
+Since the initial condition $u(\mathbf{r},0)$ belongs to the subspace $V_{1}$ of vortices we have that $u \in V_{1}$ for all $z$, as seen in \Cref{ss: vortices}.
+In \Cref{fig: beams_vor} it is shown that this symmetry is broken, which can be attributed to the instability of the vortex solution.
+\begin{figure}[ht]
+ \centering
+ \subfigure[$|u|$ at $z = 0.0$]{
+ \includegraphics[scale = 0.5]{graphics/beams_05_0.eps}}
+ \subfigure[$|u|$ at $z = 2.8$]{
+ \includegraphics[scale = 0.5]{graphics/beams_05_28.eps}}
+ \subfigure[$|u|$ at $z = 3.0$]{
+ \includegraphics[scale = 0.5]{graphics/beams_05_30.eps}}
+ \\
+ \subfigure[$|u|$ at $z = 10.4$]{
+ \includegraphics[scale = 0.5]{graphics/beams_05_104.eps}}
+ \subfigure[$|u|$ at $z = 10.8$]{
+ \includegraphics[scale = 0.5]{graphics/beams_05_108.eps}}
+ \subfigure[$|u|$ at $z = 12.0$]{
+ \includegraphics[scale = 0.5]{graphics/beams_05_120.eps}}
+ \caption{\label{fig: beams_vor} The initial beam $u(\mathbf{r},0) = a (x + \mathbf{i} y) e^{-r^{2}/\beta^{2}}$ %f(\beta^{-1} r)$
+ with  $a = 2$, $\beta = 2.5$.
+ NLC parameters: $\nu = 0.5$, $q = 2$.}
+\end{figure}
+The conservation of the quantities $\mathcal{P}$ and $\mathcal{H}$ is illustrated in \Cref{fig: PyH05}, where the relative variations $\Delta \mathcal{P}/\mathcal{P}_{0}$ and $\Delta \mathcal{H}/\mathcal{H}_{0}$ are plotted. Here, $\Delta \mathcal{P} = \mathcal{P}(u(\cdot,z)) - \mathcal{P}_{0}$ with $\mathcal{P}_{0} = \mathcal{P}(u(\cdot,0))$, and $\Delta \mathcal{H}$ is defined analogously.
+\begin{figure}[ht!]
+ \centering
+ \subfigure[Relative variation of $\mathcal{P}$.]{
+ \includegraphics[scale=0.6]{graphics/graph_P_05.eps}}
+ \subfigure[Relative variation of $\mathcal{H}$.]{
+ \includegraphics[scale=0.6]{graphics/graph_H_05.eps}}
+ \caption{\label{fig: PyH05}Conservation of total power $\mathcal{P}$ and Hamiltonian function $\mathcal{H}$ for unstable optical vortices ($\nu = 0.5$).}
+\end{figure}
+To carry out the numerical integration, we have considered the square $\Omega = [-R,R] \times [-R,R]$ with $R = 20$ and a grid of $511 \times 511$ points.
+
+
+\subsubsection{Stable optical vortex}
+\label{subsub: stable_vortex}
+In the second case, the nonlocal term contributes to the stability of the vortex, as illustrated in \Cref{fig: beams_vor_nonlocal}.
+For this calculation, we used an integration scheme of order 12 with a $511 \times 511$ point grid and a step size of $h = 0.02$.
+\Cref{fig: beams_vor_nonlocal} displays the results
+and \Cref{fig: PyH200} shows the conservation of $\mathcal{P}$ and $\mathcal{H}$.
+
+\begin{figure}[ht!]
+ \centering
+ \subfigure[$|u|$ at $z = 0$]{
+ \includegraphics[scale = 0.25]{graphics/ejemplo_512_z_0.eps}}
+ \subfigure[$|u|$ at $z = 11.3$]{
+ \includegraphics[scale = 0.25]{graphics/ejemplo_512_z_113.eps}}
+ \subfigure[$|u|$ at $z = 22.6$]{
+ \includegraphics[scale = 0.25]{graphics/ejemplo_512_z_226.eps}}
+ \caption{\label{fig: beams_vor_nonlocal}The initial beam $u(\mathbf{r},0) = a (x + \mathbf{i} y) e^{-r^{2}/\beta^{2}}$ %f(\beta^{-1} r)$
+ with  $a = 2.5$, $\beta = 3.5$.
+ NLC parameters: $\nu = 500$, $q = 2$.}
+ %\caption{\label{fig: beams_vor_nonlocal}}
+\end{figure}
+\begin{figure}[ht]
+ \centering
+ \subfigure[Relative variation of $\mathcal{P}$.]{
+ \includegraphics[scale=0.6]{graphics/ejemplo512_P.eps}}
+ \subfigure[Relative variation of $\mathcal{H}$.]{
+ \includegraphics[scale=0.6]{graphics/ejemplo512_H.eps}}
+ \caption{\label{fig: PyH200}Conservation of total power $\mathcal{P}$ and Hamiltonian function $\mathcal{H}$ for stable optical vortices ($\nu = 500$).}
+\end{figure}
+
+We observe stable behavior, where the change is reduced to the radius of the vortex. If we define
+$r_{x} = \sqrt{\langle x^{2} \rangle -  \langle x \rangle^{2}}$ and $r_{y} = \sqrt{\langle y^{2} \rangle -  \langle y \rangle^{2}}$
+as the dimensions of the vortex, where
+\begin{align*}
+\langle x^{n} \rangle = \frac{1}{2 P} \int_{\Omega} x^{n} |u(\mathbf{r})|^{2} d\mathbf{r}, \quad
+\langle y^{n} \rangle = \frac{1}{2 P} \int_{\Omega} y^{n} |u(\mathbf{r})|^{2} d\mathbf{r},
+\end{align*}
+we show $r = r_{x} = r_{y}$ vs $z$ in the \Cref{fig: rxy} (observe that $r = \beta/\sqrt{2}$ at $z = 0$).
+\begin{figure}[ht!]
+ \centering
+ \subfigure[Intensity profile as a function of $r$ for $z = 0$, $z = 11.3$ and $z = 22.6$.]{
+ \includegraphics[scale=0.65]{graphics/ejemplo_512_uvsr.eps}}
+ \subfigure[Beamwidth as a function of $z$.]{
+ \includegraphics[scale=0.65]{graphics/ejemplo512_r.eps}}
+ \caption{\label{fig: rxy}Intensity profile as a function of $r$ for different values of $z$ and beamwidth as a function of $z$ for stable vortices.}
+\end{figure}
+
+\subsubsection{Two beams}
+
+Let us now consider the interaction of two beams ($N = 2$), with each initial data ($j=1,2$) defined as:
+\begin{align*}
+u_{j}(\mathbf{r},0) = a_{j} \, f\left(\frac{r}{\beta_{j}}\right) \, e^{\mathbf{i} \, \mathbf{v}_{j} \cdot (\mathbf{r} - \mathbf{r}_{j})}
+\end{align*}
+where $f$ can be a Gaussian function $f(r) = e^{-r^{2}}$, or alternatively $f(r) = \mathrm{sech}(r)$; $a_{j} \in \mathbb{C}, \beta_{j} \in \mathbb{R}$ and $\mathbf{v}_{j}, \mathbf{r}_{j} \in \mathbb{R}^{2}$.
+In \Cref{fig: two_beams}, we show the intensity profile of the beam $u_{1}$ (the other is similar).
+% In this case, the relative error in $\mathcal{P}$ is on the order of $10^{-11}$, and that for $\mathcal{H}$ is on the order of $10^{-11}$.
+In \Cref{fig: PyHtwo}, we compare the values of $\mathcal{P}(u)$ and $\mathcal{H}(u)$ with respect to their initial values.
+\begin{figure}[ht]
+ \centering
+ \subfigure[$|u_{1}|$ at $z = 0.$]{
+ \includegraphics[scale = 0.5]{graphics/beam2_1_0.eps}}
+ \subfigure[$|u_{1}|$ at $z = 100.$]{
+ \includegraphics[scale = 0.5]{graphics/beam2_1_100.eps}}
+ \subfigure[$|u_{1}|$ at $z = 200.$]{
+ \includegraphics[scale = 0.5]{graphics/beam2_1_200.eps}}
+ \caption{\label{fig: two_beams} Two interacting beams with parameters of nematic liquid crystal $\nu = 500$, $q = 2$ and initial parameters
+ $a_{1} = a_{2} = 3.0$, $\beta_{1} = \beta_{2} = 4.5$, $\mathbf{r}_{1} = -\mathbf{r}_{2} = (10.0, 0.0)$,
+ $\mathbf{v}_{1} = -\mathbf{v}_{2} = (0.05, 0.05)$.}
+ \end{figure}
+\begin{figure}[ht]
+ \centering
+ \subfigure[Relative variation of $\mathcal{P}$.]{
+ \includegraphics[scale=0.6]{graphics/graph_P_two.eps}}
+ \subfigure[Relative variation of $\mathcal{H}$.]{
+ \includegraphics[scale=0.6]{graphics/graph_H_two.eps}}
+ \caption{\label{fig: PyHtwo} Conservation of total power and Hamiltonian function for two beams.}
+\end{figure}
+
+In agreement with the numerical experiments presented by Assanto \cite{Assanto2020}, we observe that beam $u_2$ generates a so-called shadow beam in $u_1$ at its position, and vice versa (\Cref{fig: two_beams}).
+
+\subsection{Stationary problems}
+We consider initial data belonging to a family of vortex functions, which preserve their topological structure during evolution (see \Cref{ss: vortices}). These configurations are expected to evolve toward a stationary solution--i.e., one that remains invariant along the propagation direction
+$z$. In fact, our simulations show that the radius of the solution stabilizes over time, suggesting that the system is approaching a stationary state.
+
+We consider the evolution of system \eqref{eq: grad_desc} with initial data $v_{0}(\mathbf{r}) = u(\mathbf{r},0)$ as in the example given in
+paragraph \eqref{subsub: stable_vortex} and $\varphi_{0} = c |v_{0}|$. Since $v_{0}$ is a vortex with $n = 1$ and $\varphi$ is radial, the solution maintains
+these properties. In \Cref{fig: PyE}, we observe the conservation of $\mathcal{P}(v)$ and the evolution of $\mathcal{E}(v,\varphi)$
+and $\mathcal{J}(v,\varphi)$.
+The profiles of $|v|$ and $\varphi$ are shown in \Cref{fig: v_vs_r}. In \Cref{fig: density_map}, we present a density map of $v$
+for $t = 0,16$.
+
+\begin{figure}[ht]
+ \centering
+ \subfigure[Relative variation of $\mathcal{P}$.]{
+ \includegraphics[scale=0.45]{graphics/P_vortice_est.eps}}
+ \subfigure[Evolution of $\mathcal{E}$ and $\mathcal{J}$.]{
+ \includegraphics[scale=0.45]{graphics/E_vortice_est.eps}}
+ \subfigure[Evolution of $r_{x}$.]{
+ \includegraphics[scale=0.45]{graphics/R_vortice_est.eps}}
+ \caption{\label{fig: PyE} Conservation of total power $\mathcal{P}(v)$ and evolution of $\mathcal{E}(v,\varphi)$.}
+\end{figure}
+
+\begin{figure}[ht]
+ \centering
+ \subfigure[Profile of $|v|$ vs. $r$.]{
+ \includegraphics[scale=0.6]{graphics/perfiles.eps}}
+ \subfigure[Profile of $\varphi$ vs. $r$.]{
+ \includegraphics[scale=0.6]{graphics/perfiles_phi.eps}}
+ \caption{\label{fig: v_vs_r} Profile of $|v|$ and $\varphi$ vs. $r$ for several times.}
+\end{figure}
+
+\begin{figure}[ht]
+ \centering
+ \subfigure[$|v|$ at $t = 0.$]{
+ \includegraphics[scale = 0.75]{graphics/density_ini.eps}}
+ \subfigure[$|v|$ at $t = 16.$]{
+ \includegraphics[scale = 0.75]{graphics/density_end.eps}}
+ \caption{\label{fig: density_map} Density of $|v|$ for initial time and final time of integration.}
+ \end{figure}
+ However, the stationary state to which it converges is not the solution of the variational problem \eqref{eq: variational}.
+ If we consider the initial data $\tilde{v}_{0} = \tilde{a} e^{-r^{2}/\beta^{2}}$ with $\tilde{a} = a \beta/\sqrt{2}$,
+ we have $\mathcal{P}(v_{0}) = \mathcal{P}(\tilde{v}_{0})$.
+
+\subsection{Temporal accuracy and computational cost}
+\label{subsec:time_accuracy_cost}
+
+In this subsection we investigate the temporal accuracy and the computational
+cost of the proposed time integration schemes.
+We first analyze the convergence of the method with respect to the time step $h$
+for different spatial resolutions $L$, with the aim of validating the theoretical convergence rates.
+Subsequently, we assess the computational efficiency of high-order schemes and
+discuss their suitability for long-time simulations of nonlinear wave dynamics.
+All numerical experiments correspond to the problem described in
+Subsection~\ref{subsub: stable_vortex} and were performed by a computer with Intel® Core i7-6700 CPU @ 3.40 GHz (8 cores) processor and 32 GB of RAM.
+
+Let $u_{L,h}$ denote the numerical solution computed with spatial resolution $L$
+and time step $h$, and let $u_{\mathrm{ref}}$ be a reference solution computed
+on a sufficiently fine spatial grid and with a sufficiently small time step.
+The relative $L^{2}$-error is defined as
+\begin{align*}
+E(L,h)=\frac{\|u_{L,h} - u_{\mathrm{ref}}\|_{L^{2}(\mathbb{R}^{2})}}%
+{\|u_{\mathrm{ref}}\|_{L^{2}(\mathbb{R}^{2})}}.
+\end{align*}
+
+Time integration was performed using a numerical scheme of order $p = 4$ over a
+fixed final integration time $T = 5\,\mathrm{s}$.
+For each spatial resolution $L$ listed in Table~\ref{tab:L_h}, all computations
+were carried out on the same spatial grid, while the time step $h$ was varied
+across the columns in order to investigate the influence of the temporal
+discretization and for $u_{\mathrm{ref}}$ the time step was $h=0.01$ in all cases.
+Errors were evaluated using the relative $L^{2}$-norm with respect to the
+reference solution.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{
+  r|
+  S[table-format=1.2e1]
+  S[table-format=1.2e1]
+  S[table-format=1.2e1]
+  S[table-format=1.2e1]
+  S[table-format=2.2e1]
+}
+\toprule
+\multicolumn{1}{c|}{$L \backslash h$} & {0.5} & {0.2} & {0.1} & {0.05} & {0.02} \\
+\midrule
+64  & 2.00e-06 & 5.51e-08 & 4.36e-09 & 3.06e-10 & 7.74e-12 \\
+128 & 3.63e-06 & 7.68e-08 & 5.16e-09 & 3.43e-10 & 8.61e-12 \\
+256 & 3.64e-06 & 7.69e-08 & 5.16e-09 & 3.43e-10 & 8.49e-12 \\
+512 & 3.64e-06 & 7.69e-08 & 5.16e-09 & 3.43e-10 & 8.43e-12 \\
+\bottomrule
+\end{tabular}
+\caption{\label{tab:L_h}
+Relative $L^{2}$-error $E(L,h)$ for different spatial resolutions $L$ and time
+steps $h$.}
+\end{table}
+
+As shown in Table~\ref{tab:L_h}, for each fixed spatial resolution $L$ the error
+decreases rapidly as the time step $h$ is refined.
+Moreover, once a sufficiently fine spatial grid is employed, the error levels
+are essentially independent of $L$, indicating that the total error is dominated
+by the temporal discretization.
+This behavior confirms that the chosen spatial resolution is adequate for
+isolating the temporal convergence properties of the method.
+
+Assuming that the error behaves asymptotically as
+\begin{align*}
+E(L,h) \sim C(L)\, h^{p},
+\end{align*}
+the observed order of convergence is computed from successive time steps in order
+to eliminate the unknown error constant and to capture the local asymptotic
+regime:
+\begin{align*}
+p_{i} = \frac{\log\!\left(E(L,h_{i})/E(L,h_{i+1})\right)}%
+{\log(h_{i}/h_{i+1})}.
+\end{align*}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{
+  r|
+  S[table-format=1.2]
+  S[table-format=1.2]
+  S[table-format=1.2]
+  S[table-format=1.2]
+}
+\toprule
+\multicolumn{1}{c|}{$L \backslash h$} & {0.5} & {0.2} & {0.1} & {0.05} \\
+\midrule
+64  & 3.92 & 3.66 & 3.83 & 4.01 \\
+128 & 4.21 & 3.90 & 3.91 & 4.02 \\
+256 & 4.21 & 3.90 & 3.91 & 4.04 \\
+512 & 4.21 & 3.90 & 3.91 & 4.04 \\
+\bottomrule
+\end{tabular}
+\caption{\label{tab:order}
+Observed temporal order of convergence $p$ for different spatial resolutions $L$.}
+\end{table}
+
+The observed orders reported in Table~\ref{tab:order} show that the method
+consistently achieves fourth-order convergence in time for all spatial
+resolutions considered.
+This confirms that the expected temporal accuracy is recovered and that the
+numerical results lie within the asymptotic convergence regime.
+
+To assess the computational cost of high-order time integration schemes, we fix
+the spatial resolution to $L = 128$ and the time step to $h = 0.01$, and measure
+the execution time for schemes of different temporal orders.
+All simulations are performed up to the final time $T = 5\,\mathrm{s}$.
+All benchmarks were executed on the same machine under identical conditions, and
+all timings were obtained using the same level of parallelism.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{
+  c
+  S[table-format=3.2, parse-numbers=false]
+  S[table-format=1.2, parse-numbers=false]
+  S[table-format=1.2, parse-numbers=false]
+}
+\toprule
+{Order $p$} & {Execution time (s)} & {Relative cost} & {Order-normalized cost}\\
+\midrule
+ 4 &  29.3 & 1.00 & \ \ - \\
+ 6 &  42.9 & 1.46 & 0.98 \\
+ 8 &  56.3 & 1.92 & 0.98 \\
+12 &  86.3 & 2.95 & 1.02 \\
+16 & 138.1 & 4.71 & 1.20 \\
+\bottomrule
+\end{tabular}
+\caption{\label{tab:cost}
+Execution time for different temporal orders $p$ using $L = 128$ and $h = 0.01$.
+The relative cost is computed with respect to the fourth-order scheme.
+The order-normalized cost ratio ($\varrho$) compares the execution time per unit order
+between successive temporal schemes.}
+\end{table}
+
+As reported in \Cref{tab:cost}, the execution time increases with the order
+$p$ of the method, as expected.
+However, the growth of the computational cost is linear with respect to $p$,
+highlighting the efficiency of high-order time integration schemes.
+In particular, higher-order methods allow accurate simulations using larger time
+steps, which makes them especially attractive for long-time integrations of
+nonlinear dynamical systems.
+To further quantify how the computational cost scales with the temporal order,
+we introduce an order-normalized cost ratio between successive methods,
+defined as
+\[
+\varrho_{i} = \frac{p_{i-1}\, t_{i}}{p_{i}\, t_{i-1}}.
+\]
+Values of $\varrho_{i}$ close to one indicate an approximately linear growth of the
+execution time with respect to the order, while values below one correspond to
+sublinear scaling.
+
+
+\section{Conclusions}
+The present work provides a comprehensive analytical and numerical investigation of the interaction of multiple laser beams in nematic liquid crystals within a clear and carefully controlled framework.
+
+From the analytical perspective, this work extends the existence theory of stationary solitary waves in nematic liquid crystals from the single-beam case ($N=1$), previously established in \cite{Borgna2014}, to configurations involving multiple interacting beams. 
+In addition, our results provide a sharper characterization of the threshold governing the existence and non-existence regimes for stationary solutions. In particular, we remove the gap that remained in previous analyses, thereby offering a complete description of the critical parameter separating the two regimes. This refined threshold contributes to a clearer understanding of the transition between propagation and non-existence of stationary multi-beam configurations.
+
+We also present efficient and accurate numerical methods for computing the ground state and dynamics of interacting beams in nematic liquid crystals. Our approach
+combines the sine pseudo spectral method for spatial discretization with a fourth-order time-splitting technique. To determine the ground state, we utilize a
+gradient descent method that reformulates the problem as a parabolic equation. To prevent negative (or complex) time steps, we implement integrators based on
+weighted averages of approximate solutions derived from Lie-Trotter methods with several time steps.
+
+
+The numerical results show a low computational cost and high accuracy, indicating that the proposed methodology is not only effective for this context but also
+adaptable to other types of evolution problems and the search for stationary states. 
+Overall, \Cref{tab:L_h}-\ref{tab:cost} show that, for the beam interaction
+problem in nematic liquid crystals considered in this work, the proposed time
+integration schemes achieve the expected temporal accuracy while maintaining a
+favorable accuracy--cost balance.
+For this specific model and parameter regime, high-order schemes provide an
+efficient approach for time-dependent simulations, as the increase in
+computational cost with the temporal order remains linear.
+These results support the use of high-order time integration methods for the
+numerical study of beam interactions in nematic liquid crystals over the
+integration times considered here.
+
+Although the analytical results developed in this work are formulated in a general spatial dimension $N$, the numerical experiments have been restricted to two-dimensional configurations. This choice is mainly motivated by the need for clear visualization of beam interactions and by computational efficiency, which allows us to explore the qualitative behavior of solutions in a controlled setting. Nevertheless, the theoretical framework and the numerical methodology are not intrinsically limited to two dimensions and can be extended to higher-dimensional settings without conceptual modifications.
+
+Within this perspective, several research directions arise in a direct manner. Fully three-dimensional propagation may exhibit qualitatively new behaviors driven by additional geometric degrees of freedom, for example, vortex-type structures. 
+In particular, future work will focus on analyzing the time evolution of the numerically computed stationary states in order to verify whether they preserve their structural properties under dynamical perturbations. This will provide additional insight into the robustness and dynamical stability of the stationary configurations obtained through the proposed scheme.
+ 
+Furthermore, given the intrinsic instability typically associated with vortex solutions that appear specially for high topological charge, we plan to investigate numerically the possibility of stabilizing such structures by introducing an additional Gaussian-type beam. This approach may offer a mechanism to counterbalance the natural destabilizing effects and to sustain vortex configurations within a controlled framework.
+
+Addressing these scenarios would broaden the range of physical applicability while providing a deeper assessment of the robustness and generality of the theoretical and numerical framework introduced here, and constitutes a central objective of our ongoing research program.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this article.
+
+%\section*{CRediT authorship contribution statement}
+%R. Balderrama, D. Rial and C. S\'anchez F. de la Vega  contributed equally to the theoretical framework, numerical experiments, writing, and revision of the manuscript.
+
+\section*{Acknowledgements}
+The authors acknowledge partial support from CONICET through PIP 11220220100124CO.
+
+
+%\section*{Declarations} The authors declare no competing interests related to this article. R. Balderrama, D. Rial and C. S\'anchez F. de la Vega,  contributed equally to the theoretical framework, numerical experiments, writing, and revision of the manuscript. The authors acknowledge partial support from CONICET through PIP 11220220100124CO.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
