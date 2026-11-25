@@ -833,7 +833,7 @@ Given the flows $S_{A}$ and $S_{B}$ of two subproblems and an integer $k \ge 1$,
 \label{eq: weights}
 c_{i} = \frac{1}{2}\prod_{\substack{l = 1\\ l \neq i}}^{k} \frac{i^{2}}{i^{2} - l^{2}}, \qquad i = 1,\ldots,k.
 \end{align}
-Since the two orders are adjoint to each other, the error expansion of their average contains only even powers of $h/i$, and the combination \eqref{eq: weights} yields a method of order $2k$ \cite{Chin2010, Deleo2016}; for $k = 2$ we recover the weights $-1/6$ and $2/3$ of \Cref{fig: fourth_order}.
+Since the two orders are adjoint to each other, the error of their average admits an expansion in even powers of $h/i$ \cite{Deleo2016}. The weights \eqref{eq: weights} are the unique solution of $2\sum_{i=1}^{k} c_{i} = 1$ and $\sum_{i=1}^{k} c_{i}\, i^{-2p} = 0$, $p = 1,\ldots,k-1$, which cancel the first $k-1$ terms of this expansion, so that the combination is of order $2k$; for $k = 2$ we recover the weights $-1/6$ and $2/3$ of \Cref{fig: fourth_order}.
 Each step requires $k(k+1)$ evaluations of each of the flows $S_{A}$ and $S_{B}$.
 The $2k$ approximations are independent: in our implementation, $k$ threads are used, the $i$-th one computing the two approximations with $i$ substeps, so that the wall-clock time of a step is that of $2k$ Lie--Trotter substeps.
 

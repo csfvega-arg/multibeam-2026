@@ -220,7 +220,8 @@ La Sección 4 era idéntica a la del original. Se verificaron todas las cuentas:
 - **Cita del supuesto $\gamma_j=\gamma$:** `Alberucci2006` y `Assanto2008`.
 - **Pseudocódigo (Reviewer 1, punto 8): nueva Subsección 4.3, "Implementation"** (`ss: implementation`), todo en azul. Hecho a partir de los códigos.
   - Pesos $c_i=\frac12\prod_{l\ne i}i^2/(i^2-l^2)$ para orden $2k$ (`eq: weights`).
-  - Justificación del orden: los dos órdenes son adjuntos, así que su promedio tiene desarrollo de error en potencias pares. Se cita `Chin2010` y `Deleo2016`.
+  - Justificación del orden: los dos órdenes son adjuntos y el error de su promedio tiene desarrollo en potencias pares de $h/i$ (lo prueba `Deleo2016`; confirmado por la autora). Los pesos se presentan como la única solución de $2\sum_ic_i=1$ y $\sum_ic_i\,i^{-2p}=0$, $p=1,\dots,k-1$, que es la condición para orden $2k$.
+  - **La fórmula de los pesos no está explícita en ninguna referencia:** la deducimos nosotros (extrapolación de Richardson, sistema de Vandermonde en $1/i^2$) y coincide con los pesos de los códigos para los órdenes 4, 6, 8, 12 y 16. Por eso se da la deducción y no se cita. Chin 2010 tiene explícito al menos el caso de dos términos; no se pudo revisar si tiene el caso general (arXiv está bloqueado en el entorno).
   - Costo: $k(k+1)$ evaluaciones de cada flujo por paso; con $k$ hilos, el tiempo de un paso es el de $2k$ subpasos.
   - Qué son $S_A$ y $S_B$ en cada problema. En el estacionario, $S_B$ se aproxima a su vez con el mismo algoritmo aplicado a $B_1$ y $B_2$ con $k'$, y el orden total es $\min(2k,2k')$.
   - Dato inicial $(v_0,c|v_0|)$, $P=\mathcal P(v_0)$, tiempo final $t_f$, monitoreo de $\mathcal P$, $\mathcal E$, $\mathcal J$ y $\mathcal R$.
