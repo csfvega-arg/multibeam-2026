@@ -228,11 +228,11 @@ La Sección 4 era idéntica a la del original. Se verificaron todas las cuentas:
   - Dato inicial $(v_0,c|v_0|)$, $P=\mathcal P(v_0)$, tiempo final $t_f$, monitoreo de $\mathcal P$, $\mathcal E$, $\mathcal J$ y $\mathcal R$.
   - **Algoritmo 1** (`alg: extrapolation`): un paso del método de orden $2k$.
   - **Algoritmo 2** (`alg: stationary`): cálculo de estados estacionarios.
-- **Comentario sobre el dato inicial $(v_0,c|v_0|)$ (Subsección 4.3, en azul, versión corta pedida por la autora):**
-  - $c$ se elige para que $\mathcal J(v_0,\varphi_0)<0$. Siempre es posible reemplazando $v_0$ por $\lambda v_0$ con $\lambda$ grande, porque $\mathcal J(v_0,c|v_0|)$ es cuadrático en $c$.
+- **Dato inicial en la Subsección 4.3 (en azul, como lo pidió la autora):** no se menciona $c$. Dice que $(v_0,\varphi_0)$ se elige con $\mathcal J(v_0,\varphi_0)<0$ y $P=\mathcal P(v_0)$.
   - Como $\mathcal J$ no crece, sigue negativo para todo $t$. Entonces $\mathcal E<0$ por (`eq: epsilon_neg`), las fórmulas de $B_2$ valen en todo paso y los apartamientos de la restricción decaen exponencialmente.
   - **No se dice que garantice la convergencia al estado estacionario**: contradiría la Observación 3.2(b) y el punto 6 del Reviewer 1. Lo que converge es la restricción.
-  - En el Algoritmo 2, la entrada dice "constant $c>0$ such that $\mathcal J(v_0,c|v_0|)<0$".
+  - **Algoritmo 2:** la entrada es $(v_0,\varphi_0)$ con $\mathcal J(v_0,\varphi_0)<0$; se sacó la línea $\varphi_0\gets c|v_0|$.
+  - El valor de $c$ en $\varphi_0=c|v_0|$ se reporta en la Sección 5.2 (lo pide el punto 8 del Reviewer 1).
 - **Llave sin cerrar de la línea 139:** se borró la `{` (borrado, no se ve en azul). Ya no aparece el aviso "\end occurred inside a group".
 
 ---
