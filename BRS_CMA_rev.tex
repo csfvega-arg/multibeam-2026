@@ -841,6 +841,12 @@ For the evolution problem \eqref{eq: evol}, $S_{A}$ is the flow of \eqref{eq: fr
 For the gradient flow \eqref{eq: grad_desc}, $S_{A}$ is the flow of \eqref{eq: linear_stationary}, and the flow $S_{B}$ of \eqref{eq: non_linear_stationary} is in turn approximated by \Cref{alg: extrapolation} applied to $S_{B_{1}}$ and $S_{B_{2}}$ with an integer $k'$; the overall order is then $\min(2k,2k')$.
 The computation of stationary states is summarized in \Cref{alg: stationary}.
 The initial datum is $(v_{0}, c\,|v_{0}|)$ with $c > 0$, and the constraint is $P = \mathcal{P}(v_{0})$, so that $\mathcal{P}(v_{0}) \le P$ holds (see \Cref{re: grad_flow}).
+The constant $c$ is chosen so that $\mathcal{J}(v_{0},\varphi_{0}) < 0$. Since
+\begin{align*}
+\mathcal{J}(v_{0}, c\,|v_{0}|) = \sum_{j=1}^{N}\frac{1}{4}\sigma_{j}\|\nabla v_{0,j}\|^{2} - c\,\mathcal{B}(v_{0},|v_{0}|) + c^{2}\,\mathcal{I}(|v_{0}|),
+\end{align*}
+this is possible if and only if $\mathcal{B}(v_{0},|v_{0}|)^{2} > \mathcal{I}(|v_{0}|)\sum_{j}\sigma_{j}\|\nabla v_{0,j}\|^{2}$, and then $c$ must lie between the two roots of this quadratic polynomial.
+This choice has three consequences. First, $I_{P} \le \mathcal{J}(v_{0},\varphi_{0}) < 0$, so $P > P_{0}$ by \Cref{pr: ground_state}, and minimizers exist. Second, since $\mathcal{J}$ decreases along the flow, the trajectory remains in the set $\{\mathcal{J} \le \mathcal{J}(v_{0},\varphi_{0})\}$; in particular, it cannot approach states with $\varphi = 0$, for which $\mathcal{J} > 0$, nor dispersing states, for which $\mathcal{J} \to 0$. Third, by \eqref{eq: epsilon_neg}, $\mathcal{E}(v(t),\varphi(t)) < 0$ for all $t$, so the formulas for $B_{2}$ are defined at every step.
 The integration is carried out up to a final time $t_{f}$, and convergence is monitored through $\mathcal{P}$, $\mathcal{E}$, $\mathcal{J}$ and the stationary residual $\mathcal{R}$ of \Cref{re: grad_flow}, whose norms are computed with \eqref{eq: plancherel}, the Laplacians being evaluated with the DST.
 }
 
@@ -866,7 +872,7 @@ The integration is carried out up to a final time $t_{f}$, and convergence is mo
 \caption{{\color{blue}Computation of stationary states with the gradient flow \eqref{eq: grad_desc}.}}
 \label{alg: stationary}
 \begin{algorithmic}[1]
-\Require $v_{0}$, constant $c > 0$, step $h$, final time $t_{f}$, integers $k$ and $k'$
+\Require $v_{0}$, constant $c > 0$ such that $\mathcal{J}(v_{0}, c\,|v_{0}|) < 0$, step $h$, final time $t_{f}$, integers $k$ and $k'$
 \State $\varphi_{0} \gets c\,|v_{0}|$, \quad $P \gets \mathcal{P}(v_{0})$, \quad $(v,\varphi) \gets (v_{0},\varphi_{0})$, \quad $t \gets 0$
 \While{$t < t_{f}$}
   \State $(v,\varphi) \gets$ one step of \Cref{alg: extrapolation} with $k$, where $S_{A}$ is the flow of \eqref{eq: linear_stationary} and $S_{B}$ is approximated by \Cref{alg: extrapolation} with $k'$ and the flows $S_{B_{1}}$, $S_{B_{2}}$

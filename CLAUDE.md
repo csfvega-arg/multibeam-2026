@@ -228,6 +228,10 @@ La Sección 4 era idéntica a la del original. Se verificaron todas las cuentas:
   - Dato inicial $(v_0,c|v_0|)$, $P=\mathcal P(v_0)$, tiempo final $t_f$, monitoreo de $\mathcal P$, $\mathcal E$, $\mathcal J$ y $\mathcal R$.
   - **Algoritmo 1** (`alg: extrapolation`): un paso del método de orden $2k$.
   - **Algoritmo 2** (`alg: stationary`): cálculo de estados estacionarios.
+- **Comentario sobre el dato inicial $(v_0,c|v_0|)$ (Subsección 4.3, en azul):** $c$ se elige para que $\mathcal J(v_0,\varphi_0)<0$.
+  - $\mathcal J(v_0,c|v_0|)=\sum_j\frac14\sigma_j\|\nabla v_{0,j}\|^2-c\,\mathcal B(v_0,|v_0|)+c^2\mathcal I(|v_0|)$ es un polinomio cuadrático en $c$. Se puede si $\mathcal B(v_0,|v_0|)^2>\mathcal I(|v_0|)\sum_j\sigma_j\|\nabla v_{0,j}\|^2$, con $c$ entre las raíces.
+  - Tres consecuencias: (1) $I_P<0$, así que $P>P_0$ y existen minimizadores; (2) la trayectoria queda en $\{\mathcal J\le\mathcal J_0\}$ y no puede acercarse a $\varphi=0$ ($\mathcal J>0$) ni a estados que se dispersan ($\mathcal J\to0$); (3) por (`eq: epsilon_neg`), $\mathcal E<0$ y las fórmulas de $B_2$ valen en todo paso.
+  - En el Algoritmo 2, la entrada dice "constant $c>0$ such that $\mathcal J(v_0,c|v_0|)<0$".
 - **Llave sin cerrar de la línea 139:** se borró la `{` (borrado, no se ve en azul). Ya no aparece el aviso "\end occurred inside a group".
 
 ---
@@ -279,6 +283,7 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
 - **Pedido de la autora, chequear al llegar a la Sección 5:**
   - que el residuo reportado sea **exactamente** el definido en la Observación 3.2(b): $\mathcal R(t)=(\|\partial_tv\|^2+\|\partial_t\varphi\|^2)^{1/2}$, la norma del lado derecho de (grad\_desc);
   - que los datos iniciales de los cálculos estacionarios cumplan $\mathcal P(v_0)\le P$, como afirma la Observación 3.2(c).
+  - que $\mathcal J(v_0,c|v_0|)<0$. Con los funcionales discretos del código y el dato de 5.2: $\mathcal J_0\approx-0.32$ para $c=0.1$ (vale, pero está en el borde). Es negativo solo para $c\in(0.038,\,0.100)$; el mínimo está en $c\approx0.069$, con $\mathcal J_0\approx-15.7$. Si se vuelve a correr, conviene considerar $c\approx0.07$.
 - **Residuo estacionario** (Reviewer 1, punto 6; lo promete la Observación 3.2(b)).
 - **Convergencia espacial y efecto de $R$** (Reviewer 1, punto 7; recomendación del Reviewer 2). El Cuadro 1 compara contra una referencia con el mismo $L$, así que mide solo error temporal. Además, la referencia con $h=0.01$ está demasiado cerca del $h$ más chico (0.02). "$T=5$ s" lleva unidades cuando $z$ es adimensional.
 - **Cuadro 3:** todas las corridas usan $h=0.01$. Hacen falta:
