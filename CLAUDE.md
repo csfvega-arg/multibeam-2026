@@ -120,6 +120,7 @@ Este archivo resume el trabajo hecho en conversaciones anteriores. Las respuesta
 - **Lie–Trotter y Strang:** se citan con `Yoshida1990`, que describe ambos métodos.
 - **Supuesto $\gamma_j=\gamma$ en el problema estacionario (Sección 4.2):** se mantiene, justificado experimentalmente con `Alberucci2006` y `Assanto2008`.
   - Nota técnica: el supuesto es necesario para que $B_1$ tenga solución exacta. La opción de partir $B_1$ en $N$ subflujos por haz **no se adoptó**.
+- **Órdenes del problema estacionario:** se mantienen $k$ (esquema externo) y $k'$ (extrapolación de $B_1$ y $B_2$) por separado en la Subsección 4.3 y el Algoritmo 2, como en el código ($k=4$, $k'=3$). No se unifica en un solo $k$.
 - **Explosión de $B_1$:** solo se dice cualitativamente que las fórmulas valen si el paso $h$ es suficientemente chico, sin cota explícita. Ningún referí lo pidió explícitamente; viene de la recomendación general del Reviewer 2 sobre las afirmaciones de estabilidad.
 
 ---
