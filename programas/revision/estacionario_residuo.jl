@@ -7,20 +7,21 @@
 # Los laplacianos se evalúan con la DST y las normas con la misma cuadratura que P y E.
 #
 # Uso (desde esta carpeta):
-#   julia -t 4 estacionario_residuo.jl  h  tf  c  dato  salida.txt
+#   julia -t 4 estacionario_residuo.jl  h  tf  c  dato  salida.txt  [L  R]
 #     h      paso temporal (en el artículo, 0.01)
 #     tf     tiempo final (en el artículo, 16)
 #     c      constante de φ0 = c|v0|; "opt" elige la c que minimiza J(v0, c|v0|)
 #     dato   "vortice" (dato de la Sección 5.1.2) o "radial" (gaussiana de igual potencia)
 #     salida archivo de texto con columnas: t  P  E  J  r_x  R(t)
+#     L, R   (opcionales) grilla y dominio; por defecto L = 128, R = 20 como en el artículo
 #
 # Usa ModuloEstacionario.jl sin modificarlo (esquema externo de orden 8 y B de orden 6).
 
 using LinearAlgebra, FFTW, Base.Threads, DelimitedFiles, Printf
 
 const N = 1
-const R = 20.0
-const L = 128
+const R = length(ARGS) >= 7 ? parse(Float64, ARGS[7]) : 20.0
+const L = length(ARGS) >= 6 ? parse(Int, ARGS[6]) : 128
 
 struct Beam
     u::Array{ComplexF64, 3}
