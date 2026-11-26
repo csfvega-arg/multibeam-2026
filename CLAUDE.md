@@ -243,6 +243,25 @@ La Sección 4 era idéntica a la del original. Se verificaron todas las cuentas:
 
 ---
 
+### Revisión de la Sección 5 (26/11/2026, en azul)
+
+La Sección 5 era idéntica a la del original (salvo el carácter roto de "Intel").
+
+- **Introducción de la sección:** menciona los tres ejemplos de evolución, el cálculo del estado estacionario y el estudio de precisión y costo.
+- **5.2:**
+  - M11: "the beam width $r_x$ … tends to a constant value (see Fig.)" en lugar de "the radius stabilizes";
+  - `\Cref{subsub: stable_vortex}` en lugar de "paragraph \eqref{...}";
+  - $c=0.1$, con $\mathcal J(v_0,\varphi_0)<0$; dominio $[-20,20]^2$, $L=128$, Algoritmo 2 con $k=4$, $k'=3$, $h=0.01$, $t_f=16$;
+  - "not the solution of the variational problem" → no es minimizador: como $v\in V_1$, $\|\nabla|v|\|<\|\nabla v\|$, así que $\mathcal J(|v|,\varphi)<\mathcal J(v,\varphi)$ con $(|v|,\varphi)\in S_P$. (Prueba: $|\nabla v|^2=|\partial_r v|^2+r^{-2}|v|^2$ y $|\nabla|v||\le|\partial_r v|$.)
+  - **Sigue pendiente** la frase cortada del dato radial $\tilde v_0$ (necesita la corrida).
+- **5.3:**
+  - "Intel\textregistered" y "(4 cores, 8 threads)": el i7-6700 tiene 4 núcleos y 8 hilos, no 8 núcleos;
+  - la referencia se calcula en la misma grilla con un paso más chico;
+  - "up to $z=5$" en lugar de "$T=5\,\mathrm{s}$" (dos lugares);
+  - Cuadro 1: se dice que mide solo el error temporal (la referencia está en la misma grilla) y que el error no depende de $L$;
+  - costo: trabajo total cuadrático ($k(k+1)$ evaluaciones), tiempo de cálculo aproximadamente lineal porque los $k$ grupos se calculan en paralelo;
+  - se comentó (con `%`) "higher-order methods allow accurate simulations using larger time steps…", que no está respaldado (Reviewer 1, punto 5).
+
 ## Pendiente
 
 Los números de línea son de `BRS_CMA_rev.tex` y aproximados.

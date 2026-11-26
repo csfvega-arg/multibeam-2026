@@ -879,7 +879,7 @@ The integration is carried out up to a final time $t_{f}$, and convergence is mo
 
 \section{Examples and Results}
 \label{sec: examples}
-In this section we exhibit three numerical examples for the evolution problem \eqref{eq: evol}. The numerical experiments presented in the following subsections reproduce the configurations investigated by Assanto in \cite{Assanto2020} in order to enable a direct comparison and validation of our numerical results. For this reason, we adopt the same medium parameters and initial data as those considered in the aforementioned examples.
+{\color{blue}In this section we present three numerical examples for the evolution problem \eqref{eq: evol}, the computation of a stationary state with the gradient flow \eqref{eq: grad_desc}, and a study of the temporal accuracy and computational cost of the schemes.} The numerical experiments presented in the following subsections reproduce the configurations investigated by Assanto in \cite{Assanto2020} in order to enable a direct comparison and validation of our numerical results. For this reason, we adopt the same medium parameters and initial data as those considered in the aforementioned examples.
 
 \subsection{Evolution problems}
 
@@ -1008,11 +1008,11 @@ In agreement with the numerical experiments presented by Assanto \cite{Assanto20
 
 \subsection{Stationary problems}
 We consider initial data belonging to a family of vortex functions, which preserve their topological structure during evolution (see \Cref{ss: vortices}). These configurations are expected to evolve toward a stationary solution--i.e., one that remains invariant along the propagation direction
-$z$. In fact, our simulations show that the radius of the solution stabilizes over time, suggesting that the system is approaching a stationary state.
+$z$. {\color{blue}In fact, in our simulations the beam width $r_{x}$, defined in \Cref{subsub: stable_vortex}, tends to a constant value (see \Cref{fig: PyE}), which suggests that the flow approaches a stationary state.}
 
 We consider the evolution of system \eqref{eq: grad_desc} with initial data $v_{0}(\mathbf{r}) = u(\mathbf{r},0)$ as in the example given in
-paragraph \eqref{subsub: stable_vortex} and $\varphi_{0} = c |v_{0}|$. Since $v_{0}$ is a vortex with $n = 1$ and $\varphi$ is radial, the solution maintains
-these properties. In \Cref{fig: PyE}, we observe the conservation of $\mathcal{P}(v)$ and the evolution of $\mathcal{E}(v,\varphi)$
+{\color{blue}\Cref{subsub: stable_vortex}} and $\varphi_{0} = c |v_{0}|${\color{blue}, with $c = 0.1$, so that $\mathcal{J}(v_{0},\varphi_{0}) < 0$}. Since $v_{0}$ is a vortex with $n = 1$ and $\varphi$ is radial, the solution maintains
+these properties. {\color{blue}The computational domain is $[-20,20]^{2}$ with $L = 128$, and \Cref{alg: stationary} is used with $k = 4$, $k' = 3$, $h = 0.01$ and $t_{f} = 16$.} In \Cref{fig: PyE}, we observe the conservation of $\mathcal{P}(v)$ and the evolution of $\mathcal{E}(v,\varphi)$
 and $\mathcal{J}(v,\varphi)$.
 The profiles of $|v|$ and $\varphi$ are shown in \Cref{fig: v_vs_r}. In \Cref{fig: density_map}, we present a density map of $v$
 for $t = 0,16$.
@@ -1045,7 +1045,7 @@ for $t = 0,16$.
  \includegraphics[scale = 0.75]{graphics/density_end.eps}}
  \caption{\label{fig: density_map} Density of $|v|$ for initial time and final time of integration.}
  \end{figure}
- However, the stationary state to which it converges is not the solution of the variational problem \eqref{eq: variational}.
+ {\color{blue}However, the state approached by the flow is not a minimizer of \eqref{eq: problema_minimizacion}: since $v(t) \in V_{1}$, we have $\|\nabla |v|\| < \|\nabla v\|$, so that $(|v|,\varphi) \in S_{P}$ and $\mathcal{J}(|v|,\varphi) < \mathcal{J}(v,\varphi)$.}
  If we consider the initial data $\tilde{v}_{0} = \tilde{a} e^{-r^{2}/\beta^{2}}$ with $\tilde{a} = a \beta/\sqrt{2}$,
  we have $\mathcal{P}(v_{0}) = \mathcal{P}(\tilde{v}_{0})$.
 
@@ -1059,19 +1059,18 @@ for different spatial resolutions $L$, with the aim of validating the theoretica
 Subsequently, we assess the computational efficiency of high-order schemes and
 discuss their suitability for long-time simulations of nonlinear wave dynamics.
 All numerical experiments correspond to the problem described in
-Subsection~\ref{subsub: stable_vortex} and were performed by a computer with Intel� Core i7-6700 CPU @ 3.40 GHz (8 cores) processor and 32 GB of RAM.
+Subsection~\ref{subsub: stable_vortex} and were performed by a computer with Intel{\color{blue}\textregistered{}} Core i7-6700 CPU @ 3.40 GHz ({\color{blue}4 cores, 8 threads}) processor and 32 GB of RAM.
 
 Let $u_{L,h}$ denote the numerical solution computed with spatial resolution $L$
 and time step $h$, and let $u_{\mathrm{ref}}$ be a reference solution computed
-on a sufficiently fine spatial grid and with a sufficiently small time step.
+{\color{blue}on the same spatial grid with a smaller time step}.
 The relative $L^{2}$-error is defined as
 \begin{align*}
 E(L,h)=\frac{\|u_{L,h} - u_{\mathrm{ref}}\|_{L^{2}(\mathbb{R}^{2})}}%
 {\|u_{\mathrm{ref}}\|_{L^{2}(\mathbb{R}^{2})}}.
 \end{align*}
 
-Time integration was performed using a numerical scheme of order $p = 4$ over a
-fixed final integration time $T = 5\,\mathrm{s}$.
+Time integration was performed using a numerical scheme of order $p = 4$ {\color{blue}up to $z = 5$}.
 For each spatial resolution $L$ listed in Table~\ref{tab:L_h}, all computations
 were carried out on the same spatial grid, while the time step $h$ was varied
 across the columns in order to investigate the influence of the temporal
@@ -1105,11 +1104,7 @@ steps $h$.}
 
 As shown in Table~\ref{tab:L_h}, for each fixed spatial resolution $L$ the error
 decreases rapidly as the time step $h$ is refined.
-Moreover, once a sufficiently fine spatial grid is employed, the error levels
-are essentially independent of $L$, indicating that the total error is dominated
-by the temporal discretization.
-This behavior confirms that the chosen spatial resolution is adequate for
-isolating the temporal convergence properties of the method.
+{\color{blue}Since the reference solution is computed on the same spatial grid, $E(L,h)$ measures only the temporal error. Its values are essentially independent of $L$, which shows that the temporal accuracy of the scheme is not affected by the spatial resolution.}
 
 Assuming that the error behaves asymptotically as
 \begin{align*}
@@ -1154,7 +1149,7 @@ numerical results lie within the asymptotic convergence regime.
 To assess the computational cost of high-order time integration schemes, we fix
 the spatial resolution to $L = 128$ and the time step to $h = 0.01$, and measure
 the execution time for schemes of different temporal orders.
-All simulations are performed up to the final time $T = 5\,\mathrm{s}$.
+All simulations are performed up to {\color{blue}$z = 5$}.
 All benchmarks were executed on the same machine under identical conditions, and
 all timings were obtained using the same level of parallelism.
 
@@ -1185,11 +1180,10 @@ between successive temporal schemes.}
 
 As reported in \Cref{tab:cost}, the execution time increases with the order
 $p$ of the method, as expected.
-However, the growth of the computational cost is linear with respect to $p$,
-highlighting the efficiency of high-order time integration schemes.
-In particular, higher-order methods allow accurate simulations using larger time
-steps, which makes them especially attractive for long-time integrations of
-nonlinear dynamical systems.
+{\color{blue}A step of order $p = 2k$ requires $k(k+1)$ evaluations of each subflow, so the total work grows quadratically with $p$; however, since the $k$ groups of Lie--Trotter approximations are computed in parallel (\Cref{ss: implementation}), the execution time grows approximately linearly with $p$.}
+%In particular, higher-order methods allow accurate simulations using larger time
+%steps, which makes them especially attractive for long-time integrations of
+%nonlinear dynamical systems.
 To further quantify how the computational cost scales with the temporal order,
 we introduce an order-normalized cost ratio between successive methods,
 defined as
