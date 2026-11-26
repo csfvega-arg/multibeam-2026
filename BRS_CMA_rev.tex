@@ -1016,6 +1016,7 @@ these properties. {\color{blue}The computational domain is $[-20,20]^{2}$ with $
 and $\mathcal{J}(v,\varphi)$.
 The profiles of $|v|$ and $\varphi$ are shown in \Cref{fig: v_vs_r}. In \Cref{fig: density_map}, we present a density map of $v$
 for $t = 0,16$.
+{\color{blue}The convergence of the flow is assessed through the stationary residual $\mathcal{R}(t)$ of \Cref{re: grad_flow}, shown in \Cref{fig: residual} for three time steps. For $h = 0.005$ the residual decreases by four orders of magnitude, from $\mathcal{R}(0) \approx 3.9 \times 10^{2}$ to $\mathcal{R}(16) \approx 4.2 \times 10^{-2}$. For larger time steps it stops decreasing at a level that grows with $h$ (about $0.26$ for $h = 0.01$ and $1.6$ for $h = 0.02$), so that the stationary state of the discrete scheme differs from that of \eqref{eq: grad_desc} by a time-discretization error; the values of $\mathcal{J}(16)$ obtained with the three time steps agree to within $3 \times 10^{-5}$. The spatial discretization error is much smaller: for $t \ge 0.5$, the values of $\mathcal{J}$, $\mathcal{R}$ and $r_{x}$ computed with $L = 256$ differ from those obtained with $L = 128$ by less than $2 \times 10^{-5}$ in relative terms.}
 
 \begin{figure}[ht]
  \centering
@@ -1045,9 +1046,14 @@ for $t = 0,16$.
  \includegraphics[scale = 0.75]{graphics/density_end.eps}}
  \caption{\label{fig: density_map} Density of $|v|$ for initial time and final time of integration.}
  \end{figure}
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=0.5\textwidth]{graphics/residuo_vortice_est.eps}
+ \caption{\label{fig: residual}{\color{blue}Stationary residual $\mathcal{R}(t)$ of \Cref{re: grad_flow} for the vortex initial datum and three time steps ($L = 128$).}}
+\end{figure}
  {\color{blue}However, the state approached by the flow is not a minimizer of \eqref{eq: problema_minimizacion}: since $v(t) \in V_{1}$, we have $\|\nabla |v|\| < \|\nabla v\|$, so that $(|v|,\varphi) \in S_{P}$ and $\mathcal{J}(|v|,\varphi) < \mathcal{J}(v,\varphi)$.}
  If we consider the initial data $\tilde{v}_{0} = \tilde{a} e^{-r^{2}/\beta^{2}}$ with $\tilde{a} = a \beta/\sqrt{2}$,
- we have $\mathcal{P}(v_{0}) = \mathcal{P}(\tilde{v}_{0})$.
+ we have $\mathcal{P}(v_{0}) = \mathcal{P}(\tilde{v}_{0})${\color{blue}; starting from $(\tilde{v}_{0}, c\,|\tilde{v}_{0}|)$ with $c \approx 0.096$, the flow reaches $\mathcal{J} \approx -270.0$, well below the value $\mathcal{J} \approx -152.5$ reached from the vortex}.
 
 \subsection{Temporal accuracy and computational cost}
 \label{subsec:time_accuracy_cost}

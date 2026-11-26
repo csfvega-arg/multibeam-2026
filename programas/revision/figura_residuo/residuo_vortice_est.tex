@@ -1,0 +1,19 @@
+\documentclass{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+\begin{document}
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+  width=7cm, height=6cm,
+  xlabel={$t$}, ylabel={$\mathcal{R}(t)$},
+  xmin=0, xmax=16, ymin=1e-2, ymax=1e3,
+  grid=major, legend pos=north east, legend cell align=left]
+\addplot[black, thick, densely dotted] table[x=t, y=R] {res_h002.dat};
+\addlegendentry{$h=0.02$}
+\addplot[black, thick, dashed] table[x=t, y=R] {res_h001.dat};
+\addlegendentry{$h=0.01$}
+\addplot[black, thick] table[x=t, y=R] {res_h0005.dat};
+\addlegendentry{$h=0.005$}
+\end{semilogyaxis}
+\end{tikzpicture}
+\end{document}

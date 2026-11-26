@@ -272,6 +272,21 @@ Con Julia instalada en el entorno (se habilitaron los servidores de Julia) y com
 - **Dos haces:** sin verificar. La figura tiene 7501 puntos en $z\in[0,300]$ ($h=0.04$, o menor si se graficó un punto de cada $n$); `evolution.jl` tiene $L=512$, $R=50$.
 - Los scripts escriben los datos de las figuras en `articulo/graficos/*.dat` con los parámetros en el encabezado: si las autoras los tienen, confirman todo directamente.
 
+### Residuo estacionario en la Sección 5.2 (26/11/2026, en azul)
+
+Corridas con `programas/revision/estacionario_residuo.jl` (el residuo es exactamente el de la Observación 3.2(b); $\mathcal P(v_0)=P$; $\mathcal J_0<0$):
+
+| Vórtice, $c=0.1$, $L=128$ | $\mathcal R(1)$ | $\mathcal R(8)$ | $\mathcal R(16)$ | $\mathcal J(16)$ |
+|---|---|---|---|---|
+| $h=0.02$ | 1.65 | 2.90 | 3.40 (mínimo 1.6 en $t\approx1$) | −152.5236 |
+| $h=0.01$ | 0.78 | 0.29 | 0.26 (piso desde $t\approx12$) | −152.5279 |
+| $h=0.005$ | 0.78 | 0.21 | 0.042 (sigue bajando) | −152.5278 |
+
+- **El piso del residuo es error de discretización temporal**: baja con $h$. La grilla no influye: con $L=256$, para $t\ge0.5$, las diferencias relativas son $\le2\times10^{-5}$ (vórtice) y $\sim10^{-13}$ (dato radial). Al inicio $\mathcal J_0$ depende de $L$ ($-0.32$ con $L=128$, $-1.60$ con $L=256$) porque $\varphi_0=c|v_0|$ no es suave en el origen; en ambos casos es negativo.
+- **Dato radial de igual potencia** ($\tilde a=a\beta/\sqrt2$, $c\approx0.096$ óptima, $\mathcal J_0\approx-116$): llega a $\mathcal J\approx-270.0$, contra $-152.5$ del vórtice. Confirma que el vórtice no es minimizador.
+- **En el artículo (en azul):** párrafo sobre la convergencia con $\mathcal R(t)$, nueva figura `fig: residual` (`graphics/residuo_vortice_est.eps`, hecha con pgfplots; fuentes en `programas/revision/figura_residuo/`) y la frase del dato radial completa.
+- Se agregó `graphics/residuo_vortice_est-eps-converted-to.pdf` porque la conversión automática de `.eps` no corre en la nube.
+
 ## Pendiente
 
 Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
