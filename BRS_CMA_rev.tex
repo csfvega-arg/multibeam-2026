@@ -833,15 +833,15 @@ Given the flows $S_{A}$ and $S_{B}$ of two subproblems and an integer $k \ge 1$,
 \label{eq: weights}
 c_{i} = \frac{1}{2}\prod_{\substack{l = 1\\ l \neq i}}^{k} \frac{i^{2}}{i^{2} - l^{2}}, \qquad i = 1,\ldots,k.
 \end{align}
-Since the two orders are adjoint to each other, the error of their average admits an expansion in even powers of $h/i$ \cite{Deleo2016}. The weights \eqref{eq: weights} are the unique solution of $2\sum_{i=1}^{k} c_{i} = 1$ and $\sum_{i=1}^{k} c_{i}\, i^{-2p} = 0$, $p = 1,\ldots,k-1$, which cancel the first $k-1$ terms of this expansion, so that the combination is of order $2k$; for $k = 2$ we recover the weights $-1/6$ and $2/3$ of \Cref{fig: fourth_order}.
-Each step requires $k(k+1)$ evaluations of each of the flows $S_{A}$ and $S_{B}$.
-The $2k$ approximations are independent: in our implementation, $k$ threads are used, the $i$-th one computing the two approximations with $i$ substeps, so that the wall-clock time of a step is that of $2k$ Lie--Trotter substeps.
+    Since the two orders are adjoint to each other, the error of their average admits an expansion in even powers of $h/i$ \cite{Deleo2016}. The weights \eqref{eq: weights} are the unique solution of $2\sum_{i=1}^{k} c_{i} = 1$ and $\sum_{i=1}^{k} c_{i}\, i^{-2p} = 0$, $p = 1,\ldots,k-1$, which cancel the first $k-1$ terms of this expansion, so that the combination is of order $2k$ \cite{Deleo2016}, for $k = 2$ we recover the weights $-1/6$ and $2/3$ of \Cref{fig: fourth_order}.
+%Each step requires $k(k+1)$ evaluations of each of the flows $S_{A}$ and $S_{B}$.
+%The $2k$ approximations are independent: in our implementation, $k$ threads are used, the $i$-th one computing the two approximations with $i$ substeps, so that the wall-clock time of a step is that of $2k$ Lie--Trotter substeps.
 
 For the evolution problem \eqref{eq: evol}, $S_{A}$ is the flow of \eqref{eq: free_Schrodinger} and $S_{B}$ is the phase rotation \eqref{eq: evol_nolinear}, with $\phi$ computed from $u$ at the beginning of each substep.
 For the gradient flow \eqref{eq: grad_desc}, $S_{A}$ is the flow of \eqref{eq: linear_stationary}, and the flow $S_{B}$ of \eqref{eq: non_linear_stationary} is in turn approximated by \Cref{alg: extrapolation} applied to $S_{B_{1}}$ and $S_{B_{2}}$ with an integer $k'$; the overall order is then $\min(2k,2k')$.
 The computation of stationary states is summarized in \Cref{alg: stationary}.
-The initial datum $(v_{0},\varphi_{0})$ is chosen so that $\mathcal{J}(v_{0},\varphi_{0}) < 0$, and the constraint is $P = \mathcal{P}(v_{0})$, so that $\mathcal{P}(v_{0}) \le P$ holds (see \Cref{re: grad_flow}).
-As $\mathcal{J}$ is nonincreasing along the flow, it remains negative for all $t$; by \eqref{eq: epsilon_neg}, $\mathcal{E}(v(t),\varphi(t)) < 0$, so the formulas for $B_{2}$ are defined at every step and deviations from the constraint decay exponentially (see \Cref{re: grad_flow}).
+\textcolor{red}{The initial datum $(v_{0},\varphi_{0})$ is chosen so that $\mathcal{J}(v_{0},\varphi_{0}) < 0$, and the constraint is $P = \mathcal{P}(v_{0})$, so that $\mathcal{P}(v_{0}) \le P$ holds (see \Cref{re: grad_flow}).
+As $\mathcal{J}$ is nonincreasing along the flow, it remains negative for all $t$; by \eqref{eq: epsilon_neg}, $\mathcal{E}(v(t),\varphi(t)) < 0$, so the formulas for $B_{2}$ are defined at every step and deviations from the constraint decay exponentially (see \Cref{re: grad_flow}).}
 The integration is carried out up to a final time $t_{f}$, and convergence is monitored through $\mathcal{P}$, $\mathcal{E}$, $\mathcal{J}$ and the stationary residual $\mathcal{R}$ of \Cref{re: grad_flow}, whose norms are computed with \eqref{eq: plancherel}, the Laplacians being evaluated with the DST.
 }
 
@@ -867,8 +867,8 @@ The integration is carried out up to a final time $t_{f}$, and convergence is mo
 \caption{{\color{blue}Computation of stationary states with the gradient flow \eqref{eq: grad_desc}.}}
 \label{alg: stationary}
 \begin{algorithmic}[1]
-\Require $(v_{0},\varphi_{0})$ such that $\mathcal{J}(v_{0},\varphi_{0}) < 0$, step $h$, final time $t_{f}$, integers $k$ and $k'$
-\State $P \gets \mathcal{P}(v_{0})$, \quad $(v,\varphi) \gets (v_{0},\varphi_{0})$, \quad $t \gets 0$
+\Require $(v_{0},\varphi_{0})$, step $h$, final time $t_{f}$, integers $k$ and $k'$
+\State \quad $P \gets \mathcal{P}(v_{0})$, \quad $(v,\varphi) \gets (v_{0},\varphi_{0})$, \quad $t \gets 0$
 \While{$t < t_{f}$}
   \State $(v,\varphi) \gets$ one step of \Cref{alg: extrapolation} with $k$, where $S_{A}$ is the flow of \eqref{eq: linear_stationary} and $S_{B}$ is approximated by \Cref{alg: extrapolation} with $k'$ and the flows $S_{B_{1}}$, $S_{B_{2}}$
   \State $t \gets t + h$
