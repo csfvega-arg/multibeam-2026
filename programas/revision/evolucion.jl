@@ -9,7 +9,7 @@
 #     prefijo       se escriben prefijo_serie.txt y prefijo_final.jld2
 #
 # prefijo_serie.txt tiene columnas: z  dP/P0  dH/H0  r_x  max|u|^2  A1 A2 A3 A4
-# donde A_m es la amplitud relativa del modo azimutal m de |u|^2 sobre el círculo r = beta/sqrt(2).
+# donde A_m = |sum |u|^2 e^{-i m alpha}| / sum |u|^2 es la amplitud relativa del modo azimutal m de la masa.
 # prefijo_final.jld2 guarda los coeficientes del desarrollo en senos de u(z final), para comparar grillas.
 
 using FFTW, LinearAlgebra, Base.Threads, DelimitedFiles, Printf, JLD2
@@ -45,17 +45,14 @@ end
 esquemas = Dict(4=>tsm4_p, 6=>tsm6_p, 8=>tsm8_p, 12=>tsm12_p, 16=>tsm16_p)
 tsm = esquemas[ord]
 
-# Modos azimutales de |u|^2 sobre un círculo, evaluando el desarrollo en senos
-K = 128
-r0 = β/sqrt(2)
-α = [2π*(k-1)/K for k in 1:K]
-Sx = [sin(λ*θ*(r0*cos(t) + R)) for t in α, λ in 1:L-1]
-Sy = [sin(μ*θ*(r0*sin(t) + R)) for t in α, μ in 1:L-1]
+# Modos azimutales de la masa: A_m = |sum |u|^2 e^{-i m alpha}| / sum |u|^2  (m = 1,...,4)
+# No dependen de un radio fijo, así que siguen al anillo aunque cambie de tamaño durante el colapso.
+fase = [exp(-1im * atan(y, x)) for x in xl, y in ym]
+fases = [fase .^ m for m in 1:4]
 function modos(u)
-    c = (2/L) .* dst(u)                       # coeficientes en la base de senos
-    vals = [abs2(dot(Sx[k, :], c * Sy[k, :])) for k in 1:K]
-    F = fft(vals)
-    return [abs(F[m+1])/abs(F[1]) for m in 1:4]
+    w = abs2.(u)
+    s = sum(w)
+    return [abs(sum(w .* fases[m]))/s for m in 1:4]
 end
 
 n = round(Int, zf/h)
