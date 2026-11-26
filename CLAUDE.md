@@ -229,9 +229,10 @@ La Sección 4 era idéntica a la del original. Se verificaron todas las cuentas:
   - **Algoritmo 1** (`alg: extrapolation`): un paso del método de orden $2k$.
   - **Algoritmo 2** (`alg: stationary`): cálculo de estados estacionarios.
 - **Ediciones de la autora (26/11/2026, subidas desde su copia local):**
-  - En 4.3 comentó las oraciones de costo y paralelización ($k(k+1)$ evaluaciones por paso; $k$ hilos, tiempo de $2k$ subpasos). **Ojo:** el Reviewer 1 pide la estrategia de paralelización (punto 8) y el número de evaluaciones de subflujos y de workers (punto 5); si no van en 4.3, tienen que aparecer en 5.3.
+  - En 4.3 volvió a poner las oraciones de costo y paralelización ($k(k+1)$ evaluaciones por paso; $k$ hilos, tiempo de $2k$ subpasos), con una cita a `Deleo2016` al final (responden a los puntos 5 y 8 del Reviewer 1).
   - Agregó una segunda cita a `Deleo2016` para el orden $2k$.
-  - Marcó en rojo (`\textcolor{red}`) el párrafo del dato inicial con $\mathcal J<0$.
+  - El párrafo del dato inicial con $\mathcal J<0$ quedó sin la marca en rojo (en azul, como el resto de 4.3).
+  - Puntuación corregida: "of order $2k$: for $k=2$…".
   - En el Algoritmo 2, la entrada es solo $(v_0,\varphi_0)$ (sin la condición $\mathcal J<0$, que queda en el texto).
 - **Dato inicial en la Subsección 4.3 (en azul, como lo pidió la autora):** no se menciona $c$. Dice que $(v_0,\varphi_0)$ se elige con $\mathcal J(v_0,\varphi_0)<0$ y $P=\mathcal P(v_0)$.
   - Como $\mathcal J$ no crece, sigue negativo para todo $t$. Entonces $\mathcal E<0$ por (`eq: epsilon_neg`), las fórmulas de $B_2$ valen en todo paso y los apartamientos de la restricción decaen exponencialmente.
