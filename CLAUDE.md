@@ -262,6 +262,16 @@ La Sección 5 era idéntica a la del original (salvo el carácter roto de "Intel
   - costo: trabajo total cuadrático ($k(k+1)$ evaluaciones), tiempo de cálculo aproximadamente lineal porque los $k$ grupos se calculan en paralelo;
   - se comentó (con `%`) "higher-order methods allow accurate simulations using larger time steps…", que no está respaldado (Reviewer 1, punto 5).
 
+### Verificación de los parámetros de la Sección 5 (26/11/2026)
+
+Con Julia instalada en el entorno (se habilitaron los servidores de Julia) y comparando corridas con los datos extraídos de las figuras (`.eps`):
+
+- **5.1.1 (vórtice inestable): $R=50$, $L=512$, $h=0.01$, orden 12.** La variación de $\mathcal H$ de la figura es $\sim10^{-11}$. Hasta $z=3.2$: $R=50$ con orden 12 da $\sim6\times10^{-12}$ (compatible); $R=20$ con orden 12, $3.7\times10^{-8}$; con orden 6 (como está el script), $5\times10^{-5}$ ($R=50$) y $5\times10^{-4}$ ($R=20$). La figura tiene 1201 puntos en $z\in[0,12]$ ($h=0.01$). Los mapas de densidad están recortados a $[-20,20]^2$. Texto actualizado en azul.
+- **5.1.2 (vórtice estable): $R=40$.** La curva $r(z)$ de la figura se reproduce con un error de $7\times10^{-7}$ con $R=40$ ($10^{-3}$ con $R=50$, $10^{-2}$ con $R=20$). $h=0.02$ y orden 12 del texto son compatibles (501 puntos en $[0,50]$ si se graficó uno de cada 5). El script actual ($L=128$, $h=0.04$, orden 6) quedó con cambios para la 5.3. Texto actualizado en azul: "on $[-40,40]^2$".
+- **5.2: $h=0.01$**, $t_f=16$ (1601 puntos; con $h=0.02$ habría a lo sumo 801).
+- **Dos haces:** sin verificar. La figura tiene 7501 puntos en $z\in[0,300]$ ($h=0.04$, o menor si se graficó un punto de cada $n$); `evolution.jl` tiene $L=512$, $R=50$.
+- Los scripts escriben los datos de las figuras en `articulo/graficos/*.dat` con los parámetros en el encabezado: si las autoras los tienen, confirman todo directamente.
+
 ## Pendiente
 
 Los números de línea son de `BRS_CMA_rev.tex` y aproximados.

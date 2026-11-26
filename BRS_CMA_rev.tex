@@ -924,13 +924,13 @@ The conservation of the quantities $\mathcal{P}$ and $\mathcal{H}$ is illustrate
  \includegraphics[scale=0.6]{graphics/graph_H_05.eps}}
  \caption{\label{fig: PyH05}Conservation of total power $\mathcal{P}$ and Hamiltonian function $\mathcal{H}$ for unstable optical vortices ($\nu = 0.5$).}
 \end{figure}
-To carry out the numerical integration, we have considered the square $\Omega = [-R,R] \times [-R,R]$ with $R = 20$ and a grid of $511 \times 511$ points.
+To carry out the numerical integration, we have considered the square $\Omega = [-R,R] \times [-R,R]$ with $R = {\color{blue}50}$ and a grid of $511 \times 511$ points{\color{blue}, a scheme of order $12$ and a step size $h = 0.01$}.
 
 
 \subsubsection{Stable optical vortex}
 \label{subsub: stable_vortex}
 In the second case, the nonlocal term contributes to the stability of the vortex, as illustrated in \Cref{fig: beams_vor_nonlocal}.
-For this calculation, we used an integration scheme of order 12 with a $511 \times 511$ point grid and a step size of $h = 0.02$.
+For this calculation, we used an integration scheme of order 12 with a $511 \times 511$ point grid {\color{blue}on $[-40,40]^{2}$} and a step size of $h = 0.02$.
 \Cref{fig: beams_vor_nonlocal} displays the results
 and \Cref{fig: PyH200} shows the conservation of $\mathcal{P}$ and $\mathcal{H}$.
 
