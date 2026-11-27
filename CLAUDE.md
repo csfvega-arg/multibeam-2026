@@ -272,7 +272,12 @@ Con Julia instalada en el entorno (se habilitaron los servidores de Julia) y com
   - La inferencia anterior ($R=50$, orden 12) estaba mal porque comparaba con el módulo correcto y $a=2$. **El texto vuelve a decir $R=20$**; "order 12, $h=0.01$" en azul es correcto.
 - **5.1.2 (vórtice estable): $R=40$.** La curva $r(z)$ de la figura se reproduce con un error de $7\times10^{-7}$ con $R=40$ ($10^{-3}$ con $R=50$, $10^{-2}$ con $R=20$). $h=0.02$ y orden 12 del texto son compatibles (501 puntos en $[0,50]$ si se graficó uno de cada 5). El script actual ($L=128$, $h=0.04$, orden 6) quedó con cambios para la 5.3. Texto actualizado en azul: "on $[-40,40]^2$".
 - **5.2: $h=0.01$**, $t_f=16$ (1601 puntos; con $h=0.02$ habría a lo sumo 801).
-- **Dos haces:** sin verificar. La figura tiene 7501 puntos en $z\in[0,300]$ ($h=0.04$, o menor si se graficó un punto de cada $n$); `evolution.jl` tiene $L=512$, $R=50$.
+- **Dos haces (5.1.3), confirmado el 27/11/2026: perfil gaussiano, $R=25$, $L=256$, orden 12, $h=0.04$, con $\varphi$ a la mitad (como `ModuleEvolution2.jl`).** Script: `programas/revision/dos_haces.jl`.
+  - Los mapas de calor de la Fig. `fig: two_beams` son el `heatmap(ym, xl, ...)` directo de la grilla: imagen de $255\times255$ píxeles ($L=256$) y ejes en $[-25,25]$ ($R=25$). Control: la Fig. 2 (5.1.1, $L=512$) tiene $511\times511$; las figuras hechas con la función interpolada `mapa_color` tienen $499\times499$.
+  - Con $\varphi$ a la mitad, $R=25$ y $a=3$: en $z=100$ el máximo de $|u_1|$ es 2.66, con centroide $(-5.84,-3.25)$; en $z=200$, 2.04 y $(1.77,5.55)$. En la figura: 2.65 y $(-5.98,-3.29)$; 2.05 y $(1.66,5.56)$. Iguales con $L=128$ y $L=256$, y con orden 8 y orden 12.
+  - Con $R=50$ no coincide: 3.42 y $(-3.60,-1.24)$ en $z=100$.
+  - Con el módulo correcto y $a=3$ tampoco: 3.28 y $(-6.73,-5.67)$ en $z=100$. Con $\mathrm{sech}$, el haz colapsa.
+  - $h=0.04$: la Fig. `fig: PyHtwo` tiene 7501 puntos en $z\in[0,300]$. Orden 12: la deriva de $\mathcal H$ coincide con la de la figura en $z=50$.
 - Los scripts escriben los datos de las figuras en `articulo/graficos/*.dat` con los parámetros en el encabezado: si las autoras los tienen, confirman todo directamente.
 
 ### Residuo estacionario en la Sección 5.2 (26/11/2026, en azul)
@@ -333,7 +338,7 @@ Scripts en `programas/revision/` (ver `LEEME.md`). Máquina: Intel Xeon @ 2.10 G
     | 3.0 | 14.4 | 14.3 |
 
     El colapso es en $z\approx2.95$ y $A_2$ llega a 0.1 en $z\approx11$. **Confirmado.**
-  - Las demás secciones usan el factor correcto: 5.1.2 (`ModuleEvolutionOneBeam.jl`), dos haces (`ModuleEvolution.jl`) y 5.2 (`ModuloEstacionario.jl`, `G = 2/(...)`).
+  - Usan el factor correcto la 5.1.2 (`ModuleEvolutionOneBeam.jl`) y la 5.2 (`ModuloEstacionario.jl`, `G = 2/(...)`). **El ejemplo de dos haces (5.1.3) también se hizo con $\varphi$ a la mitad** (ver arriba): equivale al modelo correcto con $a_1=a_2=3/\sqrt2$.
 
 - **Perturbaciones para el caso de la Fig. 2 ($a=\sqrt2$, modelo correcto; $R=25$, $L=256$, orden 6, $h=0.01$, $z\le14$). En azul en la 5.1.1, con la Fig. `fig: modes` (`graphics/modos_vortice.eps`, fuentes en `programas/revision/figura_modos/`):**
   - **$A_4$:** lo siembra la grilla ($3\times10^{-5}$). Crece en el autoenfoque ($z\approx3$) pero no pasa de 0.06 antes de la partición; no la produce.
@@ -394,10 +399,14 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
   - Ya se volvió a $R=20$ en la 5.1.1. Orden 12 y $h=0.01$, confirmados.
   - Para regenerar con (A): `unstable_vortex_511.jl` con `R = 20.0` y `a = sqrt(2)`. El `evol` de `ModuleEvolutionOneBeam.jl` usa `tsm6_p`: para orden 12, cambiar a `tsm12_p`. Las imágenes van a coincidir con las actuales hasta $z\approx3$ (salvo la escala de colores, dividida por $\sqrt2$). La partición tardía depende del redondeo.
   - El estudio de perturbaciones para $a=\sqrt2$ ya está en el texto. Si se elige (B), rehacerlo con los datos de $a=2$.
-- **Pendientes que siguen abiertos:**
-  - dos haces: parámetros sin verificar;
-  - 5.1.2: "change is reduced to the radius";
-  - costo: unificar "linealmente" en el abstract y en las conclusiones con lo de la 5.3 (trabajo cuadrático; tiempo cercano a lineal con $k$ hilos).
+- **Dos haces (5.1.3), la misma decisión (A)/(B):**
+  - **(A), aplicada en azul:** el pie dice $a_1=a_2=3/\sqrt2$ y el texto da los parámetros ($[-25,25]^2$, $255\times255$ puntos, orden 12, $h=0.04$). Falta regenerar las Figs. `fig: two_beams` y `fig: PyHtwo` con el módulo correcto y $a=3/\sqrt2$: las imágenes son iguales salvo la escala de colores (dividida por $\sqrt2$); las variaciones relativas de $\mathcal P$ y $\mathcal H$ no cambian.
+  - **(B):** mantener $a=3$ y rehacer las figuras; la dinámica cambia (ver arriba).
+- **Error en `ModuleEvolution.jl`:** el `dst` usa un buffer global (`DSTP.U`), así que los `tsm*_p` con más de un hilo se pisan el buffer y dan NaN. `dos_haces.jl` lo reemplaza por una versión que reserva su propio buffer. Avisar a las autoras: si corrieron con varios hilos, ese módulo no sirve tal cual.
+- **Hecho el 27/11/2026 (en azul):**
+  - 5.1.2: "change is reduced to the radius" reemplazado. El ancho oscila entre $r\approx1.98$ y $2.47$ con período $\approx22.6$, y $A_m<3\times10^{-4}$.
+  - Costo unificado en el abstract, la introducción y las conclusiones: a igual precisión, mucho más eficientes que Strang; trabajo cuadrático y tiempo aproximadamente lineal en paralelo.
+  - 5.1.3: parámetros de dos haces.
 
 ### Sección 6
 

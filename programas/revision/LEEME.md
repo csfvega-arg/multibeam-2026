@@ -28,7 +28,13 @@ julia -t 4 evolucion.jl 256 20 0.5 2.0 2.5 0.01 6 6 1e-3 2 pert_m2
 # Error vs. tiempo de cálculo (L = 128, R = 40, z = 5, 5 repeticiones), con 4 hilos y con 1 hilo
 julia -t 4 error_cpu.jl 128 40 5 5 error_cpu_t4.txt
 julia -t 1 error_cpu.jl 128 40 5 3 error_cpu_t1.txt
+
+# Dos haces (Sección 5.1.3), con phi a la mitad como en las figuras actuales (último argumento "mitad");
+# sin "mitad" usa el modelo correcto. Guarda la serie (P, H, centroide, máximo) y los coeficientes en z = 100, 200
+julia -t 2 dos_haces.jl 256 25 0.04 200 12 gauss dos_R25 mitad
 ```
+
+`dos_haces.jl` reemplaza el `dst` de `ModuleEvolution.jl`, que usa un buffer global y da NaN con más de un hilo.
 
 ## Figuras
 
