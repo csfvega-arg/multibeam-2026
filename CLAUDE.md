@@ -266,7 +266,10 @@ La Sección 5 era idéntica a la del original (salvo el carácter roto de "Intel
 
 Con Julia instalada en el entorno (se habilitaron los servidores de Julia) y comparando corridas con los datos extraídos de las figuras (`.eps`):
 
-- **5.1.1 (vórtice inestable): la inferencia $R=50$, orden 12 era incorrecta** (ver "Corridas de la Sección 5 (27/11/2026)"). La Fig. 2 y la Fig. 3 se calcularon con `ModuleEvolution2.jl` (vía `evolution2.jl`: $L=512$, $R=20$), que calcula $\varphi$ **sin el factor 2**, con lo que $\varphi$ queda a la mitad. El texto original decía $R=20$; el cambio en azul a $R=50$ y "order 12" hay que revisarlo.
+- **5.1.1 (vórtice inestable), confirmado el 27/11/2026: $R=20$, $L=512$, orden 12, $h=0.01$, con `ModuleEvolution2.jl`, que tiene $\varphi$ a la mitad.**
+  - La curva de $\mathcal H$ de la Fig. 3 se reproduce con un rms de $5\times10^{-14}$ hasta $z=3.2$ (modelo correcto, $a=\sqrt2$, $R=20$, orden 12). Con $R=50$ el rms es $2\times10^{-12}$, y con orden 6, $3\times10^{-7}$.
+  - El `evol` de `ModuleEvolution2.jl` usa `tsm12_p`.
+  - La inferencia anterior ($R=50$, orden 12) estaba mal porque comparaba con el módulo correcto y $a=2$. **El texto vuelve a decir $R=20$**; "order 12, $h=0.01$" en azul es correcto.
 - **5.1.2 (vórtice estable): $R=40$.** La curva $r(z)$ de la figura se reproduce con un error de $7\times10^{-7}$ con $R=40$ ($10^{-3}$ con $R=50$, $10^{-2}$ con $R=20$). $h=0.02$ y orden 12 del texto son compatibles (501 puntos en $[0,50]$ si se graficó uno de cada 5). El script actual ($L=128$, $h=0.04$, orden 6) quedó con cambios para la 5.3. Texto actualizado en azul: "on $[-40,40]^2$".
 - **5.2: $h=0.01$**, $t_f=16$ (1601 puntos; con $h=0.02$ habría a lo sumo 801).
 - **Dos haces:** sin verificar. La figura tiene 7501 puntos en $z\in[0,300]$ ($h=0.04$, o menor si se graficó un punto de cada $n$); `evolution.jl` tiene $L=512$, $R=50$.
@@ -379,7 +382,8 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
 - **Decisión de las autoras sobre la Fig. 2 (5.1.1).** Opciones:
   - **(A) recomendada:** mantener el caso de la figura y corregir $a=2\to a=\sqrt2$ en el texto y en el pie. Volver a hacer las Figs. 2–3 con `unstable_vortex_511.jl` ($R=20$, módulo correcto, $a=\sqrt2$). Las imágenes actuales coinciden con las de ese caso salvo el factor $\sqrt2$ en la escala de colores.
   - **(B):** mantener $a=2$ y rehacer las figuras. Cambia la dinámica: colapso en 1.7 y partición en 5.5.
-  - En cualquiera de los dos casos hay que **revertir el cambio en azul de $R=50$/orden 12** de la 5.1.1. El original decía $R=20$; el orden y el paso se confirman con las corridas `programas/revision` que están en curso.
+  - Ya se volvió a $R=20$ en la 5.1.1. Orden 12 y $h=0.01$, confirmados.
+  - Para regenerar con (A): `unstable_vortex_511.jl` con `R = 20.0` y `a = sqrt(2)`. El `evol` de `ModuleEvolutionOneBeam.jl` usa `tsm6_p`: para orden 12, cambiar a `tsm12_p`. Las imágenes van a coincidir con las actuales hasta $z\approx3$ (salvo la escala de colores, dividida por $\sqrt2$). La partición tardía depende del redondeo.
   - El estudio de perturbaciones para $a=\sqrt2$ está corriendo (`fase3`). Después: texto y figura de modos para 5.1.1 (Reviewer 1, punto 9).
 - **Pendientes que siguen abiertos:**
   - dos haces: parámetros sin verificar;
