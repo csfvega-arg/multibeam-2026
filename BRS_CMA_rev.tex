@@ -993,9 +993,9 @@ we show $r = r_{x} = r_{y}$ vs $z$ in the \Cref{fig: rxy} (observe that $r = \be
 
 Let us now consider the interaction of two beams ($N = 2$), with each initial data ($j=1,2$) defined as:
 \begin{align*}
-u_{j}(\mathbf{r},0) = a_{j} \, f\left(\frac{r}{\beta_{j}}\right) \, e^{\mathbf{i} \, \mathbf{v}_{j} \cdot (\mathbf{r} - \mathbf{r}_{j})}
+u_{j}(\mathbf{r},0) = a_{j} \, f\left(\frac{{\color{blue}|\mathbf{r} - \mathbf{r}_{j}|}}{\beta_{j}}\right) \, e^{\mathbf{i} \, \mathbf{v}_{j} \cdot (\mathbf{r} - \mathbf{r}_{j})}
 \end{align*}
-where $f$ can be a Gaussian function $f(r) = e^{-r^{2}}$, or alternatively $f(r) = \mathrm{sech}(r)$; $a_{j} \in \mathbb{C}, \beta_{j} \in \mathbb{R}$ and $\mathbf{v}_{j}, \mathbf{r}_{j} \in \mathbb{R}^{2}$.
+where $f$ can be a Gaussian function $f(r) = e^{-r^{2}}$, or alternatively $f(r) = \mathrm{sech}(r)$; $a_{j} \in \mathbb{C}, \beta_{j} \in \mathbb{R}$ and $\mathbf{v}_{j}, \mathbf{r}_{j} \in \mathbb{R}^{2}$. {\color{blue}In the example of \Cref{fig: two_beams}, $f$ is the Gaussian function.}
 In \Cref{fig: two_beams}, we show the intensity profile of the beam $u_{1}$ (the other is similar).
 % In this case, the relative error in $\mathcal{P}$ is on the order of $10^{-11}$, and that for $\mathcal{H}$ is on the order of $10^{-11}$.
 In \Cref{fig: PyHtwo}, we compare the values of $\mathcal{P}(u)$ and $\mathcal{H}(u)$ with respect to their initial values.
@@ -1008,7 +1008,7 @@ In \Cref{fig: PyHtwo}, we compare the values of $\mathcal{P}(u)$ and $\mathcal{H
  \subfigure[$|u_{1}|$ at $z = 200.$]{
  \includegraphics[scale = 0.5]{graphics/beam2_1_200.eps}}
  \caption{\label{fig: two_beams} Two interacting beams with parameters of nematic liquid crystal $\nu = 500$, $q = 2$ and initial parameters
- $a_{1} = a_{2} = 3.0$, $\beta_{1} = \beta_{2} = 4.5$, $\mathbf{r}_{1} = -\mathbf{r}_{2} = (10.0, 0.0)$,
+ {\color{blue}$a_{1} = a_{2} = 3/\sqrt{2}$}, $\beta_{1} = \beta_{2} = 4.5$, $\mathbf{r}_{1} = -\mathbf{r}_{2} = (10.0, 0.0)$,
  $\mathbf{v}_{1} = -\mathbf{v}_{2} = (0.05, 0.05)$.}
  \end{figure}
 \begin{figure}[ht]

@@ -41,6 +41,17 @@ u0 = Beam([[a * f(hypot(x - rc[j,1], y - rc[j,2])/β) *
 
 include(joinpath(@__DIR__, "..", "ModuleEvolution.jl"))
 const DSTP = DSTPlan(L)
+# El dst del módulo usa un buffer global (DSTP.U) y no es seguro con varios hilos (los tsm*_p calculan
+# en paralelo y se pisan el buffer: con -t 2 la solución da NaN). Se reemplaza por una versión que
+# reserva su propio buffer, con la misma normalización.
+function dst(u::Matrix{ComplexF64})
+    U = zeros(ComplexF64, 2L, 2L)
+    f = 2:L; b = 2L:-1:L+2
+    @views begin
+        U[f, f] .= -u; U[f, b] .= u; U[b, f] .= u; U[b, b] .= -u
+    end
+    return (0.5/L) .* fft(U)[2:L, 2:L]
+end
 mitad && (G .*= 0.5)
 
 esquemas = Dict(4=>tsm4_p, 6=>tsm6_p, 8=>tsm8_p, 12=>tsm12_p, 16=>tsm16_p)
