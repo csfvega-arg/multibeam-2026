@@ -1,0 +1,24 @@
+\documentclass{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+\pgfplotsset{wp/.style={width=7cm, height=6.2cm, xmin=2e-2, xmax=3e1, ymin=1e-13, ymax=1e-1,
+  xlabel={CPU time (s)}, ylabel={relative $L^{2}$-error}, grid=major,
+  legend pos=south west, legend cell align=left, legend style={font=\scriptsize}}}
+\newcommand{\curvas}[1]{%
+\addplot[black, thick, mark=o] table[x=tmed, y=err] {#1_strang.dat}; \addlegendentry{Strang}
+\addplot[blue, thick, mark=square*] table[x=tmed, y=err] {#1_p4.dat}; \addlegendentry{$p=4$}
+\addplot[red, thick, mark=triangle*] table[x=tmed, y=err] {#1_p6.dat}; \addlegendentry{$p=6$}
+\addplot[teal, thick, mark=diamond*] table[x=tmed, y=err] {#1_p8.dat}; \addlegendentry{$p=8$}
+\addplot[orange, thick, mark=pentagon*] table[x=tmed, y=err] {#1_p12.dat}; \addlegendentry{$p=12$}
+\addplot[violet, thick, mark=*] table[x=tmed, y=err] {#1_p16.dat}; \addlegendentry{$p=16$}}
+\begin{document}
+\begin{tikzpicture}
+\begin{loglogaxis}[wp, title={(a) 4 threads}]
+\curvas{t4}
+\end{loglogaxis}
+\begin{loglogaxis}[wp, xshift=7.6cm, title={(b) 1 thread}, ylabel={}]
+\renewcommand{\addlegendentry}[1]{}% leyenda solo en (a)
+\curvas{t1}
+\end{loglogaxis}
+\end{tikzpicture}
+\end{document}

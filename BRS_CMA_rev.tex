@@ -1055,17 +1055,17 @@ for $t = 0,16$.
  If we consider the initial data $\tilde{v}_{0} = \tilde{a} e^{-r^{2}/\beta^{2}}$ with $\tilde{a} = a \beta/\sqrt{2}$,
  we have $\mathcal{P}(v_{0}) = \mathcal{P}(\tilde{v}_{0})${\color{blue}; starting from $(\tilde{v}_{0}, c\,|\tilde{v}_{0}|)$ with $c \approx 0.096$, the flow reaches $\mathcal{J} \approx -270.0$, well below the value $\mathcal{J} \approx -152.5$ reached from the vortex}.
 
-\subsection{Temporal accuracy and computational cost}
+\subsection[Accuracy and computational cost]{{\color{blue}Accuracy} and computational cost}
 \label{subsec:time_accuracy_cost}
 
 In this subsection we investigate the temporal accuracy and the computational
 cost of the proposed time integration schemes.
 We first analyze the convergence of the method with respect to the time step $h$
 for different spatial resolutions $L$, with the aim of validating the theoretical convergence rates.
-Subsequently, we assess the computational efficiency of high-order schemes and
-discuss their suitability for long-time simulations of nonlinear wave dynamics.
+{\color{blue}Then we study the spatial error and the effect of the size of the domain.}
+Subsequently, we assess the computational efficiency of high-order schemes {\color{blue}by comparing them with the Strang splitting at equal accuracy}.
 All numerical experiments correspond to the problem described in
-Subsection~\ref{subsub: stable_vortex} and were performed by a computer with Intel{\color{blue}\textregistered{}} Core i7-6700 CPU @ 3.40 GHz ({\color{blue}4 cores, 8 threads}) processor and 32 GB of RAM.
+Subsection~\ref{subsub: stable_vortex} and were performed by a computer with Intel{\color{blue}\textregistered{}} Core i7-6700 CPU @ 3.40 GHz ({\color{blue}4 cores, 8 threads}) processor and 32 GB of RAM{\color{blue}, except those of \Cref{fig: work_precision}, which were performed on an Intel\textregistered{} Xeon processor @ 2.10 GHz with 4 cores and 16 GB of RAM}.
 
 Let $u_{L,h}$ denote the numerical solution computed with spatial resolution $L$
 and time step $h$, and let $u_{\mathrm{ref}}$ be a reference solution computed
@@ -1152,53 +1152,82 @@ resolutions considered.
 This confirms that the expected temporal accuracy is recovered and that the
 numerical results lie within the asymptotic convergence regime.
 
-To assess the computational cost of high-order time integration schemes, we fix
-the spatial resolution to $L = 128$ and the time step to $h = 0.01$, and measure
-the execution time for schemes of different temporal orders.
-All simulations are performed up to {\color{blue}$z = 5$}.
-All benchmarks were executed on the same machine under identical conditions, and
-all timings were obtained using the same level of parallelism.
+{\color{blue}To measure the spatial error, we compute the solution on $[-40,40]^{2}$ with $L = 64$, $128$, $256$ and $512$, using the scheme of order $12$ with $h = 0.05$ up to $z = 5$, so that the temporal error is negligible. The solutions are evaluated on a common uniform grid of $201 \times 201$ points by means of their expansions in the basis $\psi_{\lambda,\mu}$ (\Cref{se: DST}) and compared with the solution for $L = 512$. The relative $L^{2}$-errors are reported in \Cref{tab: space}: the error decays spectrally with $L$, and $L = 128$ already gives an error of order $10^{-8}$.
+
+The size of the domain is limited by the nonlocal response: by \eqref{eq: evol}, $\phi$ decays as $e^{-r/\ell}$ outside the beam, with $\ell = \sqrt{\nu/(2q)} \approx 11.2$ for $\nu = 500$ and $q = 2$, so that $R$ must be several times $\ell$. To quantify this effect, we compute the stable vortex up to $z = 50$ on $[-R,R]^{2}$ with $R = 20$, $40$, $60$ and $80$, keeping the grid spacing $\delta = 0.3125$ (scheme of order $6$, $h = 0.1$), and compare each solution with the one for $R = 80$. \Cref{tab: space} shows the relative error of $|u|$ at $z = 50$ in $[-10,10]^{2}$ and the maximum relative deviation of the beam width $r(z)$ of \Cref{subsub: stable_vortex} for $0 \le z \le 50$. Both decrease rapidly with $R$; for $R = 40$, the value used in \Cref{subsub: stable_vortex}, the beam width differs by less than $0.3\%$. The phase is more sensitive, since a small change in $\phi$ produces a phase drift that accumulates along $z$: the relative error of $u$ at $z = 50$ is $6.6 \times 10^{-2}$ for $R = 40$ and $1.5 \times 10^{-3}$ for $R = 60$.
 
 \begin{table}[ht]
 \centering
-\begin{tabular}{
-  c
-  S[table-format=3.2, parse-numbers=false]
-  S[table-format=1.2, parse-numbers=false]
-  S[table-format=1.2, parse-numbers=false]
-}
+\begin{tabular}{cc@{\qquad}ccc}
 \toprule
-{Order $p$} & {Execution time (s)} & {Relative cost} & {Order-normalized cost}\\
+$L$ & Error at $z = 5$ & $R$ & Error of $|u|$ at $z = 50$ & Deviation of $r(z)$ \\
 \midrule
- 4 &  29.3 & 1.00 & \ \ - \\
- 6 &  42.9 & 1.46 & 0.98 \\
- 8 &  56.3 & 1.92 & 0.98 \\
-12 &  86.3 & 2.95 & 1.02 \\
-16 & 138.1 & 4.71 & 1.20 \\
+$64$  & $8.1 \times 10^{-4}$  & $20$ & $1.7 \times 10^{-2}$ & $1.7 \times 10^{-2}$ \\
+$128$ & $1.5 \times 10^{-8}$  & $40$ & $5.4 \times 10^{-4}$ & $2.3 \times 10^{-3}$ \\
+$256$ & $1.8 \times 10^{-13}$ & $60$ & $1.7 \times 10^{-5}$ & $2.6 \times 10^{-4}$ \\
 \bottomrule
 \end{tabular}
-\caption{\label{tab:cost}
-Execution time for different temporal orders $p$ using $L = 128$ and $h = 0.01$.
-The relative cost is computed with respect to the fourth-order scheme.
-The order-normalized cost ratio ($\varrho$) compares the execution time per unit order
-between successive temporal schemes.}
-\end{table}
+\caption{\label{tab: space}Left: relative $L^{2}$-error for different spatial resolutions $L$ on $[-40,40]^{2}$, with respect to $L = 512$. Right: relative errors for different domains $[-R,R]^{2}$ with the same grid spacing, with respect to $R = 80$.}
+\end{table}}
 
-As reported in \Cref{tab:cost}, the execution time increases with the order
-$p$ of the method, as expected.
-{\color{blue}A step of order $p = 2k$ requires $k(k+1)$ evaluations of each subflow, so the total work grows quadratically with $p$; however, since the $k$ groups of Lie--Trotter approximations are computed in parallel (\Cref{ss: implementation}), the execution time grows approximately linearly with $p$.}
+{\color{blue}To compare the schemes at equal accuracy, \Cref{fig: work_precision} shows the error $E$ at $z = 5$ ($L = 128$) against the execution time for the Strang splitting $S_{A}(h/2)\, S_{B}(h)\, S_{A}(h/2)$ and for the schemes of order $p = 4, 6, 8, 12, 16$ of \Cref{ss: implementation}, with time steps $h = 5/2^{j}$, $j = 2, \ldots, 9$; for each scheme, the step is no longer reduced once $E < 10^{-12}$. A step of the Strang splitting requires two evaluations of $S_{A}$ and one of $S_{B}$, while a step of order $p = 2k$ requires $k(k+1)$ evaluations of each subflow. The reference solution is computed with $p = 8$ and $h = 5/256$; its distance to the solutions computed with $p = 6$, $h = 5/256$, and with $p = 12$, $h = 5/128$, is at most $1.0 \times 10^{-12}$, which bounds the attainable accuracy. Each time is the median of five runs with 4 threads, and of three runs with 1 thread; the standard deviation is below $15\%$ of the median for all runs longer than $0.5$ s.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=\textwidth]{graphics/error_cpu.eps}
+ \caption{\label{fig: work_precision}Relative $L^{2}$-error at $z = 5$ versus execution time for the problem of \Cref{subsub: stable_vortex} ($L = 128$), for the Strang splitting and the schemes of order $p$ of \Cref{ss: implementation}: (a) with 4 threads, (b) with 1 thread. Each curve corresponds to $h = 5/2^{j}$, $j = 2, 3, \ldots$}
+\end{figure}
+
+The high-order schemes are considerably more efficient than the Strang splitting. With 4 threads, an error of about $10^{-6}$ requires $5$ s with the Strang splitting and $0.5$ s or less with the schemes of order $4$ to $12$; for an error of $10^{-8}$, the schemes of order $6$ to $16$ take $1$ s or less, about half the time of the fourth-order scheme, while the Strang splitting would require, extrapolating its second-order behaviour, a step $h \approx 8 \times 10^{-4}$ and about $60$ s. For errors of about $10^{-11}$, the schemes of order $8$ and $12$ are the most efficient (about $1$ s, against $8$ s for $p = 4$). The scheme of order $16$ is not more efficient than those of order $8$ and $12$, since its larger number of evaluations is not compensated by the gain in accuracy, and its weights amplify round-off errors ($2 \sum_{i} |c_{i}| \approx 119$, against $6$ for $p = 8$). The same conclusions hold with 1 thread (\Cref{fig: work_precision}(b)), where the total work grows quadratically with $p$ and the execution times of the high-order schemes are about twice as large. Since the $k$ groups of Lie--Trotter approximations are independent (\Cref{ss: implementation}), with $k$ threads a step of order $p = 2k$ takes the time of $2k$ Lie--Trotter substeps, which gives an ideal speed-up $k(k+1)/(2k) = (k+1)/2$. With 4 threads, the measured speed-up for $p = 4$, $6$ and $8$ ($k \le 4$) is $1.4$, $1.9$ and $2.2$, approaching the ideal values $1.5$, $2$ and $2.5$; for $p = 12$ and $16$ ($k > 4$) it is $2.5$ and $2.2$, since there are more groups than threads.}
+
+% [Propuesta: el cuadro de costo a paso fijo y el cociente rho se reemplazan por fig: work_precision, que compara a igual precisión (Reviewer 1, punto 5). Para restaurarlos, descomentar.]
+%To assess the computational cost of high-order time integration schemes, we fix
+%the spatial resolution to $L = 128$ and the time step to $h = 0.01$, and measure
+%the execution time for schemes of different temporal orders.
+%All simulations are performed up to {\color{blue}$z = 5$}.
+%All benchmarks were executed on the same machine under identical conditions, and
+%all timings were obtained using the same level of parallelism.
+
+%\begin{table}[ht]
+%\centering
+%\begin{tabular}{
+%  c
+%  S[table-format=3.2, parse-numbers=false]
+%  S[table-format=1.2, parse-numbers=false]
+%  S[table-format=1.2, parse-numbers=false]
+%}
+%\toprule
+%{Order $p$} & {Execution time (s)} & {Relative cost} & {Order-normalized cost}\\
+%\midrule
+% 4 &  29.3 & 1.00 & \ \ - \\
+% 6 &  42.9 & 1.46 & 0.98 \\
+% 8 &  56.3 & 1.92 & 0.98 \\
+%12 &  86.3 & 2.95 & 1.02 \\
+%16 & 138.1 & 4.71 & 1.20 \\
+%\bottomrule
+%\end{tabular}
+%\caption{\label{tab:cost}
+%Execution time for different temporal orders $p$ using $L = 128$ and $h = 0.01$.
+%The relative cost is computed with respect to the fourth-order scheme.
+%The order-normalized cost ratio ($\varrho$) compares the execution time per unit order
+%between successive temporal schemes.}
+%\end{table}
+
+%As reported in \Cref{tab:cost}, the execution time increases with the order
+%$p$ of the method, as expected.
+%{\color{blue}A step of order $p = 2k$ requires $k(k+1)$ evaluations of each subflow, so the total work grows quadratically with $p$; however, since the $k$ groups of Lie--Trotter approximations are computed in parallel (\Cref{ss: implementation}), the execution time grows approximately linearly with $p$.}
 %In particular, higher-order methods allow accurate simulations using larger time
 %steps, which makes them especially attractive for long-time integrations of
 %nonlinear dynamical systems.
-To further quantify how the computational cost scales with the temporal order,
-we introduce an order-normalized cost ratio between successive methods,
-defined as
-\[
-\varrho_{i} = \frac{p_{i-1}\, t_{i}}{p_{i}\, t_{i-1}}.
-\]
-Values of $\varrho_{i}$ close to one indicate an approximately linear growth of the
-execution time with respect to the order, while values below one correspond to
-sublinear scaling.
+%To further quantify how the computational cost scales with the temporal order,
+%we introduce an order-normalized cost ratio between successive methods,
+%defined as
+%\[
+%\varrho_{i} = \frac{p_{i-1}\, t_{i}}{p_{i}\, t_{i-1}}.
+%\]
+%Values of $\varrho_{i}$ close to one indicate an approximately linear growth of the
+%execution time with respect to the order, while values below one correspond to
+%sublinear scaling.
 
 
 \section{Conclusions}
@@ -1215,7 +1244,7 @@ weighted averages of approximate solutions derived from Lie-Trotter methods with
 
 The numerical results show a low computational cost and high accuracy, indicating that the proposed methodology is not only effective for this context but also
 adaptable to other types of evolution problems and the search for stationary states. 
-Overall, \Cref{tab:L_h}-\ref{tab:cost} show that, for the beam interaction
+Overall, {\color{blue}\Cref{tab:L_h,tab:order,tab: space} and \Cref{fig: work_precision}} show that, for the beam interaction
 problem in nematic liquid crystals considered in this work, the proposed time
 integration schemes achieve the expected temporal accuracy while maintaining a
 favorable accuracy--cost balance.

@@ -266,7 +266,7 @@ La Sección 5 era idéntica a la del original (salvo el carácter roto de "Intel
 
 Con Julia instalada en el entorno (se habilitaron los servidores de Julia) y comparando corridas con los datos extraídos de las figuras (`.eps`):
 
-- **5.1.1 (vórtice inestable): $R=50$, $L=512$, $h=0.01$, orden 12.** La variación de $\mathcal H$ de la figura es $\sim10^{-11}$. Hasta $z=3.2$: $R=50$ con orden 12 da $\sim6\times10^{-12}$ (compatible); $R=20$ con orden 12, $3.7\times10^{-8}$; con orden 6 (como está el script), $5\times10^{-5}$ ($R=50$) y $5\times10^{-4}$ ($R=20$). La figura tiene 1201 puntos en $z\in[0,12]$ ($h=0.01$). Los mapas de densidad están recortados a $[-20,20]^2$. Texto actualizado en azul.
+- **5.1.1 (vórtice inestable): la inferencia $R=50$, orden 12 era incorrecta** (ver "Corridas de la Sección 5 (27/11/2026)"). La Fig. 2 y la Fig. 3 se calcularon con `ModuleEvolution2.jl` (vía `evolution2.jl`: $L=512$, $R=20$), que calcula $\varphi$ **sin el factor 2**, con lo que $\varphi$ queda a la mitad. El texto original decía $R=20$; el cambio en azul a $R=50$ y "order 12" hay que revisarlo.
 - **5.1.2 (vórtice estable): $R=40$.** La curva $r(z)$ de la figura se reproduce con un error de $7\times10^{-7}$ con $R=40$ ($10^{-3}$ con $R=50$, $10^{-2}$ con $R=20$). $h=0.02$ y orden 12 del texto son compatibles (501 puntos en $[0,50]$ si se graficó uno de cada 5). El script actual ($L=128$, $h=0.04$, orden 6) quedó con cambios para la 5.3. Texto actualizado en azul: "on $[-40,40]^2$".
 - **5.2: $h=0.01$**, $t_f=16$ (1601 puntos; con $h=0.02$ habría a lo sumo 801).
 - **Dos haces:** sin verificar. La figura tiene 7501 puntos en $z\in[0,300]$ ($h=0.04$, o menor si se graficó un punto de cada $n$); `evolution.jl` tiene $L=512$, $R=50$.
@@ -286,6 +286,51 @@ Corridas con `programas/revision/estacionario_residuo.jl` (el residuo es exactam
 - **Dato radial de igual potencia** ($\tilde a=a\beta/\sqrt2$, $c\approx0.096$ óptima, $\mathcal J_0\approx-116$): llega a $\mathcal J\approx-270.0$, contra $-152.5$ del vórtice. Confirma que el vórtice no es minimizador.
 - **En el artículo (en azul):** párrafo sobre la convergencia con $\mathcal R(t)$, nueva figura `fig: residual` (`graphics/residuo_vortice_est.eps`, hecha con pgfplots; fuentes en `programas/revision/figura_residuo/`) y la frase del dato radial completa.
 - Se agregó `graphics/residuo_vortice_est-eps-converted-to.pdf` porque la conversión automática de `.eps` no corre en la nube.
+
+### Corridas de la Sección 5 (27/11/2026)
+
+Scripts en `programas/revision/` (ver `LEEME.md`). Máquina: Intel Xeon @ 2.10 GHz, 4 núcleos, 16 GB (nube).
+
+- **Error vs. CPU (Reviewer 1, punto 5), en azul en la 5.3:** el Cuadro 3 y el cociente $\varrho$ quedaron comentados (con `%` y una nota) y se reemplazaron por la Fig. `fig: work_precision` (`graphics/error_cpu.eps`, fuentes en `programas/revision/figura_error_cpu/`).
+  - Corridas: Strang y extrapolación de órdenes 2–16, $L=128$, $R=40$, $z=5$, $h=5/2^j$; 4 hilos (5 repeticiones) y 1 hilo (3).
+  - La referencia es de orden 8 con $h=5/256$, porque con orden 16 los pesos amplifican el redondeo ($2\sum|c_i|=119$). La referencia está a $\le10^{-12}$ de las otras.
+  - Resultados (4 hilos):
+    - error $10^{-6}$: Strang 5 s; órdenes 4–12, $\le0.5$ s;
+    - error $10^{-8}$: órdenes 6–16, $\le1$ s; orden 4, 2 s; Strang, unos 60 s (extrapolado);
+    - error $10^{-11}$: órdenes 8 y 12, ~1 s; orden 4, 8 s.
+  - Aceleración con 4 hilos frente a 1: 1.4, 1.9, 2.2, 2.5 y 2.2 para $p=4,6,8,12,16$. Los ideales son $(k+1)/2$ = 1.5, 2 y 2.5 para $k\le4$.
+  - Desvío estándar menor que el 15 % de la mediana en las corridas de más de 0.5 s.
+  - **Conviene repetir la medición en la i7** con el mismo script (el texto aclara en qué máquina se midió).
+- **Convergencia espacial (Reviewer 1, punto 7), en azul en la 5.3, Cuadro `tab: space`:** $R=40$, orden 12, $h=0.05$, $z=5$, contra $L=512$. Error relativo: $8.1\times10^{-4}$ ($L=64$), $1.5\times10^{-8}$ (128), $1.8\times10^{-13}$ (256). Convergencia espectral.
+- **Dominio (Reviewer 1, punto 7), en el mismo cuadro:** vórtice estable hasta $z=50$, $\delta=0.3125$, orden 6, $h=0.1$, contra $R=80$.
+
+  | $R$ | Error de $|u|$ en $[-10,10]^2$ | Desvío de $r(z)$ | Error de $u$ |
+  |---|---|---|---|
+  | 20 | $1.7\times10^{-2}$ | $1.7\times10^{-2}$ | 2.0 |
+  | 40 | $5.4\times10^{-4}$ | $2.3\times10^{-3}$ | $6.6\times10^{-2}$ |
+  | 60 | $1.7\times10^{-5}$ | $2.6\times10^{-4}$ | $1.5\times10^{-3}$ |
+
+  - La causa es la longitud de la respuesta no local, $\ell=\sqrt{\nu/(2q)}\approx11.2$.
+  - La fase es más sensible que el módulo: deriva de fase acumulada.
+  - Las conclusiones citaban `tab:cost`: ahora citan `tab:L_h,tab:order,tab: space` y `fig: work_precision`, en azul.
+- **Perturbaciones del vórtice inestable con el modelo correcto y $a=2$** ($L=256$, $R=25$, orden 6, $h=0.01$):
+  - **Modo $m=4$:** lo siembra la grilla (simetría $D_4$; $A_4(0)=2.9\times10^{-5}$, y $5.7\times10^{-6}$ con $L=384$). Crece durante la contracción y llega a 0.1 en $z\approx1.65$, sin importar $L$, $h$ ni $R$.
+  - **Modo $m=2$:** es exactamente cero en aritmética exacta; nace del redondeo ($10^{-16}$). La partición en dos llega en $z\approx5.2$–$5.5$ según $L$, $h$ y $R$.
+  - **Perturbación $10^{-3}\cos m\alpha$:** $A_m$ llega a 0.1 en $z=2.3$, 1.6, 1.5 y 1.5 para $m=1$ a 4. Con $m=2$ y $\varepsilon=10^{-5}$, en 2.2.
+  - Modos: $A_m=|\int|u|^2e^{-im\alpha}|/\int|u|^2$.
+- **Hallazgo: la Fig. 2 (5.1.1) no corresponde al modelo del artículo.**
+  - Con el modelo correcto y $a=2$, el anillo colapsa en $z\approx1.7$ ($\max|u|^2=440$) y se parte en dos en $z\approx5.5$. En la Fig. 2 y en la curva de $\mathcal H$ de la Fig. 3, el colapso es en $z\approx2.95$ y la partición en $z\approx10.5$.
+  - `ModuleEvolution2.jl` usa `G.*dst(w)`; `ModuleEvolutionOneBeam.jl` y `ModuleEvolution.jl` usan `2.0*G.*dst(w)`. `ModuleEvolution2.jl` resuelve $\nu\Delta\varphi-2q\varphi+|u|^2=0$, es decir, $\varphi$ a la mitad.
+  - Equivale al modelo correcto con $a=\sqrt2$ y $|u|$ multiplicado por $\sqrt2$.
+  - Corrida de prueba ($a=\sqrt2$, módulo correcto, máximos de $|u|$ multiplicados por $\sqrt2$):
+
+    | $z$ | Corrida | Fig. 2 |
+    |---|---|---|
+    | 2.8 | 8.7 | 8.6 |
+    | 3.0 | 14.4 | 14.3 |
+
+    El colapso es en $z\approx2.95$ y $A_2$ llega a 0.1 en $z\approx11$. **Confirmado.**
+  - Las demás secciones usan el factor correcto: 5.1.2 (`ModuleEvolutionOneBeam.jl`), dos haces (`ModuleEvolution.jl`) y 5.2 (`ModuloEstacionario.jl`, `G = 2/(...)`).
 
 ## Pendiente
 
@@ -329,33 +374,17 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
 - **El Algoritmo 2 dice que se calcula $\mathcal R(t)$ en cada paso, pero el código todavía no lo hace.** Hay que agregarlo a `ModuloEstacionario.jl` / `stationary_52.jl` antes de reportar la Sección 5.
 - **Largo** (opcional): la notación matricial $\Lambda$ aparece dos veces y el párrafo de las líneas ~651–655 repite en parte la introducción.
 
-### Sección 5 (requiere cálculos nuevos)
+### Sección 5
 
-- **Pedido de la autora, chequear al llegar a la Sección 5:**
-  - que el residuo reportado sea **exactamente** el definido en la Observación 3.2(b): $\mathcal R(t)=(\|\partial_tv\|^2+\|\partial_t\varphi\|^2)^{1/2}$, la norma del lado derecho de (grad\_desc);
-  - que los datos iniciales de los cálculos estacionarios cumplan $\mathcal P(v_0)\le P$, como afirma la Observación 3.2(c).
-  - que $\mathcal J(v_0,c|v_0|)<0$. Con los funcionales discretos del código y el dato de 5.2: $\mathcal J_0\approx-0.32$ para $c=0.1$ (vale, pero está en el borde). Es negativo solo para $c\in(0.038,\,0.100)$; el mínimo está en $c\approx0.069$, con $\mathcal J_0\approx-15.7$. Si se vuelve a correr, conviene considerar $c\approx0.07$.
-- **Residuo estacionario** (Reviewer 1, punto 6; lo promete la Observación 3.2(b)).
-- **Convergencia espacial y efecto de $R$** (Reviewer 1, punto 7; recomendación del Reviewer 2). El Cuadro 1 compara contra una referencia con el mismo $L$, así que mide solo error temporal. Además, la referencia con $h=0.01$ está demasiado cerca del $h$ más chico (0.02). "$T=5$ s" lleva unidades cuando $z$ es adimensional.
-- **Cuadro 3:** todas las corridas usan $h=0.01$. Hacen falta:
-  - curvas de error vs. CPU, con Strang como base;
-  - comparación a igual precisión;
-  - número de evaluaciones de subflujos;
-  - número de workers (8 núcleos);
-  - repeticiones de cada medición y su variabilidad.
-- **Costo:** la introducción dice "cuadrático, lineal en paralelo"; la Sección 5 y el abstract dicen "lineal". Hay que unificar y reportar las dos versiones, en serie y en paralelo.
-- **Ruptura de simetría (Fig. 2)** (Reviewer 1, punto 9):
-  - perturbaciones controladas $\varepsilon\cos(m\theta)$, con sus tasas de crecimiento;
-  - sensibilidad en $L$, $h$ y $R$;
-  - tener en cuenta que la grilla cuadrada solo tiene simetría $D_4$.
-- **Parámetros faltantes:** $h$, $R$, $L$, $c$ y el orden del esquema, en 5.1, en el ejemplo de dos haces y en 5.2. En 5.2, según el código: $k=4$ y $k'=3$ (Algoritmos 1 y 2), es decir orden efectivo 6, además de $R=20$, $L=128$, $c=0.1$ y $t_f=16$; el $h$ está a confirmar (ver Sección 4).
-- **5.2:**
-  - "radius stabilizes" (M11);
-  - la última frase quedó incompleta (línea ~992, "If we consider the initial data $\tilde v_0$…"). La idea es comparar $\mathcal J$ del vórtice con el de un dato radial de igual potencia: hay que correr ese caso y terminar la frase;
-  - "not the solution of the variational problem" se justifica con la Proposición 3.1(ii): los minimizadores son radiales.
-- **Detalles:**
-  - carácter mal codificado en "Intel" (línea ~1005);
-  - en la línea ~957 debe ser `\ref`, no `\eqref`.
+- **Decisión de las autoras sobre la Fig. 2 (5.1.1).** Opciones:
+  - **(A) recomendada:** mantener el caso de la figura y corregir $a=2\to a=\sqrt2$ en el texto y en el pie. Volver a hacer las Figs. 2–3 con `unstable_vortex_511.jl` ($R=20$, módulo correcto, $a=\sqrt2$). Las imágenes actuales coinciden con las de ese caso salvo el factor $\sqrt2$ en la escala de colores.
+  - **(B):** mantener $a=2$ y rehacer las figuras. Cambia la dinámica: colapso en 1.7 y partición en 5.5.
+  - En cualquiera de los dos casos hay que **revertir el cambio en azul de $R=50$/orden 12** de la 5.1.1. El original decía $R=20$; el orden y el paso se confirman con las corridas `programas/revision` que están en curso.
+  - El estudio de perturbaciones para $a=\sqrt2$ está corriendo (`fase3`). Después: texto y figura de modos para 5.1.1 (Reviewer 1, punto 9).
+- **Pendientes que siguen abiertos:**
+  - dos haces: parámetros sin verificar;
+  - 5.1.2: "change is reduced to the radius";
+  - costo: unificar "linealmente" en el abstract y en las conclusiones con lo de la 5.3 (trabajo cuadrático; tiempo cercano a lineal con $k$ hilos).
 
 ### Sección 6
 

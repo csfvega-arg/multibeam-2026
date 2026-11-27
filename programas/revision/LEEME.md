@@ -8,7 +8,7 @@ Paquetes necesarios: `FFTW`, `JLD2` (y `Statistics`, `DelimitedFiles`, `Printf`,
 | `estacionario_residuo.jl` | Flujo de gradiente de la Sección 5.2 con el residuo $\mathcal R(t)$ de la Observación 3.2(b); también con el dato radial de igual potencia | Reviewer 1, punto 6; Reviewer 2 |
 | `evolucion.jl` | Evolución de un vórtice con cualquier $L$, $R$, $h$ y orden, con perturbación controlada $u_0(1+\varepsilon\cos m\alpha)$ y modos azimutales de $\lvert u\rvert^2$ | Reviewer 1, puntos 7 y 9 |
 | `comparar_espacial.jl` | Compara soluciones guardadas por `evolucion.jl` (distinto $L$ o distinto $R$) en una ventana común | Reviewer 1, punto 7 |
-| `error_cpu.jl` | Error vs. tiempo de cálculo para órdenes 2 a 16, con mediana y desvío de varias repeticiones | Reviewer 1, punto 5 |
+| `error_cpu.jl` | Error vs. tiempo de cálculo (Strang y extrapolación de órdenes 2 a 16), con mediana, mínimo y desvío de varias repeticiones | Reviewer 1, punto 5 |
 
 ## Ejemplos
 
@@ -25,6 +25,15 @@ julia comparar_espacial.jl 10 L512_final.jld2 L128_final.jld2
 # Perturbación controlada del vórtice inestable (modo m = 2, eps = 1e-3)
 julia -t 4 evolucion.jl 256 20 0.5 2.0 2.5 0.01 6 6 1e-3 2 pert_m2
 
-# Error vs. tiempo de cálculo (L = 128, R = 40, z = 5, 3 repeticiones)
-julia -t 8 error_cpu.jl 128 40 5 3 error_cpu.txt
+# Error vs. tiempo de cálculo (L = 128, R = 40, z = 5, 5 repeticiones), con 4 hilos y con 1 hilo
+julia -t 4 error_cpu.jl 128 40 5 5 error_cpu_t4.txt
+julia -t 1 error_cpu.jl 128 40 5 3 error_cpu_t1.txt
 ```
+
+## Figuras
+
+- `figura_residuo/`: Fig. `fig: residual` (residuo estacionario de la Sección 5.2).
+- `figura_error_cpu/`: Fig. `fig: work_precision` (error vs. tiempo, Sección 5.3). Contiene las salidas de
+  `error_cpu.jl` medidas en la nube (Intel Xeon @ 2.10 GHz, 4 núcleos), los `.dat` por método y `error_cpu.tex`
+  (pgfplots). Para rehacerla con mediciones de la i7: correr `error_cpu.jl` con `-t 4`/`-t 8` y `-t 1`, separar
+  por método como en los `.dat` y compilar `error_cpu.tex`.
