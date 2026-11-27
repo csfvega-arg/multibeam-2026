@@ -335,6 +335,15 @@ Scripts en `programas/revision/` (ver `LEEME.md`). Máquina: Intel Xeon @ 2.10 G
     El colapso es en $z\approx2.95$ y $A_2$ llega a 0.1 en $z\approx11$. **Confirmado.**
   - Las demás secciones usan el factor correcto: 5.1.2 (`ModuleEvolutionOneBeam.jl`), dos haces (`ModuleEvolution.jl`) y 5.2 (`ModuloEstacionario.jl`, `G = 2/(...)`).
 
+- **Perturbaciones para el caso de la Fig. 2 ($a=\sqrt2$, modelo correcto; $R=25$, $L=256$, orden 6, $h=0.01$, $z\le14$). En azul en la 5.1.1, con la Fig. `fig: modes` (`graphics/modos_vortice.eps`, fuentes en `programas/revision/figura_modos/`):**
+  - **$A_4$:** lo siembra la grilla ($3\times10^{-5}$). Crece en el autoenfoque ($z\approx3$) pero no pasa de 0.06 antes de la partición; no la produce.
+  - **$A_1,A_2,A_3$:** nacen del redondeo ($10^{-16}$) y crecen exponencialmente después del autoenfoque. El más rápido es $A_2$, con tasa $\approx3.8$.
+  - **Partición en dos** ($A_2=0.1$): $z\approx11.0$. Con $L=384$, $h=0.005$ o $R=37.5$ da 10.2–10.3 (menos de 7 % de cambio). En la Fig. 2 (con $R=20$, $L=512$, orden 12) es $\approx10.5$.
+  - **Perturbación $10^{-3}\cos m\vartheta$:** $A_m=0.1$ en $z\approx3.9$, 2.8 y 3.3 para $m=1,2,3$. Con $m=4$ no cambia nada (partición en 10.5 por $A_2$). Con $m=2$ y $\varepsilon=10^{-5}$, en 4.0; $4.0+\ln(10^{11})/3.8\approx10.7$, coherente con 10.2–11.0.
+  - **Los fragmentos no son vórtices:** la fase da 0 vueltas alrededor de cada pico. Por eso el texto ahora dice "two beams without phase singularity" (en azul).
+  - **Opción (A) aplicada en azul:** el pie de la Fig. 2 dice $a=\sqrt2$. **Falta regenerar las Figs. 2–3** con el módulo correcto (la escala de colores se divide por $\sqrt2$). Si las autoras eligen (B), hay que deshacer ese cambio y rehacer el estudio con $a=2$; esos datos ya están (corridas `fase2`).
+  - El artículo pasó de 35 a 37 páginas con las figuras nuevas de la Sección 5.
+
 ## Pendiente
 
 Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
@@ -384,7 +393,7 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
   - **(B):** mantener $a=2$ y rehacer las figuras. Cambia la dinámica: colapso en 1.7 y partición en 5.5.
   - Ya se volvió a $R=20$ en la 5.1.1. Orden 12 y $h=0.01$, confirmados.
   - Para regenerar con (A): `unstable_vortex_511.jl` con `R = 20.0` y `a = sqrt(2)`. El `evol` de `ModuleEvolutionOneBeam.jl` usa `tsm6_p`: para orden 12, cambiar a `tsm12_p`. Las imágenes van a coincidir con las actuales hasta $z\approx3$ (salvo la escala de colores, dividida por $\sqrt2$). La partición tardía depende del redondeo.
-  - El estudio de perturbaciones para $a=\sqrt2$ está corriendo (`fase3`). Después: texto y figura de modos para 5.1.1 (Reviewer 1, punto 9).
+  - El estudio de perturbaciones para $a=\sqrt2$ ya está en el texto. Si se elige (B), rehacerlo con los datos de $a=2$.
 - **Pendientes que siguen abiertos:**
   - dos haces: parámetros sin verificar;
   - 5.1.2: "change is reduced to the radius";

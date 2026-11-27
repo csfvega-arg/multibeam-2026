@@ -892,7 +892,7 @@ u(\mathbf{r},0) = a \, (x + \mathbf{i} y) \, e^{-r^{2}/\beta^{2}},
 \end{align*}
 with $a\in \mathbb{C}$ and $\beta\in \mathbb{R}$.
 We analyze two distinct cases: the local regime ($\nu \ll 1$), where in the limiting case the system \eqref{eq: evol} corresponds to the cubic nonlinear Schr\"odinger equation; and the nonlocal regime ($\nu \gg 1$).
-In the first case, we observe the instability of the vortex, where the beam breaks up into two vortices.
+In the first case, we observe the instability of the vortex, where the beam breaks up into two {\color{blue}beams without phase singularity}.
 
 Since the initial condition $u(\mathbf{r},0)$ belongs to the subspace $V_{1}$ of vortices we have that $u \in V_{1}$ for all $z$, as seen in \Cref{ss: vortices}.
 In \Cref{fig: beams_vor} it is shown that this symmetry is broken, which can be attributed to the instability of the vortex solution.
@@ -912,7 +912,7 @@ In \Cref{fig: beams_vor} it is shown that this symmetry is broken, which can be 
  \subfigure[$|u|$ at $z = 12.0$]{
  \includegraphics[scale = 0.5]{graphics/beams_05_120.eps}}
  \caption{\label{fig: beams_vor} The initial beam $u(\mathbf{r},0) = a (x + \mathbf{i} y) e^{-r^{2}/\beta^{2}}$ %f(\beta^{-1} r)$
- with  $a = 2$, $\beta = 2.5$.
+ with  {\color{blue}$a = \sqrt{2}$}, $\beta = 2.5$.
  NLC parameters: $\nu = 0.5$, $q = 2$.}
 \end{figure}
 The conservation of the quantities $\mathcal{P}$ and $\mathcal{H}$ is illustrated in \Cref{fig: PyH05}, where the relative variations $\Delta \mathcal{P}/\mathcal{P}_{0}$ and $\Delta \mathcal{H}/\mathcal{H}_{0}$ are plotted. Here, $\Delta \mathcal{P} = \mathcal{P}(u(\cdot,z)) - \mathcal{P}_{0}$ with $\mathcal{P}_{0} = \mathcal{P}(u(\cdot,0))$, and $\Delta \mathcal{H}$ is defined analogously.
@@ -925,6 +925,22 @@ The conservation of the quantities $\mathcal{P}$ and $\mathcal{H}$ is illustrate
  \caption{\label{fig: PyH05}Conservation of total power $\mathcal{P}$ and Hamiltonian function $\mathcal{H}$ for unstable optical vortices ($\nu = 0.5$).}
 \end{figure}
 To carry out the numerical integration, we have considered the square $\Omega = [-R,R] \times [-R,R]$ with $R = 20$ and a grid of $511 \times 511$ points{\color{blue}, a scheme of order $12$ and a step size $h = 0.01$}.
+
+{\color{blue}To determine whether the symmetry breaking is a numerical artifact (due to round-off errors, the anisotropy of the grid, the truncation of the domain or the time discretization), we monitor the azimuthal modes of the intensity
+\begin{align*}
+A_{m}(z) = \frac{\left| \int |u(\mathbf{r},z)|^{2} e^{-\mathbf{i} m \vartheta}\, d\mathbf{r} \right|}{\int |u(\mathbf{r},z)|^{2}\, d\mathbf{r}}, \quad m = 1, \ldots, 4,
+\end{align*}
+where $\vartheta$ is the polar angle of $\mathbf{r}$ and the integrals are computed as sums on the grid. For $u \in V_{1}$, $|u|$ is radial and $A_{m} = 0$. The grid and the discrete flows are invariant under the rotation $g$ of angle $\pi/2$, so in exact arithmetic the discrete solution satisfies $u(g\mathbf{r}) = \mathbf{i}\, u(\mathbf{r})$ and $A_{1} = A_{2} = A_{3} = 0$; only $A_{4}$ does not vanish, since the square grid is not invariant under other rotations. These computations use $R = 25$, $L = 256$, the scheme of order $6$ and $h = 0.01$.
+
+\Cref{fig: modes}(a) shows that $A_{4} \approx 3 \times 10^{-5}$ at $z = 0$; it grows during the strong self-focusing near $z = 3$, but remains below $0.06$ until the beam splits, so the anisotropy of the grid does not produce the splitting. The modes $A_{1}$, $A_{2}$ and $A_{3}$ are seeded by round-off errors, of order $10^{-16}$, and grow exponentially after the self-focusing. The fastest one is $A_{2}$, with rate $\approx 3.8$, and the beam splits into two when $A_{2}$ reaches $10^{-1}$, at $z \approx 11.0$. With $L = 384$, with $h = 0.005$, or with $R = 37.5$ and $L = 384$ (same grid spacing), the splitting occurs at $z \approx 10.2$--$10.3$; that is, it changes by less than $7\%$.
+
+To confirm that the instability is not a numerical artifact, we perturb the initial datum as $u(\mathbf{r},0)\,(1 + \varepsilon \cos(m\vartheta))$, with $\varepsilon = 10^{-3}$ and $m = 1, \ldots, 4$ (\Cref{fig: modes}(b)). The perturbations with $m = 1$, $2$ and $3$ grow, and $A_{m}$ reaches $10^{-1}$ at $z \approx 3.9$, $2.8$ and $3.3$, respectively, whereas with $m = 4$ the mode $A_{4}$ behaves as in the unperturbed computation (it does not exceed $0.06$ before the splitting), and the beam splits again by the growth of $A_{2}$ from round-off errors, at $z \approx 10.5$. For $m = 2$, reducing $\varepsilon$ to $10^{-5}$ delays the splitting to $z \approx 4.0$; for $\varepsilon \approx 10^{-16}$ (the unperturbed computation) the exponential growth rate predicts a further delay of $\ln(10^{11})/3.8 \approx 6.7$, which agrees with the observed values. Therefore, the vortex is unstable, with dominant mode $m = 2$, while the distance at which the instability becomes visible depends logarithmically on the size of the perturbation; in the unperturbed computation, the round-off errors play the role of the perturbation.
+
+\begin{figure}[ht]
+ \centering
+ \includegraphics[width=\textwidth]{graphics/modos_vortice.eps}
+ \caption{\label{fig: modes}Azimuthal modes $A_{m}(z)$ of $|u|^{2}$ for the unstable vortex of \Cref{fig: beams_vor} ($R = 25$, $L = 256$, order $6$, $h = 0.01$). (a) Unperturbed initial datum; the dotted lines show $A_{2}$ for $L = 384$, for $h = 0.005$, and for $R = 37.5$ with $L = 384$. (b) Initial datum perturbed by the factor $1 + \varepsilon \cos(m\vartheta)$ with $\varepsilon = 10^{-3}$ (solid lines, mode $A_{m}$ for each $m$) and with $m = 2$, $\varepsilon = 10^{-5}$ (dashed line); the dotted line is $A_{2}$ for $\varepsilon = 0$.}
+\end{figure}}
 
 
 \subsubsection{Stable optical vortex}

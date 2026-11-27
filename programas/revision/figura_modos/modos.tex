@@ -1,0 +1,29 @@
+\documentclass{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.15}
+\pgfplotsset{md/.style={width=7cm, height=6.2cm, xmin=0, xmax=14, ymin=1e-17, ymax=1,
+  xlabel={$z$}, ylabel={$A_{m}(z)$}, grid=major, ytickten={-16,-12,-8,-4,0},
+  legend cell align=left, legend style={font=\scriptsize, at={(0.5,-0.2)}, anchor=north, legend columns=2}}}
+\begin{document}
+\begin{tikzpicture}
+\begin{semilogyaxis}[md, title={(a) no perturbation}]
+\addplot[gray, densely dotted] table[x=z, y=A2] {sensL.dat};
+\addplot[gray, densely dotted, forget plot] table[x=z, y=A2] {sensh.dat};
+\addplot[gray, densely dotted, forget plot] table[x=z, y=A2] {sensR.dat};
+\addplot[blue, thick] table[x=z, y=A1] {base.dat};
+\addplot[red, thick] table[x=z, y=A2] {base.dat};
+\addplot[teal, thick] table[x=z, y=A3] {base.dat};
+\addplot[orange, thick] table[x=z, y=A4] {base.dat};
+\legend{{$A_{2}$, other $L$, $h$, $R$}, $A_{1}$, $A_{2}$, $A_{3}$, $A_{4}$}
+\end{semilogyaxis}
+\begin{semilogyaxis}[md, xshift=7.6cm, title={(b) perturbation $\varepsilon \cos(m\vartheta)$}, ylabel={}]
+\addplot[blue, thick] table[x=z, y=A1] {m1.dat};
+\addplot[red, thick] table[x=z, y=A2] {m2.dat};
+\addplot[teal, thick] table[x=z, y=A3] {m3.dat};
+\addplot[orange, thick] table[x=z, y=A4] {m4.dat};
+\addplot[red, thick, dashed] table[x=z, y=A2] {m2e5.dat};
+\addplot[red, densely dotted] table[x=z, y=A2] {base.dat};
+\legend{{$A_{1}$, $m=1$}, {$A_{2}$, $m=2$}, {$A_{3}$, $m=3$}, {$A_{4}$, $m=4$}, {$A_{2}$, $m=2$, $\varepsilon=10^{-5}$}, {$A_{2}$, $\varepsilon=0$}}
+\end{semilogyaxis}
+\end{tikzpicture}
+\end{document}

@@ -37,3 +37,7 @@ julia -t 1 error_cpu.jl 128 40 5 3 error_cpu_t1.txt
   `error_cpu.jl` medidas en la nube (Intel Xeon @ 2.10 GHz, 4 núcleos), los `.dat` por método y `error_cpu.tex`
   (pgfplots). Para rehacerla con mediciones de la i7: correr `error_cpu.jl` con `-t 4`/`-t 8` y `-t 1`, separar
   por método como en los `.dat` y compilar `error_cpu.tex`.
+- `figura_modos/`: Fig. `fig: modes` (modos azimutales del vórtice inestable, Sección 5.1.1). `extraer.py` toma las
+  series de `evolucion.jl` (corridas con $a=\sqrt2$, $\nu=0.5$, $\beta=2.5$, $R=25$, $L=256$, orden 6, $h=0.01$, $z\le14$;
+  variantes con $L=384$, $h=0.005$, $R=37.5$; perturbaciones $10^{-3}\cos m\vartheta$ y $10^{-5}\cos 2\vartheta$) y `modos.tex`
+  (pgfplots) arma la figura.
