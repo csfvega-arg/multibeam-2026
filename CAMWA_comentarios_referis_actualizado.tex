@@ -44,11 +44,17 @@
 
 \item In accordance with common journal formatting requirements, the abstract of the paper should be merged into a single paragraph.
 
-\resp{}
+\resp{The abstract now consists of a single paragraph of about 160 words (see also our response to Reviewer~2, general comment~1).}
 
 \item The high-order extrapolated splitting approach used in this manuscript has already been analyzed within a general framework for irreversible semigroup problems in Ref. [9]. The present numerical contribution appears mainly to consist of adapting that framework to the nonlocal liquid-crystal model. The authors should clearly distinguish the existing general theory from the genuinely new contributions of this work, identify the mathematical or computational difficulties specific to the nonlocal model, and provide a more comprehensive comparison with recent high-order methods for nonlocal nonlinear Schr\"odinger equations, gradient flows, and ground-state computations.
 
-\resp{}
+\resp{We thank the referee for this comment. We agree that the convergence of the extrapolated splitting schemes is not new: it was established for irreversible problems in a general framework by De Leo et al.\ (2016), and the revised manuscript now says so explicitly. A new passage in the Introduction (fourth paragraph) separates this general theory from the contributions of the present work:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Analytical.} The existence theory for stationary states is extended from one to several beams; the existence and non-existence regimes are separated by a single critical power $P_{0}$ (Proposition~3.1), whose dependence on the parameters is described in Remark~3.1; and the constrained gradient flow, including its multi-phase version, is shown to be globally well posed and energy-decreasing (Proposition~3.2).
+\item \emph{Numerical.} The general schemes are adapted to the nonlocal model. The difficulties specific to this model are that the material response couples all beams through a nonlocal elliptic equation, that in the gradient flow this response becomes a dynamical variable, and that the power constraint introduces an additional nonlocal term. We decompose the system so that every subproblem is solved exactly in time: the linear parts are diagonal in the sine basis, the nonlinear parts are integrated in closed form at each grid point, and the constraint reduces to a scalar equation (Section~4). Hence no inner iterations or auxiliary integrators are needed, and the temporal accuracy is determined only by the splitting and the extrapolation. The implementation is described in the new Subsection~4.3.
+\end{itemize}
+{\color{red}Regarding the comparison with recent high-order methods for nonlocal nonlinear Schr\"odinger equations, gradient flows and ground-state computations, we have added a discussion to the Introduction [\dots].
+[Pendiente: elegir y verificar las referencias (candidatas: Bao, Jaksch y Markowich 2003; Bao y Du 2004; Antoine, Bao y Besse 2013; Bao, Jiang, Tang y Zhang 2015; Hansen y Ostermann 2009; Castella, Chartier, Descombes y Vilmart 2009), escribir el p\'arrafo en el art\'iculo y completar esta respuesta.]}}
 
 \item Proposition 3.1 establishes existence for $P>P_0$ and nonexistence for $P<P_0$, but it does not address the critical case $P=P_0$. Therefore, the statements in the abstract and conclusion claiming that the gap between the existence and nonexistence regimes has been removed, or that a complete threshold characterization has been obtained, appear too strong. The authors should determine whether the infimum is attained at the critical power. If this cannot be established, the critical case should be explicitly identified as an open issue and the corresponding claims should be moderated.
 
@@ -56,31 +62,79 @@
 
 \item In Eq.~(20), the authors define $w(t)=\sum_{j=1}^{N}\gamma_j|v_j(t)|^2$, but the integral term is written as the convolution of the heat kernel with $|w(t)|^2$. According to Eq.~(19b), the correct source term should be $w(t)$, not $|w(t)|^2$. This discrepancy also affects Eq.~(21) and the subsequent local Lipschitz estimates. The formula should be corrected, and the well-posedness arguments in Propositions 3.2 and 3.3 should be carefully rechecked.
 
-\resp{}
+\resp{We thank the referee for pointing out this error. The source term in the Duhamel formula is $w$, not $|w|^{2}$. Moreover, as also noted by Reviewer~2 (comment~(2)), the heat kernel must be evaluated at $\nu t/2$, since the coefficient of the Laplacian in the equation for $\varphi$ is $\nu/2$. The corrected formula is now Eq.~(16) (Eq.~(20) in the original version):
+\[
+\varphi(t)=e^{-qt}K\big(\tfrac{\nu t}{2}\big)*\varphi_{0}+\int_{0}^{t}e^{-q(t-s)}K\big(\tfrac{\nu(t-s)}{2}\big)*w(s)\,ds,
+\qquad K(\mathbf{r},\tau)=(4\pi\tau)^{-1}e^{-|\mathbf{r}|^{2}/(4\tau)}.
+\]
+The former Eq.~(21), the corresponding formula for $\nabla\varphi$, is no longer needed. We have rechecked the whole well-posedness argument. The $H^{1}$ bound for $\varphi$ now follows from $\|w\|_{L^{1}}+\|\nabla w\|_{L^{1}}\le C\|v\|_{H^{1}}^{2}$ and Young's convolution inequality, and the same estimate applied to $w-\tilde w$ shows that $v\mapsto\varphi$ is locally Lipschitz from $C([0,T],H^{1})$ into $C([0,T],H^{1})$. The nonlinear terms of the equation for $v$ are then locally Lipschitz from $C([0,T],H^{1})$ into $C([0,T],L^{2})$, and a fixed-point argument with the smoothing estimate of the heat semigroup gives a unique local solution, which is smooth for $t>0$. The former Propositions~3.2 (one constraint) and~3.3 (multi-phase case) are now combined in Proposition~3.2, whose proof has been rewritten accordingly.}
 
 \item Table 3 compares execution times of schemes of different orders using the same time step, but does not report their corresponding errors. Consequently, the experiment only measures how cost changes with order; it does not demonstrate a superior accuracy-cost balance or show that higher-order methods permit larger time steps. The authors should provide error-versus-CPU-time curves and compare the methods at equal target accuracy. The number of subflow evaluations, number of parallel workers, number of timing repetitions, and timing variability should also be reported.
 
-\resp{}
+\resp{We agree, and we thank the referee for this suggestion. Table~3 of the original version has been removed and replaced by error-versus-execution-time curves (new Fig.~14, Section~5.3). For the stable vortex of Section~5.1.2 with $L=128$, we compare the Strang splitting with the extrapolated schemes of orders $p=4,6,8,12$ and $16$, with time steps $h=5/2^{j}$, and plot the relative $L^{2}$-error at $z=5$ against the execution time. Section~5.3 now reports:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Subflow evaluations:} a step of order $p=2k$ requires $k(k+1)$ evaluations of each subflow, against two evaluations of $S_{A}$ and one of $S_{B}$ for the Strang splitting.
+\item \emph{Parallel workers:} the curves are given with 4 threads (Fig.~14(a)) and with 1 thread (Fig.~14(b)). With $k$ threads a step takes the time of $2k$ Lie--Trotter substeps, which gives an ideal speed-up $(k+1)/2$; the measured speed-ups with 4 threads are $1.4$, $1.9$, $2.2$, $2.5$ and $2.2$ for $p=4,6,8,12,16$.
+\item \emph{Repetitions and variability:} each time is the median of five runs with 4 threads, and of three runs with 1 thread; the standard deviation is below $15\%$ of the median for all runs longer than $0.5$~s.
+\item \emph{Comparison at equal accuracy:} with 4 threads, an error of about $10^{-6}$ requires $5$~s with the Strang splitting and $0.5$~s or less with the schemes of order $4$ to $12$. For an error of $10^{-8}$, the schemes of order $6$ to $16$ take $1$~s or less, while the Strang splitting would require about $60$~s. For errors of about $10^{-11}$, the schemes of order $8$ and $12$ are the most efficient. The scheme of order $16$ is not more efficient than those of order $8$ and $12$, and its weights amplify round-off errors.
+\end{itemize}
+The statement that higher-order methods allow larger time steps, which was not supported by the original experiments, has been removed, and the claims on the cost in the Abstract, the Introduction and the Conclusions have been revised accordingly. Fig.~14 was computed on a different computer from the other experiments; this is stated in Section~5.3.}
 
 \item The manuscript repeatedly states that system (19) converges to a stationary solution or computes a ground state. However, Proposition 3.2 establishes only global well-posedness, conservation of power, and monotonic decay of the energy. Energy monotonicity alone does not imply convergence of the full trajectory to a single stationary point. The authors should either prove long-time convergence, for example by establishing precompactness, characterizing the omega-limit set, and applying a \L{}ojasiewicz--Simon argument, or weaken the claim to a numerical search for possible stationary states. In the latter case, the decay of the stationary residual should be reported numerically.
 
-\resp{}
+\resp{We agree with the referee: Proposition~3.2 gives global well-posedness, preservation of the constraint and monotone decay of $\mathcal{J}$, but not the convergence of the trajectory, which we have not been able to prove. We have therefore weakened the claims and report the stationary residual numerically, as suggested.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Subsection~3.3 now presents the gradient flow as a way to search for (possibly local) minimizers. Remark~3.2(b) defines the stationary residual $\mathcal{R}(t)=\big(\|\partial_{t}v\|^{2}+\|\partial_{t}\varphi\|^{2}\big)^{1/2}$, the norm of the right-hand side of the flow, which vanishes exactly at stationary solutions. It shows that $\int_{0}^{\infty}\mathcal{R}(t)^{2}\,dt\le\mathcal{J}(v_{0},\varphi_{0})-I_{P}<\infty$, so that $\mathcal{R}(t_{n})\to0$ along a sequence $t_{n}\to\infty$, and it states explicitly that the convergence of the whole trajectory is not proved and that the flow is used as a numerical procedure to search for stationary states.
+\item Section~5.2 reports the decay of the residual (new Fig.~13). For $h=0.005$ it decreases by four orders of magnitude, from $\mathcal{R}(0)\approx3.9\times10^{2}$ to $\mathcal{R}(16)\approx4.2\times10^{-2}$. For larger time steps it stops decreasing at a level that grows with $h$, which shows that this level is a time-discretization error; the spatial error is much smaller (the results for $L=128$ and $L=256$ differ by less than $2\times10^{-5}$ in relative terms).
+\item Section~5.2 also shows that the state reached from the vortex initial datum is not a minimizer: since $v\in V_{1}$, the pair $(|v|,\varphi)\in S_{P}$ has lower energy, and a radial initial datum with the same power reaches $\mathcal{J}\approx-270.0$, against $\mathcal{J}\approx-152.5$ for the vortex.
+\end{itemize}
+{\color{red}The expression ``ground state'' has been removed from the Conclusions. [Pendiente: la Secci\'on~6 todav\'ia dice ``computing the ground state'' y ``to determine the ground state''.]}}
 
 \item The original problem is posed on $\mathbb{R}^2$, whereas the computations truncate it to a bounded domain with homogeneous Dirichlet boundary conditions. The influence of the domain radius $r$ is not quantified, and no genuine spatial-convergence test is provided.
 
-\resp{}
+\resp{We thank the referee. Two new studies have been added to Section~5.3, and their results are collected in the new Table~3.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Spatial convergence.} The stable vortex is computed on $[-40,40]^{2}$ with $L=64$, $128$, $256$ and $512$, using the scheme of order $12$ with $h=0.05$ up to $z=5$, so that the temporal error is negligible. The solutions are evaluated on a common grid through their sine expansions and compared with the one for $L=512$. The relative errors are $8.1\times10^{-4}$, $1.5\times10^{-8}$ and $1.8\times10^{-13}$ for $L=64$, $128$ and $256$, which shows spectral convergence.
+\item \emph{Size of the domain.} The relevant length is that of the nonlocal response, $\ell=\sqrt{\nu/(2q)}\approx11.2$ for $\nu=500$, $q=2$, so $R$ must be several times $\ell$. We compute the stable vortex up to $z=50$ on $[-R,R]^{2}$ with $R=20$, $40$ and $60$ and the same grid spacing, and compare with $R=80$. The relative error of $|u|$ in $[-10,10]^{2}$ is $1.7\times10^{-2}$, $5.4\times10^{-4}$ and $1.7\times10^{-5}$, respectively, and for $R=40$, the value used in Section~5.1.2, the beam width differs by less than $0.3\%$. The phase is more sensitive, because a small change in $\phi$ produces a phase drift that accumulates along $z$; this is also reported.
+\end{itemize}
+In addition, the study of the symmetry breaking in Section~5.1.1 includes changes of the domain and of the resolution (see item~9), Section~5.2 compares $L=128$ and $L=256$ for the stationary computation, and the domain and grid of every example are now stated (see item~8).}
 
 \item Reproducibility and internal consistency should be substantially improved. The authors should provide complete algorithmic pseudocode, including the extrapolation coefficients for arbitrary order, the sequence of subflow evaluations, the parallelization strategy, the stopping criterion for stationary-state computations, and the definition of the stationary residual. Several experiments omit essential parameters such as the time step, domain size, and the constant $c$ in $\hat{\varphi}_0=c|v_0|$.
 
-\resp{}
+\resp{We thank the referee. A new Subsection~4.3 (Implementation) has been added, with two algorithms.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Extrapolation coefficients for arbitrary order:} for a scheme of order $2k$, Eq.~(25) gives $c_{i}=\frac{1}{2}\prod_{l\neq i}\frac{i^{2}}{i^{2}-l^{2}}$, $i=1,\ldots,k$. These are the unique solution of $2\sum_{i}c_{i}=1$ and $\sum_{i}c_{i}\,i^{-2p}=0$, $p=1,\ldots,k-1$, which cancel the first $k-1$ terms of the expansion of the error in even powers of $h$; for $k=2$ they reduce to the weights $-1/6$ and $2/3$ of Fig.~1.
+\item \emph{Sequence of subflow evaluations:} Algorithm~1 gives one step of the method: for $i=1,\ldots,k$, two Lie--Trotter approximations with $i$ substeps of size $h/i$, one in each order, combined with the weights $c_{i}$. Each step requires $k(k+1)$ evaluations of each subflow. Subsection~4.3 also specifies the subflows in each problem: for the gradient flow, $S_{B}$ is in turn approximated by Algorithm~1 applied to $S_{B_{1}}$ and $S_{B_{2}}$ with an integer $k'$, and the overall order is $\min(2k,2k')$.
+\item \emph{Parallelization:} the $2k$ approximations are independent. We use $k$ threads, the $i$-th one computing the two approximations with $i$ substeps, so that the wall-clock time of a step is that of $2k$ Lie--Trotter substeps.
+\item \emph{Stopping criterion and residual:} Algorithm~2 summarizes the computation of stationary states. The integration is carried out up to a prescribed final time $t_{f}$, and convergence is monitored through $\mathcal{P}$, $\mathcal{E}$, $\mathcal{J}$ and the stationary residual $\mathcal{R}(t)$, defined in Remark~3.2(b). We report the whole history of the residual (Fig.~13) instead of stopping at a fixed tolerance, since the attainable value of $\mathcal{R}$ is limited by the time-discretization error (see item~6).
+\item \emph{Initial datum:} $(v_{0},\varphi_{0})$ is chosen with $\mathcal{J}(v_{0},\varphi_{0})<0$ and $P=\mathcal{P}(v_{0})$. Then $\mathcal{E}<0$ along the flow, so the formulas for the subflow $B_{2}$ are defined at every step and deviations from the constraint decay exponentially (Remark~3.2(c)).
+\end{itemize}
+The missing parameters are now given for every experiment:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Section~5.1.1: $[-20,20]^{2}$, $511\times511$ points, scheme of order $12$, $h=0.01$; for the study of the symmetry breaking, $R=25$, $L=256$, order $6$, $h=0.01$.
+\item Section~5.1.2: $[-40,40]^{2}$, $511\times511$ points, order $12$, $h=0.02$.
+\item Section~5.1.3: Gaussian profile, $[-25,25]^{2}$, $255\times255$ points, order $12$, $h=0.04$.
+\item Section~5.2: $[-20,20]^{2}$, $L=128$, Algorithm~2 with $k=4$, $k'=3$, $h=0.01$, $t_{f}=16$, and $c=0.1$ in $\varphi_{0}=c|v_{0}|$, which gives $\mathcal{J}(v_{0},\varphi_{0})<0$.
+\item Section~5.3: all parameters are given in the text and in the captions.
+\end{itemize}
+{\color{red}While checking these parameters against our codes, we found that the computations of Figs.~2--3 and~8--9 had been performed with a version of the code in which the source term of the equation for $\phi$ was divided by~$2$. This is equivalent to solving~(1) with the initial amplitudes divided by $\sqrt{2}$, the computed $|u|$ being multiplied by $\sqrt{2}$. The corresponding values, $a=\sqrt{2}$ in Fig.~2 and $a_{1}=a_{2}=3/\sqrt{2}$ in Fig.~8, are now given in the captions, and these figures have been recomputed with the corrected code. [Pendiente: depende de la decisi\'on (A)/(B) y de regenerar las Figs.~2--3 y~8--9.]}}
 
 \item The perfectly symmetric initial condition in Fig. 2 undergoes symmetry breaking. Attributing this directly to physical instability is insufficient, since the breakup may be triggered by round-off errors, Cartesian-grid anisotropy, boundary truncation, or aliasing. The authors should introduce controlled asymmetric perturbations, measure their growth rates, and perform sensitivity studies with respect to spatial resolution, time step, and domain size.
 
-\resp{}
+\resp{We thank the referee for this important remark. We have added to Section~5.1.1 a study of the symmetry breaking based on the azimuthal modes $A_{m}(z)$ of the intensity $|u|^{2}$ (new Fig.~4). For a vortex, $|u|$ is radial and $A_{m}=0$.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Grid anisotropy.} The grid and the discrete flows are invariant under the rotation of angle $\pi/2$, so in exact arithmetic $A_{1}=A_{2}=A_{3}=0$, and only $A_{4}$ is seeded by the grid. We find $A_{4}\approx3\times10^{-5}$ at $z=0$; it grows during the strong self-focusing near $z=3$ but remains below $0.06$ until the beam splits, so the anisotropy of the grid does not produce the splitting.
+\item \emph{Round-off errors.} The modes $A_{1}$, $A_{2}$ and $A_{3}$ are seeded by round-off errors, of order $10^{-16}$, and grow exponentially after the self-focusing. The fastest one is $A_{2}$, with growth rate $\approx3.8$, and the beam splits into two when $A_{2}$ reaches $10^{-1}$, at $z\approx11.0$.
+\item \emph{Controlled asymmetric perturbations.} Perturbing the initial datum by the factor $1+\varepsilon\cos(m\vartheta)$ with $\varepsilon=10^{-3}$, the mode $A_{m}$ reaches $10^{-1}$ at $z\approx3.9$, $2.8$ and $3.3$ for $m=1$, $2$ and $3$, while for $m=4$ the computation behaves as the unperturbed one. For $m=2$ and $\varepsilon=10^{-5}$ the splitting occurs at $z\approx4.0$. With the growth rate $3.8$, a perturbation of the size of the round-off errors would be delayed by $\ln(10^{11})/3.8\approx6.7$, which agrees with the unperturbed computation. Hence the vortex is unstable, with dominant mode $m=2$, and the round-off errors only determine the distance at which the instability becomes visible.
+\item \emph{Sensitivity to the resolution, the time step and the domain.} With $L=384$, with $h=0.005$, or with $R=37.5$ and the same grid spacing, the splitting occurs at $z\approx10.2$--$10.3$, a change of less than $7\%$; therefore aliasing and the truncation of the domain do not play a significant role.
+\end{itemize}
+We have also checked that the two fragments do not carry a phase singularity, and the text now reads ``breaks up into two beams without phase singularity''. For comparison, in the stable vortex of Section~5.1.2 the modes $A_{m}$ remain below $3\times10^{-4}$ for $0\le z\le50$.
+{\color{red}[Pendiente: este estudio corresponde a $a=\sqrt{2}$ (opci\'on A). Si se elige la opci\'on B, hay que rehacerlo con $a=2$ y cambiar los n\'umeros.]}}
 
 \item Should the computational results be supported by comparisons with physical experiments?
 
-\resp{}
+\resp{{\color{red}The aim of this work is mathematical and numerical: the analysis of the model and the design and validation of efficient schemes for it. A quantitative comparison with experiments would require the physical scales of a specific experimental setup and is beyond the scope of this paper. The model~(1) and its experimental background are reviewed by Assanto and Smyth (2020), and multi-colour nematicons have been observed experimentally (Alberucci et al., 2006; Laudyn et al., 2017). Our numerical examples reproduce configurations considered by Assanto and Smyth (2020), and the results agree with known qualitative features, such as the shadow beam induced in each beam by the other one (Section~5.1.3).
+[Pendiente: decidir esta respuesta. El art\'iculo no se modific\'o en este punto.]}}
 
 \end{enumerate}
 
@@ -95,19 +149,27 @@
 
 \item The manuscript studies a coupled nonlinear Schr\"odinger-elliptic system arising in the modeling of interacting laser beams in nematic liquid crystals. It extends analytical results for stationary solutions from the single-beam case to multiple interacting beams and proposes high-order time-splitting methods combined with spectral discretization. The topic is relevant and the contributions are potentially valuable. However, the manuscript is currently too long, and the abstract is excessively detailed. The main required revision is substantial condensation and tightening of the presentation.
 
-\resp{}
+\resp{We thank the referee for the positive assessment of our work. Following the main request, the presentation has been condensed: the abstract has been rewritten and shortened (comment~1), Section~2 has been reduced to the material used later (comment~3), and Sections~1--3 have been rewritten and shortened (comment~2). The specific comments are addressed below.}
 
 \item The abstract reads more like an extended summary than a concise abstract. It contains too much background, motivation, and general description. Please shorten it to approximately 150--200 words. The abstract should state the problem, the main analytical contributions, the numerical method, and the key findings. Remove repetitive statements and general claims that are not essential.
 
-\resp{}
+\resp{The abstract has been rewritten as a single paragraph of about 160 words (210 words in four paragraphs in the original version). It states the problem, the main analytical result (the critical power $P_{0}$ and its dependence on the parameters), the numerical method and what is new in it with respect to the general framework, and the main numerical findings. Background and general statements have been removed.}
 
 \item The paper is significantly longer than necessary. Please reduce the overall length, ideally by 20--30 percent. Many sections contain standard preliminaries, well-known results, and detailed derivations that can be shortened, summarized, or moved to an appendix. The main focus should be on the novel contributions.
 
-\resp{}
+\resp{We have condensed the manuscript substantially. The Introduction has been shortened by about one third, Section~2 has been reduced to less than one third of its original length (comment~3), and Section~3 has been rewritten with shorter proofs. Altogether, Sections~1--3 are about one third shorter.
+{\color{red}However, the material requested by Reviewer~1 (implementation details and pseudocode, the stationary residual, spatial and domain convergence tests, error-versus-time curves and the study of the symmetry breaking) has been added to Sections~4 and~5, so that the total length has decreased only from 40 to 37 pages.
+[Pendiente: volver a contar despu\'es de condensar las Conclusiones. Para acercarse a la reducci\'on pedida, se podr\'ia pasar parte del material nuevo a un ap\'endice o a material suplementario.]}}
 
 \item Section 2 contains extensive standard material on inequalities, radial and vortex functions, and discrete sine transforms. Much of this material is classical and not specific to the present problem. Please condense this section, keep only what is directly used later, and move standard definitions or inequalities to an appendix or simply cite them.
 
-\resp{}
+\resp{Section~2 has been reduced to less than one third of its original length and now contains only what is used later:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Ladyzhenskaya's inequality~(2), as a particular case of the Gagliardo--Nirenberg inequalities, with a reference, and its consequence~(3) in $L^{3}$;
+\item the basic facts on the discrete sine transform used in Section~4 (the inverse formula, which contained a misprint, has been corrected);
+\item a short description of time-splitting methods.
+\end{itemize}
+The subsection on Young's inequality has been removed, and the inequality is cited where it is used. The material on radial and vortex functions has been moved to Subsection~3.4, where it is used.}
 
 \end{enumerate}
 
@@ -122,11 +184,11 @@
  \]
  Please check it, and add a reference.
 
-\resp{}
+\resp{The equality is correct: for $a,b>0$ and $1/p_{1}+1/p_{2}=1$, the minimum over $t>0$ is attained when $t^{p_{1}+p_{2}}=b^{p_{2}}/a^{p_{1}}$; there, both $t^{p_{1}}a^{p_{1}}$ and $t^{-p_{2}}b^{p_{2}}$ are equal to $ab$, since $p_{1}+p_{2}=p_{1}p_{2}$, and the sum is $ab(1/p_{1}+1/p_{2})=ab$. However, following the general request to shorten Section~2, the subsection on Young's inequality has been removed, since only the standard inequality $ab\le\varepsilon a^{p_{1}}+C_{\varepsilon}b^{p_{2}}$ is used. It is now cited where it is first used (Evans, \emph{Partial Differential Equations}, Appendix~B.2), and Young's inequality for convolutions is cited from Lieb and Loss, \emph{Analysis}, Theorem~4.2.}
 
 \item I think it should be $K(\frac{\nu t}{2})$ instead of $K(\nu t)$ in (20) and hence other places as the coefficient appearing with $\Delta$ in (19b) is $\frac{\nu}{2}$. Please check it with your notations, and correct accordingly.
 
-\resp{}
+\resp{We thank the referee; this is correct. The kernel is now $K(\nu t/2)$ in Eq.~(16) (Eq.~(20) in the original version), and the source term has also been corrected to $w$, as pointed out by Reviewer~1 (item~4). The norm of the kernel used in the estimates is now $\|K(\tau)\|_{L^{2}}=(8\pi\tau)^{-1/2}$. See our response to Reviewer~1, item~4.}
 
 \item In Proposition 3.1, the authors didn't discuss the case of $P=P_0$. It is suggested to include this or add a remark why it's not included. Furthermore, the authors claim that they characterize the threshold $P_0$, however a dependence on the given coefficients isn't established.
 
@@ -134,15 +196,28 @@
 
 \item p.~6: $V_{n_1}V_{n_2}=V_{n_1+n_2}$ -- is it $u\in V_{n_1}$, $v\in V_{n_2}$, then $uv\in V_{n_1+n_2}$, and other way also? I think an equality of the spaces under a product operation has not been defined and is not generally true in that sense. If so, replace it by an inclusion statement and define the product notation explicitly.
 
-\resp{}
+\resp{The referee is right: an equality of spaces under the product had not been defined, and only the inclusion holds. Since this property is not used anywhere in the paper, the statement has been removed. The vortex spaces are now defined in Subsection~3.4, $V_{n}=\{u:u(\mathbf{r})=(x+\mathbf{i}y)^{n}\check{u}(r)\}$, together with the characterization $u\in V_{n}$ if and only if $u(g\mathbf{r})=e^{\mathbf{i}n\alpha}u(\mathbf{r})$ for every rotation $g$ of angle $\alpha$, with a proof of the converse. We have also added a comment on the case $n<0$, in which the radial part may compensate the singularity of $(x+\mathbf{i}y)^{n}$ at the origin.}
 
 \item The abstract explicitly says that convergence of the schemes was ``previously established in a general framework.'' That is fine, but then the paper's novelty should be made explicit: What exactly is new here?
 
-\resp{}
+\resp{We thank the referee. A new passage in the Introduction (fourth paragraph) makes the novelty explicit, and the abstract states it briefly. On the analytical side, we extend the existence theory for stationary states to several beams and show that the existence and non-existence regimes are separated by a single critical power (Proposition~3.1). On the numerical side, the convergence of the schemes is known from the general framework of De Leo et al.\ (2016); what is new is their adaptation to the nonlocal model, through a decomposition in which every subproblem, including the power constraint of the gradient flow, is solved exactly in time (Section~4). The implementation is described in the new Subsection~4.3. See also our response to Reviewer~1, item~2.}
 
 \item Please read the entire manuscript very carefully as there are many typos and inconsistencies with notations.
 
-\resp{}
+\resp{We have carefully revised the whole manuscript. Besides the corrections listed in the minor comments, we have corrected, among others:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item the kernel and the source term in Eq.~(16) (comment~(2) and Reviewer~1, item~4);
+\item the summation indices in the inverse discrete sine transform (Section~2.2);
+\item in Section~4, the sign in the solution of the linear subproblem for $\widehat{\varphi}$, a superfluous index $j$, a statement attributing the conservation of $|u_{j}|^{2}$ to the wrong subproblem, the formula for $\widehat{\phi}$, and $\phi$ instead of $\varphi$ in the subproblem $B_{2}$.
+\end{itemize}
+The notation has also been made consistent:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $\|\cdot\|$ and $\langle\cdot,\cdot\rangle$ are now fixed at the beginning of Section~3;
+\item the radial profile of a vortex is denoted by $\check{u}$, since $u^{*}$ is used for the symmetric-decreasing rearrangement;
+\item the rotation angle is denoted by $\alpha$, since $\theta=\pi/(2R)$ is used in the discrete sine transform;
+\item the time step in Section~4 is denoted by $h$ (it was denoted by $z$, the propagation variable);
+\item the propagation variable $z$ and the artificial time $t$ of the gradient flow are distinguished explicitly (see also Reviewer~3, comment~2).
+\end{itemize}}
 
 \end{enumerate}
 
@@ -152,55 +227,56 @@
 
 \item p.~1: in title correct the country, `Agentina' to `Argentina' inn three places.
 
-\resp{}
+\resp{{\color{red}Corrected. [Pendiente: las afiliaciones corregidas est\'an comentadas en el \texttt{.tex}; hay que descomentarlas.]}}
 
 \item p.~1: Correct `Departamento de Matematica' to `Departamento de Matem\'atica' and `Instituto de Calculo' to `Instituto de C\'alculo'.
 
-\resp{}
+\resp{{\color{red}Corrected. [Pendiente: \'idem, descomentar las afiliaciones.]}}
 
 \item p.~2: the authors should use MSC 2020 instead of 2008 MSC.
 
-\resp{}
+\resp{Done. We now use the MSC 2020 codes 35Q55, 76A15, 35A15 and 65M70.}
 
 \item p.~6, please define or state -- what is $SO(2)$.
 
-\resp{}
+\resp{$\mathrm{SO}(2)$ is now defined as the group of rotations of $\mathbb{R}^{2}$ at the beginning of Subsection~3.4, where the vortex functions are introduced.}
 
 \item p.~15, line 2: Change `reescaling' to `rescaling'.
 
-\resp{}
+\resp{Corrected (proof of Proposition~3.1).}
 
 \item p.~15, lines 9--10: Change `Gagliardo Niremberg's' to `Gagliardo-Nirenberg' (it's `n' not `m'), `Young Inequality' to `Young's inequality'.
 
-\resp{}
+\resp{Corrected. The subsection is now entitled ``Gagliardo--Nirenberg inequalities'', and ``Young's inequality'' is used throughout.}
 
 \item p.~19: the sentence `\ldots{} is locally Lipschitz continuous application' seems to be awkward. Correct it.
 
-\resp{}
+\resp{The sentence has been rewritten. It now reads ``the map $v\mapsto\varphi$, from $C([0,T],H^{1}(\mathbb{R}^{2},\mathbb{C}^{N}))$ into $C([0,T],H^{1}(\mathbb{R}^{2}))$, is locally Lipschitz'' (proof of Proposition~3.2).}
 
 \item p.~22: Change `a (maybe local) minimum' to `a (possibly local) minimum'.
 
-\resp{}
+\resp{Corrected: ``(possibly local) minimizers'' (Subsection~3.3).}
 
 \item p.~26, line 3: I think $M$ should be replaced by $N$ as it denotes the number of beams, see (1).
 
-\resp{}
+\resp{Corrected; the statement now reads $\gamma_{j}=\gamma$ for $j=1,\ldots,N$ (Subsection~4.2).}
 
 \item Throughout the manuscript, the authors frequently use `from where we obtain\ldots'. Much more natural is `hence,' `which yields,' `therefore,' `so that', etc.
 
-\resp{}
+\resp{We thank the referee. All occurrences of ``from where'' have been replaced by ``hence'', ``which yields'', ``so that'' or similar expressions, or the sentences have been rewritten.}
 
 \item p.~33: what does `the radius of the solution stabilizes\ldots' mean?
 
-\resp{}
+\resp{The sentence was imprecise. It now refers to the beam width $r_{x}$ defined in Section~5.1.2: in the computation of Section~5.2, $r_{x}$ tends to a constant value (Fig.~10), which suggests that the flow approaches a stationary state. The convergence of the flow is now assessed through the stationary residual (Fig.~13; see our response to Reviewer~1, item~6).}
 
 \item p.~38: `\ldots this work are formulated in a general spatial dimension $N$', $N$ is used to denote the number of beams in p.~2.
 
-\resp{}
+\resp{{\color{red}We thank the referee. The analysis is carried out in $\mathbb{R}^{2}$, and the sentence was incorrect; this paragraph of the Conclusions has been rewritten, and $N$ now denotes only the number of beams.
+[Pendiente: la Secci\'on~6 todav\'ia dice ``general spatial dimension $N$''; hay que reescribir ese p\'arrafo.]}}
 
 \item Please maintain the uniformness in the references. In some references, titles are emphasized and in some cases not.
 
-\resp{}
+\resp{{\color{red}The references have been unified: [\dots]. [Pendiente: unificar el formato de las referencias, en particular los t\'itulos con y sin \'enfasis.]}}
 
 \end{enumerate}
 
@@ -214,7 +290,8 @@ I have not carefully read every paragraph, but at least the following points req
 
 \item Some parts of the paper are rather verbose and need to be further condensed. For example, the Abstract; the Introduction section (p.~5, from ``The structure of this paper is as follows:'' through the comparison of execution times for different temporal orders); and the Conclusions. The structure and language of the above sections can be condensed and optimized.
 
-\resp{}
+\resp{We thank the referee. The abstract has been rewritten as a single paragraph of about 160 words (see our response to Reviewer~2, general comment~1), and the paragraph on the structure of the paper in the Introduction has been reduced to a few lines.
+{\color{red}The Conclusions have also been condensed. [Pendiente: condensar la Secci\'on~6 (hoy tiene unas 600 palabras). Sugerencia: actualizar tambi\'en el final del p\'arrafo de estructura, que todav\'ia habla de ``a comparison of execution times for different temporal orders''.]}}
 
 \item Some important conclusions or well-known mathematical formulas should be supported with references, so that readers can understand the origin of these conclusions.
  \par\smallskip\textbf{Page 6:} Section~2.1, Young's inequality, including the displayed identity
@@ -225,17 +302,26 @@ I have not carefully read every paragraph, but at least the following points req
  \par\smallskip\textbf{Page 7:} Section~2.3, Gagliardo--Nirenberg inequalities, including the inequality and the derivation of Ladyzhenskaya's inequality. The annotated comment reads: ``G-N inequalities is classic, show the references.''
  \par\smallskip The time variable is denoted by $z$ on page~9, while in another formula it is denoted by $t$ in the section on page~17.
 
-\resp{}
+\resp{We thank the referee.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Young's inequality:} the subsection has been removed (see our response to Reviewer~2, comment~(1)). The inequality is now cited where it is used (Evans, \emph{Partial Differential Equations}, Appendix~B.2), and Young's inequality for convolutions is cited from Lieb and Loss, \emph{Analysis}, Theorem~4.2.
+\item \emph{Gagliardo--Nirenberg inequalities:} Section~2.1 now contains only Ladyzhenskaya's inequality, stated as a particular case of the Gagliardo--Nirenberg inequalities with a reference (Cazenave, \emph{Semilinear Schr\"odinger Equations}, 2003), and the inequality in $L^{3}$ that follows from it by interpolation.
+\item \emph{Time variable:} $z$ is the propagation variable of the evolution problem~(1), and $t$ is the artificial time of the gradient flow~(13), which is used to compute stationary states. This is now stated explicitly after~(13). Moreover, the time step in Section~4.1, previously denoted by $z$, is now denoted by $h$.
+\end{itemize}}
 
 \item Some notations are used in a somewhat inconsistent manner, and the authors are advised to check them.
  \par\smallskip\textbf{Page 6:} In the statement ``If $g\in SO(2)$ is a rotation by angle $\theta$, then $u(gr)=e^{in\theta}u(r)$'', the displayed relation is annotated with ``Please check it.''
  \par\smallskip\textbf{Page 12:} In Section~3.2 (Stationary Problem), the phrase ``solutions $(v,\varphi)$ of the stationary problem'' is annotated with ``Please check if it is OK.
 
-\resp{}
+\resp{We thank the referee.
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item The relation on page~6 is correct: if $u(\mathbf{r})=(x+\mathbf{i}y)^{n}\check{u}(r)$ and $g$ is the rotation of angle $\alpha$, then $x+\mathbf{i}y$ is multiplied by $e^{\mathbf{i}\alpha}$, so $u(g\mathbf{r})=e^{\mathbf{i}n\alpha}u(\mathbf{r})$. In the revised version (Subsection~3.4), it is stated as a characterization of $V_{n}$, with a proof of the converse. The angle is now denoted by $\alpha$, since $\theta=\pi/(2R)$ is used in the discrete sine transform, and $\mathrm{SO}(2)$ is defined.
+\item On page~12, the phrase referred to $(v,\varphi)$ before these functions had been defined. Subsection~3.2 now first introduces the stationary solutions $u_{j}(\mathbf{r},z)=e^{\mathbf{i}\omega z}v_{j}(\mathbf{r})$, $\phi(\mathbf{r},z)=\varphi(\mathbf{r})$, and then states the system~(9) satisfied by the pair $(v,\varphi)$.
+\end{itemize}}
 
 \item The formatting of the references also needs to be unified according to the journal's requirements.
 
-\resp{}
+\resp{{\color{red}The format of the references has been unified according to the journal's requirements. [Pendiente: unificar el formato; ver tambi\'en el comentario menor~(13) del Reviewer~2.]}}
 
 \end{enumerate}
 

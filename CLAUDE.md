@@ -37,7 +37,7 @@ Este archivo resume el trabajo hecho en conversaciones anteriores. Las respuesta
   - tocar solo lo pedido;
   - conservar todas las etiquetas `\label` que se referencian en otras secciones;
   - no inventar referencias bibliográficas.
-- **Compilación:** las sesiones en la nube no traen LaTeX, pero se puede instalar con `apt-get install texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-publishers texlive-science texlive-bibtex-extra`. Compilar en una copia fuera del repo (para no dejar archivos auxiliares). Al 20/11/2026 compila sin errores ni referencias indefinidas.
+- **Compilación:** las sesiones en la nube no traen LaTeX, pero se puede instalar con `apt-get install texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-publishers texlive-science texlive-bibtex-extra lmodern` (`lmodern` hace falta para la carta). Compilar en una copia fuera del repo (para no dejar archivos auxiliares). Al 20/11/2026 compila sin errores ni referencias indefinidas.
 - **Paquetes agregados al preámbulo** (sin azul, porque es el preámbulo): `algorithm` y `algpseudocode`, antes de `cleveref`, con `\renewcommand{\algorithmicrequire}{\textbf{Input:}}`.
 
 ---
@@ -423,7 +423,28 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
 
 ## Carta de respuesta (`CAMWA_comentarios_referis_actualizado.tex`)
 
-- **Respondidos:** Reviewer 1, ítem 3, y Reviewer 2, ítem (3). El resto de los `\resp{}` está vacío.
+- **Estado al 28/11/2026:** están redactadas las 37 respuestas. Compila sin errores (12 páginas).
+  - Las de Reviewer 1, ítem 3, y Reviewer 2, ítem (3), son anteriores y no se tocaron.
+  - Las respuestas citan la numeración de la versión revisada actual (por ejemplo, Prop. 3.2, Obs. 3.2(b), ec. (16), (25), Subsección 4.3, Algoritmos 1–2, Figs. 4, 13 y 14, Cuadro 3). Si cambia la numeración, hay que revisarlas.
+  - Lo que depende de algo pendiente está en **rojo** (`{\color{red} ...}`), con una nota en castellano entre corchetes para las autoras. Hay que borrar esas notas antes de enviar.
+- **Partes en rojo:**
+  - Reviewer 1, punto 2: comparación con métodos recientes de alto orden (faltan las referencias y el párrafo en el artículo).
+  - Reviewer 1, punto 6: quitar "ground state" de las Conclusiones.
+  - Reviewer 1, punto 8: aviso del $\varphi$ a la mitad en las Figs. 2–3 y 8–9 (depende de la opción (A)/(B) y de regenerar las figuras).
+  - Reviewer 1, punto 9: el estudio de modos es para $a=\sqrt2$ (opción A).
+  - Reviewer 1, punto 10: respuesta propuesta sobre experimentos; falta que la decidan las autoras.
+  - Reviewer 2, general 2 (longitud): el artículo pasó solo de 40 a 37 páginas.
+  - M1–M2: las afiliaciones están comentadas.
+  - M12: "general spatial dimension $N$" en las Conclusiones.
+  - M13 y Reviewer 3, punto 4: formato de las referencias.
+  - Reviewer 3, punto 1: condensar las Conclusiones.
+- **Longitud** (palabras separadas por espacios, fórmulas incluidas; mismo método que el ~11 240 de antes):
+  - original: 11 228, 40 páginas;
+  - actual: 10 830, 37 páginas (−3.5 %).
+  - Por partes: las Secciones 1–3 con el abstract pasaron de 7231 a 4496 (−38 %); las Secciones 4–6, de 3942 a 6279 (+59 %), por lo que pidió el Reviewer 1.
+  - Para acercarse al 20–30 % pedido: condensar las Conclusiones y pasar material de la Sección 5 a un apéndice o a material suplementario.
+- **Página citada por los referís:** coincide con la de la compilación del original (40 páginas): "radius stabilizes" en la p. 33, "dimension $N$" en la p. 38 y $M$ en la p. 26.
+- **Párrafo de estructura de la introducción:** todavía habla de "a comparison of execution times for different temporal orders". Conviene actualizarlo, porque la 5.3 ahora compara error y tiempo, y estudia la convergencia espacial.
 - **Novedad:** responder juntos el punto 2 del Reviewer 1 y el ítem (5) del Reviewer 2. Se puede citar el párrafo nuevo en azul de la introducción.
 - **Núcleo de (20):** para el ítem (2) del Reviewer 2 y el punto 4 del Reviewer 1, la fórmula correcta es:
   $$\varphi(t)=e^{-qt}K(\tfrac{\nu t}{2})*\varphi_0+\int_0^t e^{-q(t-s)}K(\tfrac{\nu(t-s)}{2})*w(s)\,ds,\qquad K(\mathbf r,\tau)=(4\pi\tau)^{-1}e^{-|\mathbf r|^2/(4\tau)}.$$
