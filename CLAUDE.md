@@ -340,14 +340,14 @@ Scripts en `programas/revision/` (ver `LEEME.md`). Máquina: Intel Xeon @ 2.10 G
     El colapso es en $z\approx2.95$ y $A_2$ llega a 0.1 en $z\approx11$. **Confirmado.**
   - Usan el factor correcto la 5.1.2 (`ModuleEvolutionOneBeam.jl`) y la 5.2 (`ModuloEstacionario.jl`, `G = 2/(...)`). **El ejemplo de dos haces (5.1.3) también se hizo con $\varphi$ a la mitad** (ver arriba): equivale al modelo correcto con $a_1=a_2=3/\sqrt2$.
 
-- **Perturbaciones para el caso de la Fig. 2 ($a=\sqrt2$, modelo correcto; $R=25$, $L=256$, orden 6, $h=0.01$, $z\le14$). En azul en la 5.1.1, con la Fig. `fig: modes` (`graphics/modos_vortice.eps`, fuentes en `programas/revision/figura_modos/`):**
+- **Perturbaciones para el caso de la Fig. 2 ($a=\sqrt2$, modelo correcto; $R=25$, $L=256$, orden 6, $h=0.01$, $z\le14$).** El 30/11/2026, a pedido de la autora, la 5.1.1 quedó con un solo párrafo en azul: la definición de $A_m$ (con la aclaración $A_{-m}=A_m$, porque $|u|^2$ es real), la siembra por la grilla y por el redondeo, la tasa de $A_2$ ($\approx3.8$), la partición en $z\approx11$ (cambia menos del 7 % con $L$, $h$ o $R$) y la perturbación $\varepsilon\cos2\vartheta$ (partición en 2.8 y 4.0). La Fig. `fig: modes` (`graphics/modos_vortice.eps`, fuentes en `programas/revision/figura_modos/`) quedó comentada con `%`; para restaurarla, descomentarla. Los detalles completos siguen en la respuesta al punto 9 del Reviewer 1 en la carta. Resultados:
   - **$A_4$:** lo siembra la grilla ($3\times10^{-5}$). Crece en el autoenfoque ($z\approx3$) pero no pasa de 0.06 antes de la partición; no la produce.
   - **$A_1,A_2,A_3$:** nacen del redondeo ($10^{-16}$) y crecen exponencialmente después del autoenfoque. El más rápido es $A_2$, con tasa $\approx3.8$.
   - **Partición en dos** ($A_2=0.1$): $z\approx11.0$. Con $L=384$, $h=0.005$ o $R=37.5$ da 10.2–10.3 (menos de 7 % de cambio). En la Fig. 2 (con $R=20$, $L=512$, orden 12) es $\approx10.5$.
   - **Perturbación $10^{-3}\cos m\vartheta$:** $A_m=0.1$ en $z\approx3.9$, 2.8 y 3.3 para $m=1,2,3$. Con $m=4$ no cambia nada (partición en 10.5 por $A_2$). Con $m=2$ y $\varepsilon=10^{-5}$, en 4.0; $4.0+\ln(10^{11})/3.8\approx10.7$, coherente con 10.2–11.0.
   - **Los fragmentos no son vórtices:** la fase da 0 vueltas alrededor de cada pico. Por eso el texto ahora dice "two beams without phase singularity" (en azul).
   - **Opción (A) aplicada en azul:** el pie de la Fig. 2 dice $a=\sqrt2$. **Falta regenerar las Figs. 2–3** con el módulo correcto (la escala de colores se divide por $\sqrt2$). Si las autoras eligen (B), hay que deshacer ese cambio y rehacer el estudio con $a=2$; esos datos ya están (corridas `fase2`).
-  - El artículo pasó de 35 a 37 páginas con las figuras nuevas de la Sección 5.
+  - El artículo pasó de 35 a 37 páginas con las figuras nuevas de la Sección 5, y a 36 al quitar la figura de los modos.
 
 ## Pendiente
 
@@ -425,22 +425,22 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
 
 - **Estado al 28/11/2026:** están redactadas las 37 respuestas. Compila sin errores (12 páginas).
   - Las de Reviewer 1, ítem 3, y Reviewer 2, ítem (3), son anteriores y no se tocaron.
-  - Las respuestas citan la numeración de la versión revisada actual (por ejemplo, Prop. 3.2, Obs. 3.2(b), ec. (16), (25), Subsección 4.3, Algoritmos 1–2, Figs. 4, 13 y 14, Cuadro 3). Si cambia la numeración, hay que revisarlas.
+  - Las respuestas citan la numeración de la versión revisada actual (por ejemplo, Prop. 3.2, Obs. 3.2(b), ec. (16), (25), Subsección 4.3, Algoritmos 1–2, Figs. 12 (residuo) y 13 (error vs. tiempo), Cuadro 3). Si cambia la numeración, hay que revisarlas. El 30/11/2026 se renumeraron las figuras porque se quitó la de los modos.
   - Lo que depende de algo pendiente está en **rojo** (`{\color{red} ...}`), con una nota en castellano entre corchetes para las autoras. Hay que borrar esas notas antes de enviar.
 - **Partes en rojo:**
   - Reviewer 1, punto 2: comparación con métodos recientes de alto orden (faltan las referencias y el párrafo en el artículo).
   - Reviewer 1, punto 6: quitar "ground state" de las Conclusiones.
-  - Reviewer 1, punto 8: aviso del $\varphi$ a la mitad en las Figs. 2–3 y 8–9 (depende de la opción (A)/(B) y de regenerar las figuras).
+  - Reviewer 1, punto 8: aviso del $\varphi$ a la mitad en las Figs. 2–3 y 7–8 (depende de la opción (A)/(B) y de regenerar las figuras).
   - Reviewer 1, punto 9: el estudio de modos es para $a=\sqrt2$ (opción A).
   - Reviewer 1, punto 10: respuesta propuesta sobre experimentos; falta que la decidan las autoras.
-  - Reviewer 2, general 2 (longitud): el artículo pasó solo de 40 a 37 páginas.
+  - Reviewer 2, general 2 (longitud): el artículo pasó solo de 40 a 36 páginas.
   - M1–M2: las afiliaciones están comentadas.
   - M12: "general spatial dimension $N$" en las Conclusiones.
   - M13 y Reviewer 3, punto 4: formato de las referencias.
   - Reviewer 3, punto 1: condensar las Conclusiones.
 - **Longitud** (palabras separadas por espacios, fórmulas incluidas; mismo método que el ~11 240 de antes):
   - original: 11 228, 40 páginas;
-  - actual: 10 830, 37 páginas (−3.5 %).
+  - actual (28/11): 10 830, 37 páginas (−3.5 %). Desde el 30/11, sin la figura de los modos y con la 5.1.1 resumida: 36 páginas.
   - Por partes: las Secciones 1–3 con el abstract pasaron de 7231 a 4496 (−38 %); las Secciones 4–6, de 3942 a 6279 (+59 %), por lo que pidió el Reviewer 1.
   - Para acercarse al 20–30 % pedido: condensar las Conclusiones y pasar material de la Sección 5 a un apéndice o a material suplementario.
 - **Página citada por los referís:** coincide con la de la compilación del original (40 páginas): "radius stabilizes" en la p. 33, "dimension $N$" en la p. 38 y $M$ en la p. 26.
