@@ -309,6 +309,7 @@ Scripts en `programas/revision/` (ver `LEEME.md`). Máquina: Intel Xeon @ 2.10 G
   - Aceleración con 4 hilos frente a 1: 1.4, 1.9, 2.2, 2.5 y 2.2 para $p=4,6,8,12,16$. Los ideales son $(k+1)/2$ = 1.5, 2 y 2.5 para $k\le4$.
   - Desvío estándar menor que el 15 % de la mediana en las corridas de más de 0.5 s.
   - **Conviene repetir la medición en la i7** con el mismo script (el texto aclara en qué máquina se midió).
+  - **El 01/12/2026, a pedido de la autora, se acortó el párrafo final de la 5.3** (antes de las Conclusiones; 274 → 168 palabras, en azul). Se sacaron el paso $h\approx8\times10^{-4}$ de Strang, la comparación con el orden 4 en $10^{-8}$, la repetición del trabajo cuadrático y la deducción del speed-up ideal (que ya está en la 4.3). Quedan los tiempos a igual precisión, lo del orden 16, que con 1 hilo las conclusiones son las mismas, y los speed-ups medidos frente al ideal $(k+1)/2$.
 - **Convergencia espacial (Reviewer 1, punto 7), en azul en la 5.3, Cuadro `tab: space`:** $R=40$, orden 12, $h=0.05$, $z=5$, contra $L=512$. Error relativo: $8.1\times10^{-4}$ ($L=64$), $1.5\times10^{-8}$ (128), $1.8\times10^{-13}$ (256). Convergencia espectral.
 - **Dominio (Reviewer 1, punto 7), en el mismo cuadro:** vórtice estable hasta $z=50$, $\delta=0.3125$, orden 6, $h=0.1$, contra $R=80$.
 
