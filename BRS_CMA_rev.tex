@@ -1165,22 +1165,36 @@ resolutions considered.
 This confirms that the expected temporal accuracy is recovered and that the
 numerical results lie within the asymptotic convergence regime.
 
-{\color{blue}To measure the spatial error, we compute the solution on $[-40,40]^{2}$ with $L = 64$, $128$, $256$ and $512$, using the scheme of order $12$ with $h = 0.05$ up to $z = 5$, so that the temporal error is negligible. The solutions are evaluated on a common uniform grid of $201 \times 201$ points by means of their expansions in the basis $\psi_{\lambda,\mu}$ (\Cref{se: DST}) and compared with the solution for $L = 512$. The relative $L^{2}$-errors are reported in \Cref{tab: space}: the error decays spectrally with $L$, and $L = 128$ already gives an error of order $10^{-8}$.
+{\color{blue}To measure the spatial error, we compute the solution on $[-40,40]^{2}$ with $L = 64$, $128$, $256$ and $512$, using the scheme of order $12$ with $h = 0.05$ up to $z = 5$, so that the temporal error is negligible. The solutions are evaluated on a uniform grid of $201 \times 201$ points covering the whole domain, by means of their expansions in the basis $\psi_{\lambda,\mu}$ (\Cref{se: DST}), and compared with the solution for $L = 512$. The relative $L^{2}$-errors of $u$ at $z = 5$ are reported in \Cref{tab: space}(a): the error decays spectrally with $L$, and $L = 128$ already gives an error of order $10^{-8}$.
 
-The size of the domain is limited by the nonlocal response: by \eqref{eq: evol}, $\phi$ decays as $e^{-r/\ell}$ outside the beam, with $\ell = \sqrt{\nu/(2q)} \approx 11.2$ for $\nu = 500$ and $q = 2$, so that $R$ must be several times $\ell$. To quantify this effect, we compute the stable vortex up to $z = 50$ on $[-R,R]^{2}$ with $R = 20$, $40$, $60$ and $80$, keeping the grid spacing $\delta = 0.3125$ (scheme of order $6$, $h = 0.1$), and compare each solution with the one for $R = 80$. \Cref{tab: space} shows the relative error of $|u|$ at $z = 50$ in $[-10,10]^{2}$ and the maximum relative deviation of the beam width $r(z)$ of \Cref{subsub: stable_vortex} for $0 \le z \le 50$. Both decrease rapidly with $R$; for $R = 40$, the value used in \Cref{subsub: stable_vortex}, the beam width differs by less than $0.3\%$. The phase is more sensitive, since a small change in $\phi$ produces a phase drift that accumulates along $z$: the relative error of $u$ at $z = 50$ is $6.6 \times 10^{-2}$ for $R = 40$ and $1.5 \times 10^{-3}$ for $R = 60$.
+The size of the domain is limited by the nonlocal response: by \eqref{eq: evol}, $\phi$ decays as $e^{-r/\ell}$ outside the beam, with $\ell = \sqrt{\nu/(2q)} \approx 11.2$ for $\nu = 500$ and $q = 2$, so that $R$ must be several times $\ell$. To quantify this effect, we compute the stable vortex up to $z = 50$ on $[-R,R]^{2}$ with $R = 20$, $40$, $60$ and $80$, keeping the grid spacing $\delta = 0.3125$ (scheme of order $6$, $h = 0.1$), and compare each solution with the one for $R = 80$. Since the domains are different, the solutions are compared as above, but on $[-10,10]^{2}$, which contains the beam and is contained in all the domains. \Cref{tab: space}(b) shows the relative $L^{2}$-errors of $u$ and of $|u|$ at $z = 50$, and the maximum relative deviation of the beam width $r(z)$ of \Cref{subsub: stable_vortex} for $0 \le z \le 50$. The errors of $|u|$ and of $r(z)$ decrease rapidly with $R$; for $R = 40$, the value used in \Cref{subsub: stable_vortex}, the beam width differs by less than $0.3\%$. The phase is more sensitive, since a small change in $\phi$ produces a phase drift that accumulates along $z$; this is why the error of $u$ is much larger than that of $|u|$.
 
 \begin{table}[ht]
 \centering
-\begin{tabular}{cc@{\qquad}ccc}
+\color{blue}
+(a)\\[2pt]
+\begin{tabular}{cc}
 \toprule
-$L$ & Error at $z = 5$ & $R$ & Error of $|u|$ at $z = 50$ & Deviation of $r(z)$ \\
+$L$ & Error of $u$ \\
 \midrule
-$64$  & $8.1 \times 10^{-4}$  & $20$ & $1.7 \times 10^{-2}$ & $1.7 \times 10^{-2}$ \\
-$128$ & $1.5 \times 10^{-8}$  & $40$ & $5.4 \times 10^{-4}$ & $2.3 \times 10^{-3}$ \\
-$256$ & $1.8 \times 10^{-13}$ & $60$ & $1.7 \times 10^{-5}$ & $2.6 \times 10^{-4}$ \\
+$64$  & $8.1 \times 10^{-4}$ \\
+$128$ & $1.5 \times 10^{-8}$ \\
+$256$ & $1.8 \times 10^{-13}$ \\
 \bottomrule
 \end{tabular}
-\caption{\label{tab: space}Left: relative $L^{2}$-error for different spatial resolutions $L$ on $[-40,40]^{2}$, with respect to $L = 512$. Right: relative errors for different domains $[-R,R]^{2}$ with the same grid spacing, with respect to $R = 80$.}
+
+\medskip
+(b)\\[2pt]
+\begin{tabular}{cccc}
+\toprule
+$R$ & Error of $u$ & Error of $|u|$ & Deviation of $r(z)$ \\
+\midrule
+$20$ & $2.0$ & $1.7 \times 10^{-2}$ & $1.7 \times 10^{-2}$ \\
+$40$ & $6.6 \times 10^{-2}$ & $5.4 \times 10^{-4}$ & $2.3 \times 10^{-3}$ \\
+$60$ & $1.5 \times 10^{-3}$ & $1.7 \times 10^{-5}$ & $2.6 \times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\caption{\label{tab: space}Stable vortex of \Cref{subsub: stable_vortex}. (a) Spatial resolution: relative $L^{2}$-error of $u$ at $z = 5$ on $[-40,40]^{2}$, with respect to $L = 512$ (scheme of order $12$, $h = 0.05$). (b) Size of the domain: relative $L^{2}$-errors of $u$ and of $|u|$ at $z = 50$ on $[-10,10]^{2}$, and maximum relative deviation of the beam width $r(z)$ for $0 \le z \le 50$, for domains $[-R,R]^{2}$ with grid spacing $\delta = 0.3125$, with respect to $R = 80$ (scheme of order $6$, $h = 0.1$).}
 \end{table}}
 
 {\color{blue}To compare the schemes at equal accuracy, \Cref{fig: work_precision} shows the error $E$ at $z = 5$ ($L = 128$) against the execution time for the Strang splitting $S_{A}(h/2)\, S_{B}(h)\, S_{A}(h/2)$ and for the schemes of order $p = 4, 6, 8, 12, 16$ of \Cref{ss: implementation}, with time steps $h = 5/2^{j}$, $j = 2, \ldots, 9$; for each scheme, the step is no longer reduced once $E < 10^{-12}$. A step of the Strang splitting requires two evaluations of $S_{A}$ and one of $S_{B}$, while a step of order $p = 2k$ requires $k(k+1)$ evaluations of each subflow. The reference solution is computed with $p = 8$ and $h = 5/256$; its distance to the solutions computed with $p = 6$, $h = 5/256$, and with $p = 12$, $h = 5/128$, is at most $1.0 \times 10^{-12}$, which bounds the attainable accuracy. Each time is the median of five runs with 4 threads, and of three runs with 1 thread; the standard deviation is below $15\%$ of the median for all runs longer than $0.5$ s.

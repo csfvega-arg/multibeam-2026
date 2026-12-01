@@ -319,6 +319,10 @@ Scripts en `programas/revision/` (ver `LEEME.md`). Máquina: Intel Xeon @ 2.10 G
   | 60 | $1.7\times10^{-5}$ | $2.6\times10^{-4}$ | $1.5\times10^{-3}$ |
 
   - La causa es la longitud de la respuesta no local, $\ell=\sqrt{\nu/(2q)}\approx11.2$.
+  - **Qué mide cada columna (verificado el 01/12/2026 recalculando con `comparar_espacial.jl`):**
+    - convergencia espacial: error relativo de $u$ (complejo) en $z=5$, en una grilla de $201\times201$ que cubre todo $[-40,40]^2$;
+    - dominio: errores de $u$ y de $|u|$ en $z=50$ en $[-10,10]^2$, porque los dominios son distintos; el desvío de $r(z)$ es el máximo en $0\le z\le50$.
+  - **El 01/12/2026 el Cuadro `tab: space` se partió en (a) y (b)** (en azul), con el error de $u$ del dominio como columna, y se aclaró en el texto y en el pie qué se mide en cada uno. Antes las dos partes compartían filas y el pie no decía la ventana $[-10,10]^2$. La respuesta al punto 7 del Reviewer 1 se ajustó igual.
   - La fase es más sensible que el módulo: deriva de fase acumulada.
   - Las conclusiones citaban `tab:cost`: ahora citan `tab:L_h,tab:order,tab: space` y `fig: work_precision`, en azul.
 - **Perturbaciones del vórtice inestable con el modelo correcto y $a=2$** ($L=256$, $R=25$, orden 6, $h=0.01$):
