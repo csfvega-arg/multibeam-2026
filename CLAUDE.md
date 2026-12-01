@@ -101,11 +101,21 @@ Este archivo resume el trabajo hecho en conversaciones anteriores. Las respuesta
 
 ## Decisiones de las autoras
 
-- **Umbral $P_0$: se mantiene que se cierra la brecha.**
-  - Se dice "closing the gap" en la introducción y "we remove the gap" en las conclusiones.
-  - Argumento: en los trabajos previos (Panayotaros–Marchant 2014; Borgna et al. 2018) la región sin determinar era un intervalo entero; ahora es un solo punto, $P_0$.
-  - El caso $P=P_0$ se declara abierto: después de la Proposición 3.1 y en las conclusiones.
-  - La respuesta al Reviewer 1 (ítem 3) defiende esto. **Verificar** que la descripción de los trabajos previos en esa respuesta sea exacta.
+- **Umbral $P_0$: resuelto por completo el 01/12/2026 (aprobado por la autora; en magenta).**
+  - **Resultado:** $P_0=\frac{q\|Q\|^2}{8}\min_j\sigma_j/\gamma_j^2$, donde $Q$ es el perfil de Townes (estado fundamental de $\Delta Q-Q+Q^3=0$ en $\mathbb R^2$, $\|Q\|^2\approx11.70$, calculado con `scratchpad/townes.jl`). Si $P\le P_0$, $\mathcal J>0$ en $S_P$ y el ínfimo no se alcanza, incluso en $P=P_0$. Si $P>P_0$, se alcanza. Es decir, hay minimizadores si y solo si $P>P_0$.
+  - **Prueba:**
+    - cota inferior: la del artículo con la constante óptima de Ladyzhenskaya, $C_L^2=2/\|Q\|^2$ (Weinstein 1983). Vale también para $P=P_0$: si $\mathcal J=0$, entonces $\nabla\varphi=0$, así que $\varphi=0$, y eso es una contradicción;
+    - cota superior: un solo haz (el que minimiza $\sigma_j/\gamma_j^2$), $v_j=tQ_\lambda$ con $\lambda\to0$ (haz ensanchado) y $\varphi$ óptimo. Como $\widehat G(\lambda\xi)\uparrow1/q$, el término no local tiende al cúbico local. Se usan las identidades de Pohozaev $\|\nabla Q\|^2=\|Q\|^2=\frac12\|Q\|_4^4$.
+  - **Cambios en el artículo (magenta):**
+    - enunciado y prueba de la Proposición 3.1;
+    - el Lema 3.2 y la construcción con $\psi_\lambda$ quedaron comentados (ya no se usan);
+    - Observación 3.1 nueva (corta); la de escala con $\sigma_{tot}$ quedó comentada;
+    - se comentó la frase de que el caso crítico queda abierto;
+    - abstract, introducción y Conclusiones ("minimizers exist if and only if $P>P_0$", con $P_0$ explícito);
+    - `references.bib`: se agregó `Weinstein1983` (datos verificados: Comm. Math. Phys. 87(4), 567–576, 1983, doi 10.1007/BF01208265).
+  - **Carta (magenta):** reescritas las respuestas al Reviewer 1, ítem 3, y al Reviewer 2, ítem (3). También se ajustaron la viñeta analítica del punto 2 del Reviewer 1, el comentario general 1 y el ítem (5) del Reviewer 2.
+  - Se mantienen "closing the gap" y "we remove the gap". **Verificar** que la descripción de los trabajos previos (Panayotaros–Marchant 2014; Borgna et al. 2018) en la respuesta al ítem 3 sea exacta, y que ninguno de ellos ya haya identificado el umbral con la masa de Townes.
+  - **Color:** el texto de este resultado va en magenta (`{\color{magenta} ...}`), para distinguirlo de los demás cambios en azul. El preámbulo carga `color`, que trae magenta.
 - **Novedad numérica:** va como párrafo en azul en la introducción. Dice tres cosas:
   - la convergencia ya está en Deleo2016;
   - el modelo no local trae dificultades propias;
@@ -368,8 +378,7 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
    - Hansen y Ostermann, BIT (2009);
    - Castella, Chartier, Descombes y Vilmart, BIT (2009).
 2. **Afiliaciones** (M1, M2): están comentadas y el PDF muestra "1,1" sin direcciones. Hay que descomentarlas. En las líneas 33–80 queda además un frontmatter viejo comentado que conviene borrar.
-3. **Coeficientes iguales:** con $\sigma_j=\sigma$ y $\gamma_j=\gamma$, el problema variacional se reduce a un haz, porque $\rho=(\sum|v_j|^2)^{1/2}$ cumple $|\nabla\rho|^2\le\sum|\nabla v_j|^2$. Falta decidir si se incluye. Propuesta:
-    $$\frac{\sigma_{\min}q}{\gamma_{\max}^2}P_0^{(1)*}\le P_0\le qP_0^{(1)*}\min_j\frac{\sigma_j}{\gamma_j^2}.$$
+3. ~~Coeficientes iguales~~: resuelto con la fórmula explícita de $P_0$ (ver "Decisiones de las autoras").
 4. **Citas a verificar:**
     - Lieb–Loss: Teorema 4.2, Sección 3.3, Teorema 3.4, Teorema 6.17 y Lema 7.17;
     - Cazenave: Proposición 1.7.1 (Strauss) y Capítulos 4 y 5 (argumento local de la Proposición 3.2).
@@ -437,7 +446,7 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
   - Reviewer 1, punto 8: aviso del $\varphi$ a la mitad en las Figs. 2–3 y 7–8 (depende de la opción (A)/(B) y de regenerar las figuras).
   - Reviewer 1, punto 9: el estudio de modos es para $a=\sqrt2$ (opción A).
   - Reviewer 1, punto 10: respuesta propuesta sobre experimentos; falta que la decidan las autoras.
-  - Reviewer 2, general 2 (longitud): el artículo pasó solo de 40 a 35 páginas.
+  - Reviewer 2, general 2 (longitud): el artículo pasó solo de 40 a 34 páginas.
   - M1–M2: las afiliaciones están comentadas.
   - M13 y Reviewer 3, punto 4: formato de las referencias.
   - Reviewer 3, punto 1: solo queda en rojo la sugerencia de actualizar el párrafo de estructura de la introducción.
@@ -445,6 +454,7 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
   - original: 11 228, 40 páginas;
   - actual (28/11): 10 830, 37 páginas (−3.5 %). Desde el 30/11, sin la figura de los modos y con la 5.1.1 resumida: 36 páginas.
   - actual (01/12), con las Conclusiones condensadas: 10 169, 35 páginas (−9.4 % en palabras, −12.5 % en páginas).
+  - actual (01/12), con la Proposición 3.1 nueva: 10 106, 34 páginas (−10 % en palabras, −15 % en páginas).
   - Por partes: las Secciones 1–3 con el abstract pasaron de 7231 a 4496 (−38 %); las Secciones 4–6, de 3942 a 6279 (+59 %), por lo que pidió el Reviewer 1.
   - Para acercarse al 20–30 % pedido: condensar las Conclusiones y pasar material de la Sección 5 a un apéndice o a material suplementario.
 - **Página citada por los referís:** coincide con la de la compilación del original (40 páginas): "radius stabilizes" en la p. 33, "dimension $N$" en la p. 38 y $M$ en la p. 26.

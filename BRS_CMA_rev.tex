@@ -107,7 +107,7 @@
   %postcode={C1428EGA}, city={Buenos Aires}, state={CABA}, country={Argentina}}
 
 \begin{abstract}
-We study a coupled nonlinear Schr\"odinger--elliptic system modeling the interaction of multiple incoherent laser beams in nematic liquid crystals. Analytically, we extend the existence theory for stationary solitary waves from the single-beam to the multi-beam case: we prove that there is a critical power $P_{0} > 0$ such that energy minimizers exist for $P > P_{0}$ and do not exist for $P < P_{0}$, and we describe how $P_{0}$ depends on the physical parameters. Numerically, we combine a sine pseudospectral discretization with high-order time-splitting schemes based on extrapolation, which use only positive time steps. Their convergence is known in a general framework; here we provide a decomposition of the nonlocal model into exactly solvable subproblems and use a constrained gradient flow to compute stationary states. Numerical experiments on multi-beam interactions and vortex solutions confirm {\color{blue}the expected temporal convergence and show that, at equal accuracy, the high-order schemes are much more efficient than the Strang splitting; their work grows quadratically with the order and can be largely parallelized}.
+We study a coupled nonlinear Schr\"odinger--elliptic system modeling the interaction of multiple incoherent laser beams in nematic liquid crystals. Analytically, we extend the existence theory for stationary solitary waves from the single-beam to the multi-beam case: {\color{magenta}we prove that energy minimizers exist if and only if the power exceeds a critical value $P_{0}$, which we determine explicitly in terms of the physical parameters and the critical power of the cubic Schr\"odinger equation}. Numerically, we combine a sine pseudospectral discretization with high-order time-splitting schemes based on extrapolation, which use only positive time steps. Their convergence is known in a general framework; here we provide a decomposition of the nonlocal model into exactly solvable subproblems and use a constrained gradient flow to compute stationary states. Numerical experiments on multi-beam interactions and vortex solutions confirm {\color{blue}the expected temporal convergence and show that, at equal accuracy, the high-order schemes are much more efficient than the Strang splitting; their work grows quadratically with the order and can be largely parallelized}.
 \end{abstract}
 
 
@@ -137,7 +137,7 @@ where $u_{j}(\mathbf{r},z) \in \mathbb{C}$ is the envelope of the dominant trans
 
 Nematicons are often called solitons in the optics literature, but they do not interact in the conventional manner and lack explicit analytical solutions, so numerical methods are essential for their study \cite{Assanto2020}. Previous works on the interaction of two-color nematicons ($N=2$) \cite{Assanto2008, Skuse2009} derived modulation equations by inserting a suitable trial function into an averaged Lagrangian, obtaining good agreement with numerical solutions. For $N = 1$, Yakimenko et al.\ \cite{Yakimenko2005} computed stationary vortex solutions by transforming the system into an integral eigenvalue problem and analyzed their stability through small perturbations. All these approaches rely on trial solutions with a finite number of parameters.
 
-In this paper we present new results on the propagation and interaction of multiple solitary waves in NLC. On the analytical side, we extend to configurations with multiple beams the existence result for stationary solutions established in \cite{Panayotaros2014} for $N=1$, and we give a sharper characterization of the threshold separating the existence and non-existence regimes, closing the gap left by previous works. On the numerical side, we discretize the original system \eqref{eq: evol} directly, without predefined trial solutions, combining the discrete sine transform with time-splitting schemes. Stationary states are computed through a gradient flow, whose parabolic and irreversible nature is a difficulty: standard high-order splitting schemes require negative time steps \cite{Goldman1996}, which may cause instabilities or loss of accuracy. We therefore use splitting schemes combined with extrapolation techniques, which yield high-order integrators with positive time steps only. {\color{blue}Their convergence for irreversible problems was established in a general framework in \cite{Deleo2016}; the contribution of this work is their adaptation to the present nonlocal model. The material response couples all beams through a nonlocal elliptic equation; in the gradient flow it becomes a dynamical variable, and the power constraint introduces an additional nonlocal term. We decompose the system so that every subproblem is solved exactly in time: the linear parts are diagonal in the sine basis, the nonlinear parts are integrated in closed form at each grid point, and the constraint reduces to a scalar equation. Thus no inner iterations or auxiliary integrators are needed, and the temporal accuracy is determined only by the splitting and the extrapolation.} The resulting methods can be constructed with arbitrarily high order, their computational cost grows quadratically (rather than exponentially) with the order{\color{blue}, and their execution time grows linearly} when they are implemented in parallel; unlike classical splitting methods, they do not guarantee exact conservation of a perturbed Hamiltonian, although a good approximation of the analytical Hamiltonian is observed in the numerical examples. Finally, we present simulations of multi-beam interactions and vortex-type solutions, and we analyze the {\color{blue}accuracy} and computational cost of the schemes, showing that{\color{blue}, at equal accuracy, the higher-order methods are considerably more efficient than the Strang splitting}. The results agree with known qualitative features of the model, and the methodology can be adapted to other nonlocal nonlinear systems with similar structure.
+In this paper we present new results on the propagation and interaction of multiple solitary waves in NLC. On the analytical side, we extend to configurations with multiple beams the existence result for stationary solutions established in \cite{Panayotaros2014} for $N=1$, and we {\color{magenta}determine explicitly the threshold power $P_{0}$ separating the existence and non-existence regimes, closing the gap left by previous works: minimizers exist if and only if $P > P_{0}$}. On the numerical side, we discretize the original system \eqref{eq: evol} directly, without predefined trial solutions, combining the discrete sine transform with time-splitting schemes. Stationary states are computed through a gradient flow, whose parabolic and irreversible nature is a difficulty: standard high-order splitting schemes require negative time steps \cite{Goldman1996}, which may cause instabilities or loss of accuracy. We therefore use splitting schemes combined with extrapolation techniques, which yield high-order integrators with positive time steps only. {\color{blue}Their convergence for irreversible problems was established in a general framework in \cite{Deleo2016}; the contribution of this work is their adaptation to the present nonlocal model. The material response couples all beams through a nonlocal elliptic equation; in the gradient flow it becomes a dynamical variable, and the power constraint introduces an additional nonlocal term. We decompose the system so that every subproblem is solved exactly in time: the linear parts are diagonal in the sine basis, the nonlinear parts are integrated in closed form at each grid point, and the constraint reduces to a scalar equation. Thus no inner iterations or auxiliary integrators are needed, and the temporal accuracy is determined only by the splitting and the extrapolation.} The resulting methods can be constructed with arbitrarily high order, their computational cost grows quadratically (rather than exponentially) with the order{\color{blue}, and their execution time grows linearly} when they are implemented in parallel; unlike classical splitting methods, they do not guarantee exact conservation of a perturbed Hamiltonian, although a good approximation of the analytical Hamiltonian is observed in the numerical examples. Finally, we present simulations of multi-beam interactions and vortex-type solutions, and we analyze the {\color{blue}accuracy} and computational cost of the schemes, showing that{\color{blue}, at equal accuracy, the higher-order methods are considerably more efficient than the Strang splitting}. The results agree with known qualitative features of the model, and the methodology can be adapted to other nonlocal nonlinear systems with similar structure.
 
 The structure of this paper is as follows: \Cref{sec: preliminaries} introduces the necessary preliminaries. \Cref{sec: framework} establishes global well-posedness and conserved quantities (\Cref{th: well_posedness}), the existence of a threshold below which no stationary solutions exist (\Cref{pr: ground_state}), and the well-posedness of the associated parabolic system (\Cref{pr: well_posedness_parabolic}). \Cref{sec: numerical} describes the numerical method, and \Cref{sec: examples} presents numerical examples, including a convergence analysis in the time step and a comparison of execution times for different temporal orders.
 
@@ -309,54 +309,80 @@ Applying Young's inequality first with exponents $(2,2)$ and then with exponents
 Since $\|\varphi\|_{H^{1}}^{2} \le C\,\mathcal{I}(\varphi)$, the result follows by choosing $\delta$ small enough. The last statement is the case $\delta = 1/2$.
 \end{proof}
 
-\begin{lemma}
-\label{le: lema_para_prop}
-Let $P > 0$ and $(v,\varphi) \in S_{P}$ with $\mathcal{J}(v,\varphi) \le 0$. Then, for every $\lambda > 1$, $(\lambda v, \lambda\varphi) \in S_{\lambda^{2}P}$ and
-$\mathcal{J}(\lambda v, \lambda\varphi) < 0$. In particular, $I_{P'} < 0$ for all $P' > P$.
-\end{lemma}
-
-\begin{proof}
-Since $v \neq 0$, we have $\mathcal{Q}(v,\varphi) > 0$, and $\mathcal{J}(v,\varphi) \le 0$ gives $\mathcal{B}(v,\varphi) \ge \mathcal{Q}(v,\varphi) > 0$. Hence, for $\lambda > 1$,
-$\mathcal{J}(\lambda v, \lambda\varphi) = \lambda^{2}\left(\mathcal{Q}(v,\varphi) - \lambda\,\mathcal{B}(v,\varphi)\right) < \lambda^{2}\mathcal{J}(v,\varphi) \le 0$.
-\end{proof}
+% [Propuesta en magenta: el Lema 3.2 ya no se usa en la prueba de la Proposici\'on 3.1. Para restaurarlo, descomentar.]
+%\begin{lemma}
+%\label{le: lema_para_prop}
+%Let $P > 0$ and $(v,\varphi) \in S_{P}$ with $\mathcal{J}(v,\varphi) \le 0$. Then, for every $\lambda > 1$, $(\lambda v, \lambda\varphi) \in S_{\lambda^{2}P}$ and
+%$\mathcal{J}(\lambda v, \lambda\varphi) < 0$. In particular, $I_{P'} < 0$ for all $P' > P$.
+%\end{lemma}
+%
+%\begin{proof}
+%Since $v \neq 0$, we have $\mathcal{Q}(v,\varphi) > 0$, and $\mathcal{J}(v,\varphi) \le 0$ gives $\mathcal{B}(v,\varphi) \ge \mathcal{Q}(v,\varphi) > 0$. Hence, for $\lambda > 1$,
+%$\mathcal{J}(\lambda v, \lambda\varphi) = \lambda^{2}\left(\mathcal{Q}(v,\varphi) - \lambda\,\mathcal{B}(v,\varphi)\right) < \lambda^{2}\mathcal{J}(v,\varphi) \le 0$.
+%\end{proof}
 
 The next proposition contains the main analytical result of this section.
-Let $C_{L}$ be the constant in $\|v\|_{L^{4}}^{2} \le C_{L} \|v\|\,\|\nabla v\|$, which follows from \eqref{eq: Ladyzhenskaya}.
+{\color{magenta}Let $Q$ be the ground state of $\Delta Q - Q + Q^{3} = 0$ in $\mathbb{R}^{2}$ (the Townes profile), which is positive and radial. By \cite{Weinstein1983}, the best constant in \eqref{eq: Ladyzhenskaya} is given by
+\begin{align*}
+\|v\|_{L^{4}}^{4} \le \frac{2}{\|Q\|^{2}}\, \|v\|^{2}\, \|\nabla v\|^{2}, \qquad v \in H^{1}(\mathbb{R}^{2}),
+\end{align*}
+and, by the Pohozaev identities, $\|\nabla Q\|^{2} = \|Q\|^{2} = \frac{1}{2}\|Q\|_{L^{4}}^{4}$; numerically, $\|Q\|^{2} \approx 11.70$.}
+% Let $C_{L}$ be the constant in $\|v\|_{L^{4}}^{2} \le C_{L} \|v\|\,\|\nabla v\|$, which follows from \eqref{eq: Ladyzhenskaya}.
 
 \begin{proposition}
 \label{pr: ground_state}
-For all $P > 0$, it holds $-\infty < I_{P} \le 0$. Moreover, there exists $P_{0} > 0$ such that:
+{\color{magenta}Let
+\begin{align*}
+P_{0} = \frac{q\,\|Q\|^{2}}{8}\, \min_{j} \frac{\sigma_{j}}{\gamma_{j}^{2}}.
+\end{align*}
+Then $-\infty < I_{P} \le 0$ for all $P > 0$, and:
 \begin{enumerate}[{\rm (i)}]
- \item if $P < P_{0}$, then $I_{P} = 0$ and $\mathcal{J}(v,\varphi) > 0$ for all $(v,\varphi) \in S_{P}$; in particular, $I_{P}$ is not attained;
- \item if $P > P_{0}$, then $I_{P} < 0$ and $I_{P}$ is attained at some $(v,\varphi) \in S_{P}$, where each $v_{j}$ and $\varphi$ are nonnegative, radial and nonincreasing in $|\mathbf{r}|$;
- \item $I_{P_{0}} = 0$.
+ \item if $P \le P_{0}$, then $I_{P} = 0$ and $\mathcal{J}(v,\varphi) > 0$ for all $(v,\varphi) \in S_{P}$; in particular, $I_{P}$ is not attained;
+ \item if $P > P_{0}$, then $I_{P} < 0$ and $I_{P}$ is attained at some $(v,\varphi) \in S_{P}$, where each $v_{j}$ and $\varphi$ are nonnegative, radial and nonincreasing in $|\mathbf{r}|$.
 \end{enumerate}
-Furthermore, $P_{0} \ge \tilde{P} = \dfrac{q}{4 C_{L}^{2}} \min_{j} \dfrac{\sigma_{j}}{\gamma_{j}^{2}}$.
+In particular, minimizers exist if and only if $P > P_{0}$.}
+% For all $P > 0$, it holds $-\infty < I_{P} \le 0$. Moreover, there exists $P_{0} > 0$ such that:
+% (i) if $P < P_{0}$, then $I_{P} = 0$ and $\mathcal{J}(v,\varphi) > 0$ for all $(v,\varphi) \in S_{P}$; in particular, $I_{P}$ is not attained;
+% (ii) if $P > P_{0}$, then $I_{P} < 0$ and $I_{P}$ is attained at some $(v,\varphi) \in S_{P}$, where each $v_{j}$ and $\varphi$ are nonnegative, radial and nonincreasing in $|\mathbf{r}|$;
+% (iii) $I_{P_{0}} = 0$.
+% Furthermore, $P_{0} \ge \tilde{P} = \dfrac{q}{4 C_{L}^{2}} \min_{j} \dfrac{\sigma_{j}}{\gamma_{j}^{2}}$.
 \end{proposition}
 
 \begin{proof}
 We first compute bounds for $I_{P}$. By \Cref{le: phi_w} and using $\mathcal{Q}(v,\varphi) \ge 0$, we have $I_{P} \ge -C P^{4}$. Given $(v,\varphi) \in S_{P}$, the rescaling $v_{j}^{\varepsilon}(\mathbf{r}) = \varepsilon v_{j}(\varepsilon\mathbf{r})$
 satisfies $(v^{\varepsilon},0) \in S_{P}$ and $\mathcal{J}(v^{\varepsilon},0) = \varepsilon^{2}\sum_{j}\frac{1}{4}\sigma_{j}\|\nabla v_{j}\|^{2} \to 0$ as $\varepsilon \to 0$, so $I_{P} \le 0$.
 
-We now prove that for $P$ small, $I_P=0$ and the infimum is not attained. By the Cauchy--Schwarz inequality, \eqref{eq: Ladyzhenskaya} and Young's inequality,
+{\color{magenta}We now prove (i).} By the Cauchy--Schwarz inequality, {\color{magenta}the sharp form of} \eqref{eq: Ladyzhenskaya} and Young's inequality,
 \begin{align*}
-|\mathcal{B}(v,\varphi)| \le \sum_{j=1}^{N} \gamma_{j} C_{L} \|\varphi\| \|v_{j}\| \|\nabla v_{j}\|
-\le \sum_{j=1}^{N} \frac{1}{4}\sigma_{j}\|\nabla v_{j}\|^{2} + 2 C_{L}^{2} \max_{j}\frac{\gamma_{j}^{2}}{\sigma_{j}}\, P \|\varphi\|^{2}
+|\mathcal{B}(v,\varphi)| \le \sum_{j=1}^{N} \gamma_{j} {\color{magenta}\frac{\sqrt{2}}{\|Q\|}} \|\varphi\| \|v_{j}\| \|\nabla v_{j}\|
+\le \sum_{j=1}^{N} \frac{1}{4}\sigma_{j}\|\nabla v_{j}\|^{2} + {\color{magenta}\frac{4}{\|Q\|^{2}}} \max_{j}\frac{\gamma_{j}^{2}}{\sigma_{j}}\, P \|\varphi\|^{2}
 \end{align*}
-for $(v,\varphi) \in S_{P}$. Hence $\mathcal{J}(v,\varphi) \ge \frac{1}{4}\nu\|\nabla\varphi\|^{2} + \frac{q}{2}\big(1 - P/\tilde{P}\big)\|\varphi\|^{2}$, which is nonnegative if $P \le \tilde{P}$, proving that $I_P=0$.
-Moreover, if $P < \tilde{P}$ and $\mathcal{J}(v,\varphi) = 0$, then $\varphi = 0$ and $\mathcal{J}(v,0) = \sum_{j}\frac{1}{4}\sigma_{j}\|\nabla v_{j}\|^{2} > 0$, a contradiction. Thus the infimum is not attained.
+for $(v,\varphi) \in S_{P}$. Hence $\mathcal{J}(v,\varphi) \ge \frac{1}{4}\nu\|\nabla\varphi\|^{2} + \frac{q}{2}\big(1 - P/{\color{magenta}P_{0}}\big)\|\varphi\|^{2}$, which is nonnegative if $P \le {\color{magenta}P_{0}}$, proving that $I_P=0$.
+Moreover, if {\color{magenta}$P \le P_{0}$} and $\mathcal{J}(v,\varphi) = 0$, then {\color{magenta}$\nabla\varphi = 0$, so} $\varphi = 0$ and $\mathcal{J}(v,0) = \sum_{j}\frac{1}{4}\sigma_{j}\|\nabla v_{j}\|^{2} > 0$, a contradiction. Thus the infimum is not attained.
 
-In what follows we prove that there exists $P$ such that $I_P<0$. Let $\psi \in H^{1}(\mathbb{R}^{2})$ with $\psi \ge 0$, $\psi \not\equiv 0$, and $\psi_{\lambda}(\mathbf{r}) = \psi(\lambda\mathbf{r})$. Taking $v_{j} = \alpha\psi_{\lambda}$ for all $j$ and $\varphi = \psi_{\lambda}$,
+{\color{magenta}We now prove that $I_{P} < 0$ for $P > P_{0}$. Let $j$ be an index that minimizes $\sigma_{j}/\gamma_{j}^{2}$ and let $t > 0$ be such that $\frac{1}{2}t^{2}\|Q\|^{2} = P$, so that $t^{2} > \sigma_{j}q/(4\gamma_{j}^{2})$. For $\lambda > 0$, let $v_{j} = t\,Q_{\lambda}$, with $Q_{\lambda}(\mathbf{r}) = \lambda Q(\lambda\mathbf{r})$, $v_{l} = 0$ for $l \neq j$, and $\varphi = \Phi(v) = G_{\nu,q} * w$, with $w = \gamma_{j}t^{2}Q_{\lambda}^{2}$. Then $(v,\varphi) \in S_{P}$ and, since $\frac{1}{2}\nu\nabla^{2}\varphi - q\varphi + w = 0$, we have $\mathcal{I}(\varphi) = \frac{1}{2}\int\varphi\, w\, d\mathbf{r} = \frac{1}{2}\mathcal{B}(v,\varphi)$. Let $w_{1} = \gamma_{j}t^{2}Q^{2}$, so that $\widehat{w}(\xi) = \widehat{w}_{1}(\xi/\lambda)$. By Plancherel's identity,
 \begin{align*}
-\mathcal{J}(v,\varphi) = \frac{1}{4}\Big(\alpha^{2}\sum_{j=1}^{N}\sigma_{j} + \nu\Big)\|\nabla\psi\|^{2}
-+ \lambda^{-2}\Big(\frac{1}{2}q\|\psi\|^{2} - \alpha^{2}\sum_{j=1}^{N}\gamma_{j}\int_{\mathbb{R}^{2}}\psi^{3}\,d\mathbf{r}\Big).
+\mathcal{J}(v,\varphi) &= \frac{1}{4}\sigma_{j}\|\nabla v_{j}\|^{2} - \frac{1}{2}\int_{\mathbb{R}^{2}} \widehat{G}_{\nu,q}(\xi)\, |\widehat{w}(\xi)|^{2}\, d\xi \\
+&= \lambda^{2}\Big(\frac{1}{4}\sigma_{j}t^{2}\|\nabla Q\|^{2} - \frac{1}{2}\int_{\mathbb{R}^{2}} \widehat{G}_{\nu,q}(\lambda\xi)\, |\widehat{w}_{1}(\xi)|^{2}\, d\xi\Big).
 \end{align*}
-If $\alpha$ is chosen so that the last parenthesis is negative, then $\mathcal{J}(v,\varphi) < 0$ for $\lambda$ small enough, so $I_{P} < 0$ for some $P > 0$.
+Since $\widehat{G}_{\nu,q}(\lambda\xi)$ increases to $1/q$ as $\lambda \to 0$, by monotone convergence the parenthesis tends to
+\begin{align*}
+\frac{1}{4}\sigma_{j}t^{2}\|\nabla Q\|^{2} - \frac{1}{2q}\|w_{1}\|^{2} = t^{2}\|Q\|^{2}\Big(\frac{1}{4}\sigma_{j} - \frac{\gamma_{j}^{2}t^{2}}{q}\Big) < 0,
+\end{align*}
+where we used $\|\nabla Q\|^{2} = \|Q\|^{2} = \frac{1}{2}\|Q\|_{L^{4}}^{4}$. Hence $\mathcal{J}(v,\varphi) < 0$ for $\lambda$ small enough, and $I_{P} < 0$.}
 
-{\color{blue}We now prove} that there exists a threshold $P_{0}$. We define $P_{0} = \inf\{P > 0 : I_{P} < 0\}$, so that $\tilde{P} \le P_{0} < \infty$.
-If $P > P_{0}$, there is $P' < P$ with $I_{P'} < 0$, and \Cref{le: lema_para_prop} gives $I_{P} < 0$.
-If $P < P_{0}$, since $I_P\le 0$ we have $I_P=0$. Moreover if $\mathcal{J}(v,\varphi) \le 0$ for some $(v,\varphi) \in S_{P}$, \Cref{le: lema_para_prop} gives $I_{P'} < 0$ for $P < P' < P_{0}$, which is impossible; this proves (i).
-If $\mathcal{J}(v,\varphi) < 0$ for some $(v,\varphi) \in S_{P_{0}}$, then by continuity $\mathcal{J}(\lambda v,\lambda\varphi) < 0$ for some $\lambda < 1$, with $(\lambda v,\lambda\varphi) \in S_{\lambda^{2}P_{0}}$, contradicting (i); hence $I_{P_{0}} = 0$.
+% [Propuesta en magenta: la construcci\'on con $\psi_\lambda$ y la definici\'on de $P_0$ como \'infimo se reemplazan por el argumento anterior. Versi\'on anterior:]
+%In what follows we prove that there exists $P$ such that $I_P<0$. Let $\psi \in H^{1}(\mathbb{R}^{2})$ with $\psi \ge 0$, $\psi \not\equiv 0$, and $\psi_{\lambda}(\mathbf{r}) = \psi(\lambda\mathbf{r})$. Taking $v_{j} = \alpha\psi_{\lambda}$ for all $j$ and $\varphi = \psi_{\lambda}$,
+%\begin{align*}
+%\mathcal{J}(v,\varphi) = \frac{1}{4}\Big(\alpha^{2}\sum_{j=1}^{N}\sigma_{j} + \nu\Big)\|\nabla\psi\|^{2}
+%+ \lambda^{-2}\Big(\frac{1}{2}q\|\psi\|^{2} - \alpha^{2}\sum_{j=1}^{N}\gamma_{j}\int_{\mathbb{R}^{2}}\psi^{3}\,d\mathbf{r}\Big).
+%\end{align*}
+%If $\alpha$ is chosen so that the last parenthesis is negative, then $\mathcal{J}(v,\varphi) < 0$ for $\lambda$ small enough, so $I_{P} < 0$ for some $P > 0$.
+%
+%{\color{blue}We now prove} that there exists a threshold $P_{0}$. We define $P_{0} = \inf\{P > 0 : I_{P} < 0\}$, so that $\tilde{P} \le P_{0} < \infty$.
+%If $P > P_{0}$, there is $P' < P$ with $I_{P'} < 0$, and \Cref{le: lema_para_prop} gives $I_{P} < 0$.
+%If $P < P_{0}$, since $I_P\le 0$ we have $I_P=0$. Moreover if $\mathcal{J}(v,\varphi) \le 0$ for some $(v,\varphi) \in S_{P}$, \Cref{le: lema_para_prop} gives $I_{P'} < 0$ for $P < P' < P_{0}$, which is impossible; this proves (i).
+%If $\mathcal{J}(v,\varphi) < 0$ for some $(v,\varphi) \in S_{P_{0}}$, then by continuity $\mathcal{J}(\lambda v,\lambda\varphi) < 0$ for some $\lambda < 1$, with $(\lambda v,\lambda\varphi) \in S_{\lambda^{2}P_{0}}$, contradicting (i); hence $I_{P_{0}} = 0$.
 
 Next we prove the existence of minimizers for $P > P_{0}$. The argument follows \cite{Panayotaros2014, Borgna2018}.
 Let $v_{j}^{*}$ and $\varphi^{*}$ be the symmetric-decreasing rearrangements of $|v_{j}|$ and $|\varphi|$. Then $\|v_{j}^{*}\| = \|v_{j}\|$, $\|\varphi^{*}\| = \|\varphi\|$ \cite[Sect.~3.3]{Lieb2001},
@@ -373,7 +399,8 @@ I_{P} \le \mathcal{J}(\lambda v,\varphi) = \mathcal{J}(v,\varphi) + (\lambda^{2}
 so $\lambda = 1$, $(v,\varphi) \in S_{P}$ and $\mathcal{J}(v,\varphi) = I_{P}$.
 \end{proof}
 
-{\color{blue}In the critical case $P=P_{0}$, item (iii) of \Cref{pr: ground_state} gives $I_{P_{0}}=0$; whether this infimum is attained remains open.}
+% [Propuesta en magenta: el caso cr\'itico queda resuelto en la Proposici\'on 3.1(i).]
+%{\color{blue}In the critical case $P=P_{0}$, item (iii) of \Cref{pr: ground_state} gives $I_{P_{0}}=0$; whether this infimum is attained remains open.}
 
 % \begin{remark}[Dependence of $P_{0}$ on the parameters]
 % For $a,b,c>0$, let $v_{j}(\mathbf{r}) = a\,\tilde{v}_{j}(b\mathbf{r})$ and $\varphi(\mathbf{r}) = c\,\tilde{\varphi}(b\mathbf{r})$.
@@ -391,61 +418,66 @@ so $\lambda = 1$, $(v,\varphi) \in S_{P}$ and $\mathcal{J}(v,\varphi) = I_{P}$.
 
 
 \begin{remark}[Dependence of $P_{0}$ on the parameters]
-Let
-\[
-\sigma_{\mathrm{tot}}=\sum_{j=1}^N\sigma_j,
-\qquad
-\gamma_{\mathrm{tot}}=\sum_{j=1}^N\gamma_j.
-\]
-For $a,b,c>0$, consider the rescaling
-\[
-v_j(\mathbf r)=a\,\tilde v_{j}(b\mathbf r),
-\qquad
-\varphi(\mathbf r)=c\,\tilde\varphi(b\mathbf r).
-\]
-Choosing
-\[
-b^2=\frac{q}{\nu},
-\qquad
-c=\frac{\sigma_{\mathrm{tot}}q}{\gamma_{\mathrm{tot}}\nu},
-\qquad
-a^2=\frac{\sigma_{\mathrm{tot}}q^2}
-{\gamma_{\mathrm{tot}}^2\nu},
-\]
-we obtain $\mathcal J(v,\varphi)
-=\kappa\,\tilde{\mathcal J}(\tilde v,\tilde\varphi)$ and $\mathcal P(v)=\mu\,\mathcal P(\tilde v)$,
-% \[
-% \mathcal J(v,\varphi)
-% =\kappa\,\tilde{\mathcal J}(\tilde v,\tilde\varphi),
-% \qquad
-% \mathcal P(v)=\mu\,\mathcal P(\tilde v),
-% \]
-where
-\[
-\kappa=\frac{\sigma_{\mathrm{tot}}^2q^2}
-{\gamma_{\mathrm{tot}}^2\nu},
-\qquad
-\mu=\frac{\sigma_{\mathrm{tot}}q}
-{\gamma_{\mathrm{tot}}^2},
-\]
-and $\tilde{\mathcal J}$ is the functional with normalized parameters
-\[
-\tilde\sigma_{j}=\frac{\sigma_{j}}{\sigma_{\mathrm{tot}}},
-\qquad
-\tilde\gamma_{j}=\frac{\gamma_{j}}{\gamma_{\mathrm{tot}}},
-\qquad
-\tilde\nu=\tilde q=1.
-\]
-It follows that $I_P=\kappa\,\tilde I_{P/\mu}$ and $P_{0}=\mu P_{0}^*$,
-% \[
-% I_P=\kappa\,\tilde I_{P/\mu},
-% \qquad
-% P_{0}=\mu P_{0}^*,
-% \]
-where $P_{0}^*$ depends only on $N$ and the normalized parameters
-$(\tilde\sigma_{j})_{j=1}^N$ and $(\tilde\gamma_{j})_{j=1}^N$.
-Consequently, $P_{0}$ is proportional to $q$ and independent of $\nu$, just as the lower bound $\tilde P$ in \Cref{pr: ground_state}.
+{\color{magenta}By \Cref{pr: ground_state}, $P_{0}$ is proportional to $q$, independent of $\nu$, and depends on the beams only through $\min_{j}\sigma_{j}/\gamma_{j}^{2}$; for instance, $P_{0} \approx 2.93$ for $\sigma_{j} = \gamma_{j} = 1$ and $q = 2$. Since $0 < \widehat{G}_{\nu,q} \le \widehat{G}_{\nu,q}(0) = 1/q$, the nonlocal term satisfies $\int \Phi(v)\, w(v)\, d\mathbf{r} < \|w(v)\|^{2}/q$ for $v \neq 0$, and the ratio between both sides tends to $1$ when the beam is spread out, as in the proof of \Cref{pr: ground_state}. Thus, for $N = 1$, $P_{0}$ is the critical power of the cubic Schr\"odinger equation obtained in the local limit $\nu \to 0$, in which $\Phi(v) = w(v)/q$; the nonlocal response does not change the threshold.}
 \end{remark}
+
+% [Propuesta en magenta: la observaci\'on de escala se reemplaza por la anterior. Versi\'on anterior:]
+%\begin{remark}[Dependence of $P_{0}$ on the parameters]
+%Let
+%\[
+%\sigma_{\mathrm{tot}}=\sum_{j=1}^N\sigma_j,
+%\qquad
+%\gamma_{\mathrm{tot}}=\sum_{j=1}^N\gamma_j.
+%\]
+%For $a,b,c>0$, consider the rescaling
+%\[
+%v_j(\mathbf r)=a\,\tilde v_{j}(b\mathbf r),
+%\qquad
+%\varphi(\mathbf r)=c\,\tilde\varphi(b\mathbf r).
+%\]
+%Choosing
+%\[
+%b^2=\frac{q}{\nu},
+%\qquad
+%c=\frac{\sigma_{\mathrm{tot}}q}{\gamma_{\mathrm{tot}}\nu},
+%\qquad
+%a^2=\frac{\sigma_{\mathrm{tot}}q^2}
+%{\gamma_{\mathrm{tot}}^2\nu},
+%\]
+%we obtain $\mathcal J(v,\varphi)
+%=\kappa\,\tilde{\mathcal J}(\tilde v,\tilde\varphi)$ and $\mathcal P(v)=\mu\,\mathcal P(\tilde v)$,
+%% \[
+%% \mathcal J(v,\varphi)
+%% =\kappa\,\tilde{\mathcal J}(\tilde v,\tilde\varphi),
+%% \qquad
+%% \mathcal P(v)=\mu\,\mathcal P(\tilde v),
+%% \]
+%where
+%\[
+%\kappa=\frac{\sigma_{\mathrm{tot}}^2q^2}
+%{\gamma_{\mathrm{tot}}^2\nu},
+%\qquad
+%\mu=\frac{\sigma_{\mathrm{tot}}q}
+%{\gamma_{\mathrm{tot}}^2},
+%\]
+%and $\tilde{\mathcal J}$ is the functional with normalized parameters
+%\[
+%\tilde\sigma_{j}=\frac{\sigma_{j}}{\sigma_{\mathrm{tot}}},
+%\qquad
+%\tilde\gamma_{j}=\frac{\gamma_{j}}{\gamma_{\mathrm{tot}}},
+%\qquad
+%\tilde\nu=\tilde q=1.
+%\]
+%It follows that $I_P=\kappa\,\tilde I_{P/\mu}$ and $P_{0}=\mu P_{0}^*$,
+%% \[
+%% I_P=\kappa\,\tilde I_{P/\mu},
+%% \qquad
+%% P_{0}=\mu P_{0}^*,
+%% \]
+%where $P_{0}^*$ depends only on $N$ and the normalized parameters
+%$(\tilde\sigma_{j})_{j=1}^N$ and $(\tilde\gamma_{j})_{j=1}^N$.
+%Consequently, $P_{0}$ is proportional to $q$ and independent of $\nu$, just as the lower bound $\tilde P$ in \Cref{pr: ground_state}.
+%\end{remark}
 
 If $P > P_{0}$ and $(v,\varphi) \in S_{P}$ is a minimizer given by \Cref{pr: ground_state}, then $\nabla_{v}\mathcal{J}(v,\varphi) + \omega v = 0$ and $\nabla_{\varphi}\mathcal{J}(v,\varphi) = 0$
 for some Lagrange multiplier $\omega$, that is, $(v,\varphi)$ solves \eqref{eq: stationary}. Taking the inner product of the first equation with $v$ gives
@@ -1261,7 +1293,7 @@ The high-order schemes are considerably more efficient than the Strang splitting
 {\color{blue}
 We have studied, analytically and numerically, the interaction of several incoherent laser beams in nematic liquid crystals.
 
-On the analytical side, we have extended the existence theory of stationary solitary waves from the single-beam case \cite{Panayotaros2014} to several interacting beams. Moreover, we remove the gap that remained in previous analyses: the existence and non-existence regimes are separated by a single critical power $P_{0}$, which is proportional to $q$ and independent of $\nu$, and only the critical case $P = P_{0}$ remains open.
+On the analytical side, we have extended the existence theory of stationary solitary waves from the single-beam case \cite{Panayotaros2014} to several interacting beams. Moreover, we remove the gap that remained in previous analyses: {\color{magenta}minimizers exist if and only if $P > P_{0}$, where $P_{0}$ is given explicitly in terms of $q$, the coefficients $\sigma_{j}$ and $\gamma_{j}$, and the critical power of the cubic Schr\"odinger equation, and does not depend on $\nu$}.
 
 On the numerical side, we have combined a sine pseudospectral discretization with time-splitting schemes of arbitrary order based on extrapolation, which use only positive time steps, as required by the irreversible gradient flow used to compute stationary states. The nonlocal model is decomposed into subproblems that are solved exactly, so no inner iterations are needed. The experiments confirm the expected temporal order and the spectral convergence in space (\Cref{tab:L_h,tab:order,tab: space}), and show that, at equal accuracy, the high-order schemes require much less computing time than the Strang splitting (\Cref{fig: work_precision}); their total work grows quadratically with the order, but the execution time grows approximately linearly when the groups of Lie--Trotter approximations are computed in parallel. The simulations agree with known features of the model, such as the instability of vortices in the local regime, their stability in the nonlocal regime, and the shadow beams induced by interacting beams.
 
