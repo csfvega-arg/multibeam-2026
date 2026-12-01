@@ -88,7 +88,7 @@ The statement that higher-order methods allow larger time steps, which was not s
 \item Section~5.2 reports the decay of the residual (new Fig.~12). For $h=0.005$ it decreases by four orders of magnitude, from $\mathcal{R}(0)\approx3.9\times10^{2}$ to $\mathcal{R}(16)\approx4.2\times10^{-2}$. For larger time steps it stops decreasing at a level that grows with $h$, which shows that this level is a time-discretization error; the spatial error is much smaller (the results for $L=128$ and $L=256$ differ by less than $2\times10^{-5}$ in relative terms).
 \item Section~5.2 also shows that the state reached from the vortex initial datum is not a minimizer: since $v\in V_{1}$, the pair $(|v|,\varphi)\in S_{P}$ has lower energy, and a radial initial datum with the same power reaches $\mathcal{J}\approx-270.0$, against $\mathcal{J}\approx-152.5$ for the vortex.
 \end{itemize}
-{\color{red}The expression ``ground state'' has been removed from the Conclusions. [Pendiente: la Secci\'on~6 todav\'ia dice ``computing the ground state'' y ``to determine the ground state''.]}}
+The Conclusions have been rewritten accordingly: they no longer refer to ground states, and they state that the convergence of the gradient flow to a stationary state is only assessed numerically.}
 
 \item The original problem is posed on $\mathbb{R}^2$, whereas the computations truncate it to a bounded domain with homogeneous Dirichlet boundary conditions. The influence of the domain radius $r$ is not quantified, and no genuine spatial-convergence test is provided.
 
@@ -157,9 +157,9 @@ We have also checked that the two fragments do not carry a phase singularity, an
 
 \item The paper is significantly longer than necessary. Please reduce the overall length, ideally by 20--30 percent. Many sections contain standard preliminaries, well-known results, and detailed derivations that can be shortened, summarized, or moved to an appendix. The main focus should be on the novel contributions.
 
-\resp{We have condensed the manuscript substantially. The Introduction has been shortened by about one third, Section~2 has been reduced to less than one third of its original length (comment~3), and Section~3 has been rewritten with shorter proofs. Altogether, Sections~1--3 are about one third shorter.
-{\color{red}However, the material requested by Reviewer~1 (implementation details and pseudocode, the stationary residual, spatial and domain convergence tests, error-versus-time curves and the study of the symmetry breaking) has been added to Sections~4 and~5, so that the total length has decreased only from 40 to 36 pages.
-[Pendiente: volver a contar despu\'es de condensar las Conclusiones. Para acercarse a la reducci\'on pedida, se podr\'ia pasar parte del material nuevo a un ap\'endice o a material suplementario.]}}
+\resp{We have condensed the manuscript substantially. The Introduction has been shortened by about one third, Section~2 has been reduced to less than one third of its original length (comment~3), and Section~3 has been rewritten with shorter proofs. Altogether, Sections~1--3 are about one third shorter, and the Conclusions have been reduced to half of their original length.
+{\color{red}However, the material requested by Reviewer~1 (implementation details and pseudocode, the stationary residual, spatial and domain convergence tests, error-versus-time curves and the study of the symmetry breaking) has been added to Sections~4 and~5, so that the total length has decreased from 40 to 35 pages.
+[Pendiente: la reducci\'on total es de un 12\,\% en p\'aginas y un 9\,\% en palabras. Para acercarse al 20--30\,\% pedido, se podr\'ia pasar parte del material nuevo a un ap\'endice o a material suplementario.]}}
 
 \item Section 2 contains extensive standard material on inequalities, radial and vortex functions, and discrete sine transforms. Much of this material is classical and not specific to the present problem. Please condense this section, keep only what is directly used later, and move standard definitions or inequalities to an appendix or simply cite them.
 
@@ -271,8 +271,7 @@ The notation has also been made consistent:
 
 \item p.~38: `\ldots this work are formulated in a general spatial dimension $N$', $N$ is used to denote the number of beams in p.~2.
 
-\resp{{\color{red}We thank the referee. The analysis is carried out in $\mathbb{R}^{2}$, and the sentence was incorrect; this paragraph of the Conclusions has been rewritten, and $N$ now denotes only the number of beams.
-[Pendiente: la Secci\'on~6 todav\'ia dice ``general spatial dimension $N$''; hay que reescribir ese p\'arrafo.]}}
+\resp{We thank the referee. The sentence was incorrect: the analysis is carried out in $\mathbb{R}^{2}$, since it relies on Ladyzhenskaya's inequality, which is specific to two dimensions. This paragraph has been removed from the Conclusions, and $N$ now denotes only the number of beams.}
 
 \item Please maintain the uniformness in the references. In some references, titles are emphasized and in some cases not.
 
@@ -291,7 +290,8 @@ I have not carefully read every paragraph, but at least the following points req
 \item Some parts of the paper are rather verbose and need to be further condensed. For example, the Abstract; the Introduction section (p.~5, from ``The structure of this paper is as follows:'' through the comparison of execution times for different temporal orders); and the Conclusions. The structure and language of the above sections can be condensed and optimized.
 
 \resp{We thank the referee. The abstract has been rewritten as a single paragraph of about 160 words (see our response to Reviewer~2, general comment~1), and the paragraph on the structure of the paper in the Introduction has been reduced to a few lines.
-{\color{red}The Conclusions have also been condensed. [Pendiente: condensar la Secci\'on~6 (hoy tiene unas 600 palabras). Sugerencia: actualizar tambi\'en el final del p\'arrafo de estructura, que todav\'ia habla de ``a comparison of execution times for different temporal orders''.]}}
+The Conclusions have been rewritten and reduced to half of their original length; they now summarize the main analytical and numerical results and the open questions.
+{\color{red}[Sugerencia: actualizar el final del p\'arrafo de estructura de la introducci\'on, que todav\'ia habla de ``a comparison of execution times for different temporal orders''.]}}
 
 \item Some important conclusions or well-known mathematical formulas should be supported with references, so that readers can understand the origin of these conclusions.
  \par\smallskip\textbf{Page 6:} Section~2.1, Young's inequality, including the displayed identity

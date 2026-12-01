@@ -1258,37 +1258,47 @@ The high-order schemes are considerably more efficient than the Strang splitting
 
 
 \section{Conclusions}
-The present work provides a comprehensive analytical and numerical investigation of the interaction of multiple laser beams in nematic liquid crystals within a clear and carefully controlled framework.
+{\color{blue}
+We have studied, analytically and numerically, the interaction of several incoherent laser beams in nematic liquid crystals.
 
-From the analytical perspective, this work extends the existence theory of stationary solitary waves in nematic liquid crystals from the single-beam case ($N=1$), previously established in \cite{Borgna2014}, to configurations involving multiple interacting beams. 
-In addition, our results provide a sharper characterization of the threshold governing the existence and non-existence regimes for stationary solutions. In particular, we remove the gap that remained in previous analyses{\color{blue}: the two regimes are separated by a single critical power $P_{0}$, and only the critical case $P=P_{0}$ remains open}. This refined threshold contributes to a clearer understanding of the transition between propagation and non-existence of stationary multi-beam configurations.
+On the analytical side, we have extended the existence theory of stationary solitary waves from the single-beam case \cite{Panayotaros2014} to several interacting beams. Moreover, we remove the gap that remained in previous analyses: the existence and non-existence regimes are separated by a single critical power $P_{0}$, which is proportional to $q$ and independent of $\nu$, and only the critical case $P = P_{0}$ remains open.
 
-We also present efficient and accurate numerical methods for computing the ground state and dynamics of interacting beams in nematic liquid crystals. Our approach
-combines the sine pseudo spectral method for spatial discretization with a fourth-order time-splitting technique. To determine the ground state, we utilize a
-gradient descent method that reformulates the problem as a parabolic equation. To prevent negative (or complex) time steps, we implement integrators based on
-weighted averages of approximate solutions derived from Lie-Trotter methods with several time steps.
+On the numerical side, we have combined a sine pseudospectral discretization with time-splitting schemes of arbitrary order based on extrapolation, which use only positive time steps, as required by the irreversible gradient flow used to compute stationary states. The nonlocal model is decomposed into subproblems that are solved exactly, so no inner iterations are needed. The experiments confirm the expected temporal order and the spectral convergence in space (\Cref{tab:L_h,tab:order,tab: space}), and show that, at equal accuracy, the high-order schemes require much less computing time than the Strang splitting (\Cref{fig: work_precision}); their total work grows quadratically with the order, but the execution time grows approximately linearly when the groups of Lie--Trotter approximations are computed in parallel. The simulations agree with known features of the model, such as the instability of vortices in the local regime, their stability in the nonlocal regime, and the shadow beams induced by interacting beams.
 
+Several questions remain open. The convergence of the gradient flow to a stationary state is only assessed numerically, through the stationary residual. Future work will study the dynamical stability of the computed stationary states under the evolution \eqref{eq: evol}, and the possibility of stabilizing vortices, in particular those of high topological charge, by adding a Gaussian beam.}
 
-The numerical results show a low computational cost and high accuracy, indicating that the proposed methodology is not only effective for this context but also
-adaptable to other types of evolution problems and the search for stationary states. 
-Overall, {\color{blue}\Cref{tab:L_h,tab:order,tab: space} and \Cref{fig: work_precision}} show that, for the beam interaction
-problem in nematic liquid crystals considered in this work, the proposed time
-integration schemes achieve the expected temporal accuracy while maintaining a
-favorable accuracy--cost balance.
-For this specific model and parameter regime, high-order schemes provide an
-efficient approach for time-dependent simulations, {\color{blue}since at equal accuracy they require much less computing time than the Strang splitting. Their total work grows quadratically with the order, but the execution time grows approximately linearly when the groups of Lie--Trotter approximations are computed in parallel.}
-These results support the use of high-order time integration methods for the
-numerical study of beam interactions in nematic liquid crystals over the
-integration times considered here.
-
-Although the analytical results developed in this work are formulated in a general spatial dimension $N$, the numerical experiments have been restricted to two-dimensional configurations. This choice is mainly motivated by the need for clear visualization of beam interactions and by computational efficiency, which allows us to explore the qualitative behavior of solutions in a controlled setting. Nevertheless, the theoretical framework and the numerical methodology are not intrinsically limited to two dimensions and can be extended to higher-dimensional settings without conceptual modifications.
-
-Within this perspective, several research directions arise in a direct manner. Fully three-dimensional propagation may exhibit qualitatively new behaviors driven by additional geometric degrees of freedom, for example, vortex-type structures. 
-In particular, future work will focus on analyzing the time evolution of the numerically computed stationary states in order to verify whether they preserve their structural properties under dynamical perturbations. This will provide additional insight into the robustness and dynamical stability of the stationary configurations obtained through the proposed scheme.
- 
-Furthermore, given the intrinsic instability typically associated with vortex solutions that appear specially for high topological charge, we plan to investigate numerically the possibility of stabilizing such structures by introducing an additional Gaussian-type beam. This approach may offer a mechanism to counterbalance the natural destabilizing effects and to sustain vortex configurations within a controlled framework.
-
-Addressing these scenarios would broaden the range of physical applicability while providing a deeper assessment of the robustness and generality of the theoretical and numerical framework introduced here, and constitutes a central objective of our ongoing research program.
+% [Propuesta: Conclusiones condensadas (Reviewer 3, punto 1; Reviewer 1, punto 6; Reviewer 2, M12). Versi\'on anterior, para comparar o restaurar:]
+%The present work provides a comprehensive analytical and numerical investigation of the interaction of multiple laser beams in nematic liquid crystals within a clear and carefully controlled framework.
+%
+%From the analytical perspective, this work extends the existence theory of stationary solitary waves in nematic liquid crystals from the single-beam case ($N=1$), previously established in \cite{Borgna2014}, to configurations involving multiple interacting beams. 
+%In addition, our results provide a sharper characterization of the threshold governing the existence and non-existence regimes for stationary solutions. In particular, we remove the gap that remained in previous analyses{\color{blue}: the two regimes are separated by a single critical power $P_{0}$, and only the critical case $P=P_{0}$ remains open}. This refined threshold contributes to a clearer understanding of the transition between propagation and non-existence of stationary multi-beam configurations.
+%
+%We also present efficient and accurate numerical methods for computing the ground state and dynamics of interacting beams in nematic liquid crystals. Our approach
+%combines the sine pseudo spectral method for spatial discretization with a fourth-order time-splitting technique. To determine the ground state, we utilize a
+%gradient descent method that reformulates the problem as a parabolic equation. To prevent negative (or complex) time steps, we implement integrators based on
+%weighted averages of approximate solutions derived from Lie-Trotter methods with several time steps.
+%
+%
+%The numerical results show a low computational cost and high accuracy, indicating that the proposed methodology is not only effective for this context but also
+%adaptable to other types of evolution problems and the search for stationary states. 
+%Overall, {\color{blue}\Cref{tab:L_h,tab:order,tab: space} and \Cref{fig: work_precision}} show that, for the beam interaction
+%problem in nematic liquid crystals considered in this work, the proposed time
+%integration schemes achieve the expected temporal accuracy while maintaining a
+%favorable accuracy--cost balance.
+%For this specific model and parameter regime, high-order schemes provide an
+%efficient approach for time-dependent simulations, {\color{blue}since at equal accuracy they require much less computing time than the Strang splitting. Their total work grows quadratically with the order, but the execution time grows approximately linearly when the groups of Lie--Trotter approximations are computed in parallel.}
+%These results support the use of high-order time integration methods for the
+%numerical study of beam interactions in nematic liquid crystals over the
+%integration times considered here.
+%
+%Although the analytical results developed in this work are formulated in a general spatial dimension $N$, the numerical experiments have been restricted to two-dimensional configurations. This choice is mainly motivated by the need for clear visualization of beam interactions and by computational efficiency, which allows us to explore the qualitative behavior of solutions in a controlled setting. Nevertheless, the theoretical framework and the numerical methodology are not intrinsically limited to two dimensions and can be extended to higher-dimensional settings without conceptual modifications.
+%
+%Within this perspective, several research directions arise in a direct manner. Fully three-dimensional propagation may exhibit qualitatively new behaviors driven by additional geometric degrees of freedom, for example, vortex-type structures. 
+%In particular, future work will focus on analyzing the time evolution of the numerically computed stationary states in order to verify whether they preserve their structural properties under dynamical perturbations. This will provide additional insight into the robustness and dynamical stability of the stationary configurations obtained through the proposed scheme.
+%
+%Furthermore, given the intrinsic instability typically associated with vortex solutions that appear specially for high topological charge, we plan to investigate numerically the possibility of stabilizing such structures by introducing an additional Gaussian-type beam. This approach may offer a mechanism to counterbalance the natural destabilizing effects and to sustain vortex configurations within a controlled framework.
+%
+%Addressing these scenarios would broaden the range of physical applicability while providing a deeper assessment of the robustness and generality of the theoretical and numerical framework introduced here, and constitutes a central objective of our ongoing research program.
 
 \section*{Declaration of competing interest}
 The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this article.

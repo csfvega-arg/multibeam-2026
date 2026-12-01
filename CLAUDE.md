@@ -413,16 +413,16 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
   - Costo unificado en el abstract, la introducción y las conclusiones: a igual precisión, mucho más eficientes que Strang; trabajo cuadrático y tiempo aproximadamente lineal en paralelo.
   - 5.1.3: parámetros de dos haces.
 
-### Sección 6
+### Sección 6 (hecho el 01/12/2026, en azul)
 
-- **Línea ~1150:** `\cite{Borgna2014}` para el caso $N=1$ debe ser `Panayotaros2014`.
-- **Condensar** (Reviewer 3, punto 1): tiene ~590 palabras; se puede llevar a unas 250.
-- **"ground state":** aparece dos veces; evitarlo (Reviewer 1, punto 6).
-- **"fourth-order":** los esquemas son de orden arbitrario.
-- **"general spatial dimension $N$"** (línea ~1172):
-  - es falso: el análisis es en $\mathbb R^2$ (Ladyzhenskaya es propia de 2D);
-  - choca con $N$ = número de haces (M12);
-  - hay que reescribir ese párrafo.
+- **Conclusiones reescritas y condensadas**: de 622 a 303 palabras (Reviewer 3, punto 1). La versión anterior quedó comentada con `%` debajo, para comparar o restaurar.
+- Lo que se corrigió:
+  - la cita del caso $N=1$ pasó de `Borgna2014`, que es sobre métodos de splitting y no sobre existencia, a `Panayotaros2014`;
+  - ya no aparece "ground state" (Reviewer 1, punto 6); se dice que la convergencia del flujo solo se evalúa numéricamente;
+  - "fourth-order" pasó a "of arbitrary order";
+  - se quitó el párrafo de la "general spatial dimension $N$" (M12), que era falso, y con él la frase sobre propagación tridimensional.
+- Se mantiene "we remove the gap" con el agregado de que solo el caso crítico sigue abierto. También se mantienen el costo (trabajo cuadrático, tiempo lineal en paralelo) y las referencias a los Cuadros 1–3 y a la Fig. 13.
+- Trabajo futuro: estabilidad dinámica de los estados estacionarios calculados y estabilización de vórtices con un haz gaussiano adicional.
 
 ---
 
@@ -434,18 +434,17 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
   - Lo que depende de algo pendiente está en **rojo** (`{\color{red} ...}`), con una nota en castellano entre corchetes para las autoras. Hay que borrar esas notas antes de enviar.
 - **Partes en rojo:**
   - Reviewer 1, punto 2: comparación con métodos recientes de alto orden (faltan las referencias y el párrafo en el artículo).
-  - Reviewer 1, punto 6: quitar "ground state" de las Conclusiones.
   - Reviewer 1, punto 8: aviso del $\varphi$ a la mitad en las Figs. 2–3 y 7–8 (depende de la opción (A)/(B) y de regenerar las figuras).
   - Reviewer 1, punto 9: el estudio de modos es para $a=\sqrt2$ (opción A).
   - Reviewer 1, punto 10: respuesta propuesta sobre experimentos; falta que la decidan las autoras.
-  - Reviewer 2, general 2 (longitud): el artículo pasó solo de 40 a 36 páginas.
+  - Reviewer 2, general 2 (longitud): el artículo pasó solo de 40 a 35 páginas.
   - M1–M2: las afiliaciones están comentadas.
-  - M12: "general spatial dimension $N$" en las Conclusiones.
   - M13 y Reviewer 3, punto 4: formato de las referencias.
-  - Reviewer 3, punto 1: condensar las Conclusiones.
+  - Reviewer 3, punto 1: solo queda en rojo la sugerencia de actualizar el párrafo de estructura de la introducción.
 - **Longitud** (palabras separadas por espacios, fórmulas incluidas; mismo método que el ~11 240 de antes):
   - original: 11 228, 40 páginas;
   - actual (28/11): 10 830, 37 páginas (−3.5 %). Desde el 30/11, sin la figura de los modos y con la 5.1.1 resumida: 36 páginas.
+  - actual (01/12), con las Conclusiones condensadas: 10 169, 35 páginas (−9.4 % en palabras, −12.5 % en páginas).
   - Por partes: las Secciones 1–3 con el abstract pasaron de 7231 a 4496 (−38 %); las Secciones 4–6, de 3942 a 6279 (+59 %), por lo que pidió el Reviewer 1.
   - Para acercarse al 20–30 % pedido: condensar las Conclusiones y pasar material de la Sección 5 a un apéndice o a material suplementario.
 - **Página citada por los referís:** coincide con la de la compilación del original (40 páginas): "radius stabilizes" en la p. 33, "dimension $N$" en la p. 38 y $M$ en la p. 26.
