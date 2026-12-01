@@ -438,7 +438,7 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
 ## Carta de respuesta (`CAMWA_comentarios_referis_actualizado.tex`)
 
 - **Estado al 28/11/2026:** están redactadas las 37 respuestas. Compila sin errores (12 páginas).
-  - Las de Reviewer 1, ítem 3, y Reviewer 2, ítem (3), son anteriores y no se tocaron.
+  - Las de Reviewer 1, ítem 3, y Reviewer 2, ítem (3), se reescribieron el 01/12/2026 (en magenta) con el resultado nuevo sobre $P_0$.
   - Las respuestas citan la numeración de la versión revisada actual (por ejemplo, Prop. 3.2, Obs. 3.2(b), ec. (16), (25), Subsección 4.3, Algoritmos 1–2, Figs. 12 (residuo) y 13 (error vs. tiempo), Cuadro 3). Si cambia la numeración, hay que revisarlas. El 30/11/2026 se renumeraron las figuras porque se quitó la de los modos.
   - Lo que depende de algo pendiente está en **rojo** (`{\color{red} ...}`), con una nota en castellano entre corchetes para las autoras. Hay que borrar esas notas antes de enviar.
 - **Partes en rojo:**
