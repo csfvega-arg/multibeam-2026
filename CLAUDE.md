@@ -432,7 +432,7 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
   - Ya se volvió a $R=20$ en la 5.1.1. Orden 12 y $h=0.01$, confirmados.
   - Para regenerar con (A): `unstable_vortex_511.jl` con `R = 20.0` y `a = sqrt(2)`. El `evol` de `ModuleEvolutionOneBeam.jl` usa `tsm6_p`: para orden 12, cambiar a `tsm12_p`. Las imágenes van a coincidir con las actuales hasta $z\approx3$ (salvo la escala de colores, dividida por $\sqrt2$). La partición tardía depende del redondeo.
   - El estudio de perturbaciones para $a=\sqrt2$ ya está en el texto. Si se elige (B), rehacerlo con los datos de $a=2$.
-- **Dos haces (5.1.3), la misma decisión (A)/(B):**
+- **(Histórico; ya resuelto con la opción A el 03/12/2026) Dos haces (5.1.3), la misma decisión (A)/(B):**
   - **(A), aplicada en azul:** el pie dice $a_1=a_2=3/\sqrt2$ y el texto da los parámetros ($[-25,25]^2$, $255\times255$ puntos, orden 12, $h=0.04$). Falta regenerar las Figs. `fig: two_beams` y `fig: PyHtwo` con el módulo correcto y $a=3/\sqrt2$: las imágenes son iguales salvo la escala de colores (dividida por $\sqrt2$); las variaciones relativas de $\mathcal P$ y $\mathcal H$ no cambian.
   - **(B):** mantener $a=3$ y rehacer las figuras; la dinámica cambia (ver arriba).
 - **Error en `ModuleEvolution.jl`:** el `dst` usa un buffer global (`DSTP.U`), así que los `tsm*_p` con más de un hilo se pisan el buffer y dan NaN. `dos_haces.jl` lo reemplaza por una versión que reserva su propio buffer. Avisar a las autoras: si corrieron con varios hilos, ese módulo no sirve tal cual.
