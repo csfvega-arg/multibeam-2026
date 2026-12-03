@@ -14,6 +14,7 @@
 \renewcommand{\algorithmicrequire}{\textbf{Input:}}
 \usepackage{cleveref}
 \usepackage{color}
+\definecolor{verde}{rgb}{0,0.5,0}
 \usepackage{booktabs}
 \usepackage{siunitx}
 %\usepackage{enumitem}
@@ -107,7 +108,7 @@
   %postcode={C1428EGA}, city={Buenos Aires}, state={CABA}, country={Argentina}}
 
 \begin{abstract}
-We study a coupled nonlinear Schr\"odinger--elliptic system modeling the interaction of multiple incoherent laser beams in nematic liquid crystals. Analytically, we extend the existence theory for stationary solitary waves from the single-beam to the multi-beam case: {\color{magenta}we prove that energy minimizers exist if and only if the power exceeds a critical value $P_{0}$, which we determine explicitly in terms of the physical parameters and the critical power of the cubic Schr\"odinger equation}. Numerically, we combine a sine pseudospectral discretization with high-order time-splitting schemes based on extrapolation, which use only positive time steps. Their convergence is known in a general framework; here we provide a decomposition of the nonlocal model into exactly solvable subproblems and use a constrained gradient flow to compute stationary states. Numerical experiments on multi-beam interactions and vortex solutions confirm {\color{blue}the expected temporal convergence and show that, at equal accuracy, the high-order schemes are much more efficient than the Strang splitting; their work grows quadratically with the order and can be largely parallelized}.
+We study a coupled nonlinear Schr\"odinger--elliptic system modeling the interaction of multiple incoherent laser beams in nematic liquid crystals. Analytically, we extend the existence theory for stationary solitary waves from the single-beam to the multi-beam case: {\color{magenta}we prove that energy minimizers exist if and only if the power exceeds a critical value $P_{0}$, which we determine explicitly in terms of the physical parameters and of the ground state of $\Delta Q - Q + Q^{3} = 0$ in $\mathbb{R}^{2}$}. Numerically, we combine a sine pseudospectral discretization with high-order time-splitting schemes based on extrapolation, which use only positive time steps. Their convergence is known in a general framework; here we provide a decomposition of the nonlocal model into exactly solvable subproblems and use a constrained gradient flow to compute stationary states. Numerical experiments on multi-beam interactions and vortex solutions confirm {\color{blue}the expected temporal convergence and show that, at equal accuracy, the high-order schemes are much more efficient than the Strang splitting; their work grows quadratically with the order and can be largely parallelized}.
 \end{abstract}
 
 
@@ -139,7 +140,7 @@ Nematicons are often called solitons in the optics literature, but they do not i
 
 In this paper we present new results on the propagation and interaction of multiple solitary waves in NLC. On the analytical side, we extend to configurations with multiple beams the existence result for stationary solutions established in \cite{Panayotaros2014} for $N=1$, and we {\color{magenta}determine explicitly the threshold power $P_{0}$ separating the existence and non-existence regimes, closing the gap left by previous works: minimizers exist if and only if $P > P_{0}$}. On the numerical side, we discretize the original system \eqref{eq: evol} directly, without predefined trial solutions, combining the discrete sine transform with time-splitting schemes. Stationary states are computed through a gradient flow, whose parabolic and irreversible nature is a difficulty: standard high-order splitting schemes require negative time steps \cite{Goldman1996}, which may cause instabilities or loss of accuracy. We therefore use splitting schemes combined with extrapolation techniques, which yield high-order integrators with positive time steps only. {\color{blue}Their convergence for irreversible problems was established in a general framework in \cite{Deleo2016}; the contribution of this work is their adaptation to the present nonlocal model. The material response couples all beams through a nonlocal elliptic equation; in the gradient flow it becomes a dynamical variable, and the power constraint introduces an additional nonlocal term. We decompose the system so that every subproblem is solved exactly in time: the linear parts are diagonal in the sine basis, the nonlinear parts are integrated in closed form at each grid point, and the constraint reduces to a scalar equation. Thus no inner iterations or auxiliary integrators are needed, and the temporal accuracy is determined only by the splitting and the extrapolation.} The resulting methods can be constructed with arbitrarily high order, their computational cost grows quadratically (rather than exponentially) with the order{\color{blue}, and their execution time grows linearly} when they are implemented in parallel; unlike classical splitting methods, they do not guarantee exact conservation of a perturbed Hamiltonian, although a good approximation of the analytical Hamiltonian is observed in the numerical examples. Finally, we present simulations of multi-beam interactions and vortex-type solutions, and we analyze the {\color{blue}accuracy} and computational cost of the schemes, showing that{\color{blue}, at equal accuracy, the higher-order methods are considerably more efficient than the Strang splitting}. The results agree with known qualitative features of the model, and the methodology can be adapted to other nonlocal nonlinear systems with similar structure.
 
-The structure of this paper is as follows: \Cref{sec: preliminaries} introduces the necessary preliminaries. \Cref{sec: framework} establishes global well-posedness and conserved quantities (\Cref{th: well_posedness}), the existence of a threshold below which no stationary solutions exist (\Cref{pr: ground_state}), and the well-posedness of the associated parabolic system (\Cref{pr: well_posedness_parabolic}). \Cref{sec: numerical} describes the numerical method, and \Cref{sec: examples} presents numerical examples, including a convergence analysis in the time step and a comparison of execution times for different temporal orders.
+The structure of this paper is as follows: \Cref{sec: preliminaries} introduces the necessary preliminaries. \Cref{sec: framework} establishes global well-posedness and conserved quantities (\Cref{th: well_posedness}), {\color{verde}the existence of minimizers if and only if the power exceeds an explicit threshold} (\Cref{pr: ground_state}), and the well-posedness of the associated parabolic system (\Cref{pr: well_posedness_parabolic}). \Cref{sec: numerical} describes the numerical method, and \Cref{sec: examples} presents numerical examples, including {\color{verde}a study of the temporal and spatial accuracy and a comparison of the computational cost of the schemes at equal accuracy}.
 
 \section{Preliminaries and Notation}
 \label{sec: preliminaries}
@@ -326,7 +327,7 @@ The next proposition contains the main analytical result of this section.
 \begin{align*}
 \|v\|_{L^{4}}^{4} \le \frac{2}{\|Q\|^{2}}\, \|v\|^{2}\, \|\nabla v\|^{2}, \qquad v \in H^{1}(\mathbb{R}^{2}),
 \end{align*}
-with equality for $v=Q$. Multiplying the equation of $Q$ by $Q$ and integrating, $\|\nabla Q\|^2+\|Q\|^2=\|Q\|_{L^4}^4$; together with the equality case, this gives $\|\nabla Q\|^2=\|Q\|^2=\frac12\|Q\|_{L^4}^4$.}
+with equality for $v=Q$. Multiplying the equation of $Q$ by $Q$ and integrating, $\|\nabla Q\|^2+\|Q\|^2=\|Q\|_{L^4}^4$; together with the equality case, this gives $\|\nabla Q\|^2=\|Q\|^2=\frac12\|Q\|_{L^4}^4$; numerically, $\|Q\|^{2} \approx 11.70$.}
 
 %and, by the Pohozaev identities, $\|\nabla Q\|^{2} = \|Q\|^{2} = \frac{1}{2}\|Q\|_{L^{4}}^{4}$; numerically, $\|Q\|^{2} \approx 11.70$.}
 % Let $C_{L}$ be the constant in $\|v\|_{L^{4}}^{2} \le C_{L} \|v\|\,\|\nabla v\|$, which follows from \eqref{eq: Ladyzhenskaya}.
@@ -709,7 +710,9 @@ The linear problem is solved using spectral techniques with the Discrete Sine Tr
 & = -\frac{\mathbf{i}}{2} \sigma_{j} \theta^{2} (\lambda^{2} + \mu^{2}) \widehat{u}_{j;\lambda,\mu},
 \end{align*}
 with the solution {\color{blue}over a step of length $h$} given by
-$\widehat{u}_{j;\lambda,\mu}(\zeta + {\color{blue}h}) = e^{-\frac{\mathbf{i}}{2} \sigma_{j} \theta^{2} (\lambda^{2} + \mu^{2}) {\color{blue}h}} \, \widehat{u}_{j;\lambda,\mu}(\zeta)$.
+\begin{align*}
+\widehat{u}_{j;\lambda,\mu}(\zeta + {\color{blue}h}) = e^{-\frac{\mathbf{i}}{2} \sigma_{j} \theta^{2} (\lambda^{2} + \mu^{2}) {\color{blue}h}} \, \widehat{u}_{j;\lambda,\mu}(\zeta).
+\end{align*}
 We define the diagonal matrix $\Lambda_{\lambda,\mu}(\eta) = e^{-\eta \lambda^{2}} \delta_{\lambda,\mu}$ so that
 $\widehat{u}_{j}(\zeta + {\color{blue}h})
 = \Lambda\left(\tfrac{\mathbf{i}}{2} \sigma_{j} \theta^{2} {\color{blue}h}\right) \widehat{u}_{j}(\zeta)
@@ -794,7 +797,9 @@ However, we use TSM again by decomposing the {\color{blue}nonlinear} subproblem 
  \right.
 \end{align*}
 Problem $B_{1}$ can be solved analytically {\color{blue}using that}
-$\epsilon_{l,m}(t) =  \varphi^{2}_{l,m}(t) - \frac{1}{2}\sum_{j = 1}^{N}|v_{j;l,m}(t)|^{2}$
+\begin{align*}
+\epsilon_{l,m}(t) =  \varphi^{2}_{l,m}(t) - \frac{1}{2}\sum_{j = 1}^{N}|v_{j;l,m}(t)|^{2}
+\end{align*}
 is a constant of motion. Indeed, by {\color{blue}differentiating} $\epsilon_{l,m}(t)$ and using the differential equations we have
 \begin{align*}
  \frac{\partial \epsilon_{l,m}}{\partial t} = 2 \varphi_{l,m} \frac{\partial \varphi_{l,m}}{\partial t}
@@ -1063,7 +1068,7 @@ these properties. {\color{blue}The computational domain is $[-20,20]^{2}$ with $
 and $\mathcal{J}(v,\varphi)$.
 The profiles of $|v|$ and $\varphi$ are shown in \Cref{fig: v_vs_r}. In \Cref{fig: density_map}, we present a density map of $v$
 for $t = 0,16$.
-{\color{blue}The convergence of the flow is assessed through the stationary residual $\mathcal{R}(t)$ of \Cref{re: grad_flow}, shown in \Cref{fig: residual} for three time steps. For $h = 0.005$ the residual decreases by four orders of magnitude, from $\mathcal{R}(0) \approx 3.9 \times 10^{2}$ to $\mathcal{R}(16) \approx 4.2 \times 10^{-2}$. For larger time steps it stops decreasing at a level that grows with $h$ (about $0.26$ for $h = 0.01$ and $1.6$ for $h = 0.02$), so that the stationary state of the discrete scheme differs from that of \eqref{eq: grad_desc} by a time-discretization error; the values of $\mathcal{J}(16)$ obtained with the three time steps agree to within $3 \times 10^{-5}$. The spatial discretization error is much smaller: for $t \ge 0.5$, the values of $\mathcal{J}$, $\mathcal{R}$ and $r_{x}$ computed with $L = 256$ differ from those obtained with $L = 128$ by less than $2 \times 10^{-5}$ in relative terms.}
+{\color{blue}The convergence of the flow is assessed through the stationary residual $\mathcal{R}(t)$ of \Cref{re: grad_flow}, shown in \Cref{fig: residual} for three time steps. {\color{verde}For $h = 0.005$, after an initial transient ($t \lesssim 1$) caused by the non-smooth initial datum $\varphi_{0} = c|v_{0}|$, in which $\mathcal{R}$ decreases from $3.9 \times 10^{2}$ to about $0.8$, the residual decays exponentially, $\mathcal{R}(t) \approx C e^{-0.2t}$ for $2 \le t \le 16$, down to $\mathcal{R}(16) \approx 4.2 \times 10^{-2}$. For larger time steps the residual does not tend to zero: for $h = 0.01$ it stays at about $0.26$ from $t \approx 12$ on, and for $h = 0.02$, after a minimum of about $1.6$ at $t \approx 1$, it increases slowly up to $3.4$ at $t = 16$. Since this level grows with $h$, the stationary state of the discrete scheme differs from that of \eqref{eq: grad_desc} by a time-discretization error; the values of $\mathcal{J}(v,\varphi)|_{t=16}$ obtained with the three time steps agree to within $3 \times 10^{-5}$.} The spatial discretization error is much smaller: for $t \ge 0.5$, the values of $\mathcal{J}$, $\mathcal{R}$ and $r_{x}$ computed with $L = 256$ differ from those obtained with $L = 128$ by less than $2 \times 10^{-5}$ in relative terms.}
 
 \begin{figure}[ht]
  \centering
@@ -1295,7 +1300,7 @@ The high-order schemes are considerably more efficient than the Strang splitting
 {\color{blue}
 We have studied, analytically and numerically, the interaction of several incoherent laser beams in nematic liquid crystals.
 
-On the analytical side, we have extended the existence theory of stationary solitary waves from the single-beam case \cite{Panayotaros2014} to several interacting beams. Moreover, we remove the gap that remained in previous analyses: {\color{magenta}minimizers exist if and only if $P > P_{0}$, where $P_{0}$ is given explicitly in terms of $q$, the coefficients $\sigma_{j}$ and $\gamma_{j}$, and the critical power of the cubic Schr\"odinger equation, and does not depend on $\nu$}.
+On the analytical side, we have extended the existence theory of stationary solitary waves from the single-beam case \cite{Panayotaros2014} to several interacting beams. Moreover, we remove the gap that remained in previous analyses: {\color{magenta}minimizers exist if and only if $P > P_{0}$, where $P_{0}$ is given explicitly in terms of $q$, the coefficients $\sigma_{j}$ and $\gamma_{j}$, and the ground state of $\Delta Q - Q + Q^{3} = 0$ in $\mathbb{R}^{2}$, and does not depend on $\nu$}.
 
 On the numerical side, we have combined a sine pseudospectral discretization with time-splitting schemes of arbitrary order based on extrapolation, which use only positive time steps, as required by the irreversible gradient flow used to compute stationary states. The nonlocal model is decomposed into subproblems that are solved exactly, so no inner iterations are needed. The experiments confirm the expected temporal order and the spectral convergence in space (\Cref{tab:L_h,tab:order,tab: space}), and show that, at equal accuracy, the high-order schemes require much less computing time than the Strang splitting (\Cref{fig: work_precision}); their total work grows quadratically with the order, but the execution time grows approximately linearly when the groups of Lie--Trotter approximations are computed in parallel. The simulations agree with known features of the model, such as the instability of vortices in the local regime, their stability in the nonlocal regime, and the shadow beams induced by interacting beams.
 

@@ -128,6 +128,21 @@ Este archivo resume el trabajo hecho en conversaciones anteriores. Las respuesta
     - el párrafo de estructura habla de "no stationary solutions" y de "execution times";
     - en las Secciones 4.1 y 4.2 hay dos fórmulas en línea que se salen del margen (45 pt y 35 pt);
     - siguen pendientes las afiliaciones (las Figs. 2 y 7 se terminaron el 03/12/2026).
+- **Cambios del 03/12/2026, pedidos por la autora sobre la revisión final:**
+  - **En magenta:**
+    - el abstract y las Conclusiones dicen "the ground state of $\Delta Q-Q+Q^3=0$ in $\mathbb R^2$" en lugar de "the critical power of the cubic Schrödinger equation";
+    - volvió "numerically, $\|Q\|^2\approx11.70$".
+  - **En verde oscuro** (`\definecolor{verde}{rgb}{0,0.5,0}` en el preámbulo; color nuevo de esta ronda):
+    - párrafo del residuo de la 5.2, reescrito sin simulaciones nuevas: transitorio, decaimiento $\approx Ce^{-0.2t}$ con $h=0.005$, ≈0.26 con $h=0.01$, mínimo 1.6 y subida hasta 3.4 con $h=0.02$;
+    - $\mathcal J(v,\varphi)|_{t=16}$ en lugar de $\mathcal J(16)$;
+    - párrafo de estructura de la introducción ("existence of minimizers if and only if…" y "study of the temporal and spatial accuracy and a comparison of the computational cost… at equal accuracy").
+  - **Sin color (solo formato):** las fórmulas de $\widehat u_{j;\lambda,\mu}(\zeta+h)$ (4.1) y de $\epsilon_{l,m}$ (4.2) pasaron a ecuación aparte (`align*`, sin número). Ya no hay desbordes de 45 y 35 pt. El artículo tiene 35 páginas.
+  - **Afiliaciones:** las arreglan las autoras.
+  - **Carta:**
+    - Reviewer 1, punto 2: respuesta nueva que explica por qué no se hace la comparación sistemática. Cita a Goldman–Kaper 1996, Hansen–Ostermann (BIT 49, 2009), Castella–Chartier–Descombes–Vilmart (BIT 49, 2009), Bao–Jaksch–Markowich (JCP 187, 2003) y Bao–Du (SISC 25, 2004); los datos de las cuatro últimas se verificaron por búsqueda web.
+    - Reviewer 1, punto 6: residuo actualizado.
+    - Reviewer 3, punto 1: estructura actualizada.
+    - Longitud: 40 → 35 páginas.
 - **Novedad numérica:** va como párrafo en azul en la introducción. Dice tres cosas:
   - la convergencia ya está en Deleo2016;
   - el modelo no local trae dificultades propias;
@@ -461,12 +476,10 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
   - Las respuestas citan la numeración de la versión revisada actual (por ejemplo, Prop. 3.2, Obs. 3.2(b), ec. (16), (25), Subsección 4.3, Algoritmos 1–2, Figs. 12 (residuo) y 13 (error vs. tiempo), Cuadro 3). Si cambia la numeración, hay que revisarlas. El 30/11/2026 se renumeraron las figuras porque se quitó la de los modos.
   - Lo que depende de algo pendiente está en **rojo** (`{\color{red} ...}`), con una nota en castellano entre corchetes para las autoras. Hay que borrar esas notas antes de enviar.
 - **Partes en rojo:**
-  - Reviewer 1, punto 2: comparación con métodos recientes de alto orden (faltan las referencias y el párrafo en el artículo).
   - Reviewer 1, punto 10: respuesta propuesta sobre experimentos; falta que la decidan las autoras.
-  - Reviewer 2, general 2 (longitud): el artículo pasó solo de 40 a 34 páginas.
+  - Reviewer 2, general 2 (longitud): el artículo pasó solo de 40 a 35 páginas.
   - M1–M2: las afiliaciones están comentadas.
   - M13 y Reviewer 3, punto 4: formato de las referencias.
-  - Reviewer 3, punto 1: solo queda en rojo la sugerencia de actualizar el párrafo de estructura de la introducción.
 - **Longitud** (palabras separadas por espacios, fórmulas incluidas; mismo método que el ~11 240 de antes):
   - original: 11 228, 40 páginas;
   - actual (28/11): 10 830, 37 páginas (−3.5 %). Desde el 30/11, sin la figura de los modos y con la 5.1.1 resumida: 36 páginas.
