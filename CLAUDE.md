@@ -130,7 +130,7 @@ Este archivo resume el trabajo hecho en conversaciones anteriores. Las respuesta
     - siguen pendientes las afiliaciones (las Figs. 2 y 7 se terminaron el 03/12/2026).
 - **Cambios del 03/12/2026, pedidos por la autora sobre la revisión final:**
   - **En magenta:**
-    - el abstract y las Conclusiones dicen "the ground state of $\Delta Q-Q+Q^3=0$ in $\mathbb R^2$" en lugar de "the critical power of the cubic Schrödinger equation";
+    - las Conclusiones dicen "the ground state of $\Delta Q-Q+Q^3=0$ in $\mathbb R^2$" en lugar de "the critical power of the cubic Schrödinger equation". En el abstract, a pedido de la autora (03/12/2026), quedó solo "which we determine explicitly in terms of the physical parameters", sin mencionar $Q$ (unas 160 palabras);
     - volvió "numerically, $\|Q\|^2\approx11.70$".
   - **En verde oscuro** (`\definecolor{verde}{rgb}{0,0.5,0}` en el preámbulo; color nuevo de esta ronda):
     - párrafo del residuo de la 5.2, reescrito sin simulaciones nuevas: transitorio, decaimiento $\approx Ce^{-0.2t}$ con $h=0.005$, ≈0.26 con $h=0.01$, mínimo 1.6 y subida hasta 3.4 con $h=0.02$;
