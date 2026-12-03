@@ -116,6 +116,18 @@ Este archivo resume el trabajo hecho en conversaciones anteriores. Las respuesta
   - **Carta (magenta):** reescritas las respuestas al Reviewer 1, ítem 3, y al Reviewer 2, ítem (3). También se ajustaron la viñeta analítica del punto 2 del Reviewer 1, el comentario general 1 y el ítem (5) del Reviewer 2.
   - Se mantienen "closing the gap" y "we remove the gap". **Verificar** que la descripción de los trabajos previos (Panayotaros–Marchant 2014; Borgna et al. 2018) en la respuesta al ítem 3 sea exacta, y que ninguno de ellos ya haya identificado el umbral con la masa de Townes.
   - **Color:** el texto de este resultado va en magenta (`{\color{magenta} ...}`), para distinguirlo de los demás cambios en azul. El preámbulo carga `color`, que trae magenta.
+- **Versión de la autora del 01/12/2026** (`BRS_CMA_rev_1_12_26.tex`, subida tal cual como `BRS_CMA_rev.tex` el 03/12/2026):
+  - sacó "(the Townes profile)" y el valor $\|Q\|^2\approx11.70$ del texto;
+  - reemplazó Pohozaev por el caso de igualdad de Weinstein más la identidad que sale de multiplicar la ecuación de $Q$ por $Q$;
+  - acortó la Observación 3.1: queda que $P_0$ es proporcional a $q$, no depende de $\nu$ y vale ≈2.93; se fue la interpretación como límite local.
+  - La carta se ajustó igual: ya no dice "Townes profile" ni atribuye el límite local a la Observación 3.1. Compila; 34 páginas; la numeración no cambió.
+  - **Comentarios de la revisión final (03/12/2026), sin aplicar:**
+    - el abstract y las Conclusiones hablan de "the critical power of the cubic Schrödinger equation", pero el texto ya no lo explica;
+    - la Observación 3.1 da $P_0\approx2.93$ sin dar $\|Q\|^2$;
+    - el párrafo del residuo en la 5.2 tiene dos frases inexactas ("four orders of magnitude" y "1.6 for $h=0.02$");
+    - el párrafo de estructura habla de "no stationary solutions" y de "execution times";
+    - en las Secciones 4.1 y 4.2 hay dos fórmulas en línea que se salen del margen (45 pt y 35 pt);
+    - siguen pendientes las afiliaciones y las Figs. 2–3 y 7–8.
 - **Novedad numérica:** va como párrafo en azul en la introducción. Dice tres cosas:
   - la convergencia ya está en Deleo2016;
   - el modelo no local trae dificultades propias;

@@ -322,11 +322,13 @@ Since $\|\varphi\|_{H^{1}}^{2} \le C\,\mathcal{I}(\varphi)$, the result follows 
 %\end{proof}
 
 The next proposition contains the main analytical result of this section.
-{\color{magenta}Let $Q$ be the ground state of $\Delta Q - Q + Q^{3} = 0$ in $\mathbb{R}^{2}$ (the Townes profile), which is positive and radial. By \cite{Weinstein1983}, the best constant in \eqref{eq: Ladyzhenskaya} is given by
+{\color{magenta}Let $Q$ be the ground state of $\Delta Q - Q + Q^{3} = 0$ in $\mathbb{R}^{2}$, which is positive and radial. By \cite{Weinstein1983}, the best constant in \eqref{eq: Ladyzhenskaya} is given by
 \begin{align*}
 \|v\|_{L^{4}}^{4} \le \frac{2}{\|Q\|^{2}}\, \|v\|^{2}\, \|\nabla v\|^{2}, \qquad v \in H^{1}(\mathbb{R}^{2}),
 \end{align*}
-and, by the Pohozaev identities, $\|\nabla Q\|^{2} = \|Q\|^{2} = \frac{1}{2}\|Q\|_{L^{4}}^{4}$; numerically, $\|Q\|^{2} \approx 11.70$.}
+with equality for $v=Q$. Multiplying the equation of $Q$ by $Q$ and integrating, $\|\nabla Q\|^2+\|Q\|^2=\|Q\|_{L^4}^4$; together with the equality case, this gives $\|\nabla Q\|^2=\|Q\|^2=\frac12\|Q\|_{L^4}^4$.}
+
+%and, by the Pohozaev identities, $\|\nabla Q\|^{2} = \|Q\|^{2} = \frac{1}{2}\|Q\|_{L^{4}}^{4}$; numerically, $\|Q\|^{2} \approx 11.70$.}
 % Let $C_{L}$ be the constant in $\|v\|_{L^{4}}^{2} \le C_{L} \|v\|\,\|\nabla v\|$, which follows from \eqref{eq: Ladyzhenskaya}.
 
 \begin{proposition}
@@ -418,7 +420,7 @@ so $\lambda = 1$, $(v,\varphi) \in S_{P}$ and $\mathcal{J}(v,\varphi) = I_{P}$.
 
 
 \begin{remark}[Dependence of $P_{0}$ on the parameters]
-{\color{magenta}By \Cref{pr: ground_state}, $P_{0}$ is proportional to $q$, independent of $\nu$, and depends on the beams only through $\min_{j}\sigma_{j}/\gamma_{j}^{2}$; for instance, $P_{0} \approx 2.93$ for $\sigma_{j} = \gamma_{j} = 1$ and $q = 2$. Since $0 < \widehat{G}_{\nu,q} \le \widehat{G}_{\nu,q}(0) = 1/q$, the nonlocal term satisfies $\int \Phi(v)\, w(v)\, d\mathbf{r} < \|w(v)\|^{2}/q$ for $v \neq 0$, and the ratio between both sides tends to $1$ when the beam is spread out, as in the proof of \Cref{pr: ground_state}. Thus, for $N = 1$, $P_{0}$ is the critical power of the cubic Schr\"odinger equation obtained in the local limit $\nu \to 0$, in which $\Phi(v) = w(v)/q$; the nonlocal response does not change the threshold.}
+{\color{magenta}By \Cref{pr: ground_state}, $P_{0}$ is proportional to $q$, independent of $\nu$, and depends on the beams only through $\min_{j}\sigma_{j}/\gamma_{j}^{2}$; for instance, $P_{0} \approx 2.93$ for $\sigma_{j} = \gamma_{j} = 1$ and $q = 2$. }
 \end{remark}
 
 % [Propuesta en magenta: la observaci\'on de escala se reemplaza por la anterior. Versi\'on anterior:]
@@ -1239,7 +1241,7 @@ $60$ & $1.5 \times 10^{-3}$ & $1.7 \times 10^{-5}$ & $2.6 \times 10^{-4}$ \\
 
 The high-order schemes are considerably more efficient than the Strang splitting. With 4 threads, an error of about $10^{-6}$ requires $5$ s with the Strang splitting and at most $0.5$ s with the schemes of order $4$ to $12$, and an error of $10^{-8}$ requires at most $1$ s with the schemes of order $6$ to $16$, against about $60$ s (extrapolated) for the Strang splitting. For errors of about $10^{-11}$, the schemes of order $8$ and $12$ are the most efficient; the scheme of order $16$ does not improve on them, because of its larger number of evaluations and because its weights amplify round-off errors ($2 \sum_{i} |c_{i}| \approx 119$). The conclusions are the same with 1 thread (\Cref{fig: work_precision}(b)). The speed-up obtained with 4 threads is $1.4$, $1.9$ and $2.2$ for $p = 4$, $6$ and $8$, close to the ideal value $(k+1)/2$ that follows from \Cref{ss: implementation}, and $2.5$ and $2.2$ for $p = 12$ and $16$, for which there are more groups than threads.}
 
-% [Propuesta: el cuadro de costo a paso fijo y el cociente rho se reemplazan por fig: work_precision, que compara a igual precisión (Reviewer 1, punto 5). Para restaurarlos, descomentar.]
+% [Propuesta: el cuadro de costo a paso fijo y el cociente rho se reemplazan por fig: work_precision, que compara a igual precisiï¿½n (Reviewer 1, punto 5). Para restaurarlos, descomentar.]
 %To assess the computational cost of high-order time integration schemes, we fix
 %the spatial resolution to $L = 128$ and the time step to $h = 0.01$, and measure
 %the execution time for schemes of different temporal orders.
