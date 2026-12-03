@@ -47,3 +47,14 @@ julia -t 2 dos_haces.jl 256 25 0.04 200 12 gauss dos_R25 mitad
   series de `evolucion.jl` (corridas con $a=\sqrt2$, $\nu=0.5$, $\beta=2.5$, $R=25$, $L=256$, orden 6, $h=0.01$, $z\le14$;
   variantes con $L=384$, $h=0.005$, $R=37.5$; perturbaciones $10^{-3}\cos m\vartheta$ y $10^{-5}\cos 2\vartheta$) y `modos.tex`
   (pgfplots) arma la figura.
+- `figura_escala/`: Figs. 2 y 7 (opción A, 03/12/2026). Los paneles originales se calcularon con $\varphi$ a la mitad, lo que equivale al modelo (1) con $a=\sqrt2$ y $a_1=a_2=3/\sqrt2$ y con $|u|$ multiplicado por $\sqrt2$.
+  - `extraer.py` toma de cada PDF original la imagen y la barra de 256 colores, asigna a cada píxel su nivel de color y estima el máximo de la escala por la posición de los números. Calibra con los paneles en $z=0$, cuyos máximos se conocen exactamente.
+  - `rehacer.jl` vuelve a dibujar cada panel con Plots/GR con la escala dividida por $\sqrt2$.
+  - La imagen queda igual (diferencia máxima de 3/255 por canal); solo cambian los números de la barra.
+  - Los originales están en el commit `5cfcca6`.
+
+```bash
+for n in beams_05_0 beams_05_28 beams_05_30 beams_05_104 beams_05_108 beams_05_120 beam2_1_0 beam2_1_100 beam2_1_200; do git show 5cfcca6:graphics/$n.pdf > originales/$n.pdf; done
+python3 figura_escala/extraer.py originales datos
+julia figura_escala/rehacer.jl datos salida
+```

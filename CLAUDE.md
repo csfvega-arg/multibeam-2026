@@ -127,7 +127,7 @@ Este archivo resume el trabajo hecho en conversaciones anteriores. Las respuesta
     - el párrafo del residuo en la 5.2 tiene dos frases inexactas ("four orders of magnitude" y "1.6 for $h=0.02$");
     - el párrafo de estructura habla de "no stationary solutions" y de "execution times";
     - en las Secciones 4.1 y 4.2 hay dos fórmulas en línea que se salen del margen (45 pt y 35 pt);
-    - siguen pendientes las afiliaciones y las Figs. 2–3 y 7–8.
+    - siguen pendientes las afiliaciones (las Figs. 2 y 7 se terminaron el 03/12/2026).
 - **Novedad numérica:** va como párrafo en azul en la introducción. Dice tres cosas:
   - la convergencia ya está en Deleo2016;
   - el modelo no local trae dificultades propias;
@@ -419,7 +419,14 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
 
 ### Sección 5
 
-- **Decisión de las autoras sobre la Fig. 2 (5.1.1).** Opciones:
+- **Opción (A) elegida y terminada el 03/12/2026 (Figs. 2 y 7).**
+  - Los nueve paneles se volvieron a dibujar con la escala de colores dividida por $\sqrt2$; la imagen es la misma. Scripts en `programas/revision/figura_escala/`; los originales están en el commit `5cfcca6`.
+  - Máximos de las escalas originales → nuevos:
+    - Fig. 2: 2.14→1.52, 8.73→6.17, 14.37→10.16, 7.14→5.05, 10.56→7.47, 12.94→9.15;
+    - Fig. 7: 3.00→2.12, 2.66→1.88, 2.04→1.44.
+  - Las Figs. 3 y 8 (variaciones relativas) no cambian.
+  - En la carta, los puntos 8 y 9 del Reviewer 1 ya no están en rojo.
+- **(Histórico) Decisión de las autoras sobre la Fig. 2 (5.1.1).** Opciones:
   - **(A) recomendada:** mantener el caso de la figura y corregir $a=2\to a=\sqrt2$ en el texto y en el pie. Volver a hacer las Figs. 2–3 con `unstable_vortex_511.jl` ($R=20$, módulo correcto, $a=\sqrt2$). Las imágenes actuales coinciden con las de ese caso salvo el factor $\sqrt2$ en la escala de colores.
   - **(B):** mantener $a=2$ y rehacer las figuras. Cambia la dinámica: colapso en 1.7 y partición en 5.5.
   - Ya se volvió a $R=20$ en la 5.1.1. Orden 12 y $h=0.01$, confirmados.
@@ -455,8 +462,6 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
   - Lo que depende de algo pendiente está en **rojo** (`{\color{red} ...}`), con una nota en castellano entre corchetes para las autoras. Hay que borrar esas notas antes de enviar.
 - **Partes en rojo:**
   - Reviewer 1, punto 2: comparación con métodos recientes de alto orden (faltan las referencias y el párrafo en el artículo).
-  - Reviewer 1, punto 8: aviso del $\varphi$ a la mitad en las Figs. 2–3 y 7–8 (depende de la opción (A)/(B) y de regenerar las figuras).
-  - Reviewer 1, punto 9: el estudio de modos es para $a=\sqrt2$ (opción A).
   - Reviewer 1, punto 10: respuesta propuesta sobre experimentos; falta que la decidan las autoras.
   - Reviewer 2, general 2 (longitud): el artículo pasó solo de 40 a 34 páginas.
   - M1–M2: las afiliaciones están comentadas.
