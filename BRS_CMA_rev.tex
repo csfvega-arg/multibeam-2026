@@ -1128,13 +1128,7 @@ E(L,h)=\frac{\|u_{L,h} - u_{\mathrm{ref}}\|_{L^{2}(\mathbb{R}^{2})}}%
 {\|u_{\mathrm{ref}}\|_{L^{2}(\mathbb{R}^{2})}}.
 \end{align*}
 
-Time integration was performed using a numerical scheme of order $p = 4$ {\color{blue}up to $z = 5$}.
-For each spatial resolution $L$ listed in Table~\ref{tab:L_h}, all computations
-were carried out on the same spatial grid, while the time step $h$ was varied
-across the columns in order to investigate the influence of the temporal
-discretization and for $u_{\mathrm{ref}}$ the time step was $h=0.01$ in all cases.
-Errors were evaluated using the relative $L^{2}$-norm with respect to the
-reference solution.
+{\color{verde}We use the scheme of order $p = 4$ up to $z = 5$; for each $L$ in \Cref{tab:L_h}, the time step $h$ varies across the columns, and $u_{\mathrm{ref}}$ is computed with $h = 0.01$.}
 
 \begin{table}[ht]
 \centering
@@ -1164,13 +1158,7 @@ As shown in Table~\ref{tab:L_h}, for each fixed spatial resolution $L$ the error
 decreases rapidly as the time step $h$ is refined.
 {\color{blue}Since the reference solution is computed on the same spatial grid, $E(L,h)$ measures only the temporal error. Its values are essentially independent of $L$, which shows that the temporal accuracy of the scheme is not affected by the spatial resolution.}
 
-Assuming that the error behaves asymptotically as
-\begin{align*}
-E(L,h) \sim C(L)\, h^{p},
-\end{align*}
-the observed order of convergence is computed from successive time steps in order
-to eliminate the unknown error constant and to capture the local asymptotic
-regime:
+{\color{verde}Assuming that $E(L,h) \sim C(L)\, h^{p}$, the observed order of convergence is computed from successive time steps as}
 \begin{align*}
 p_{i} = \frac{\log\!\left(E(L,h_{i})/E(L,h_{i+1})\right)}%
 {\log(h_{i}/h_{i+1})}.
@@ -1198,11 +1186,7 @@ p_{i} = \frac{\log\!\left(E(L,h_{i})/E(L,h_{i+1})\right)}%
 Observed temporal order of convergence $p$ for different spatial resolutions $L$.}
 \end{table}
 
-The observed orders reported in Table~\ref{tab:order} show that the method
-consistently achieves fourth-order convergence in time for all spatial
-resolutions considered.
-This confirms that the expected temporal accuracy is recovered and that the
-numerical results lie within the asymptotic convergence regime.
+{\color{verde}The observed orders in \Cref{tab:order} are close to $4$ for all $L$, so the expected temporal order is recovered and the computations lie in the asymptotic regime.}
 
 {\color{blue}To measure the spatial error, we compute the solution on $[-40,40]^{2}$ with $L = 64$, $128$, $256$ and $512$, using the scheme of order $12$ with $h = 0.05$ up to $z = 5$, so that the temporal error is negligible. The solutions are evaluated on a uniform grid of $201 \times 201$ points covering the whole domain, by means of their expansions in the basis $\psi_{\lambda,\mu}$ (\Cref{se: DST}), and compared with the solution for $L = 512$. The relative $L^{2}$-errors of $u$ at $z = 5$ are reported in \Cref{tab: space}(a): the error decays spectrally with $L$, and $L = 128$ already gives an error of order $10^{-8}$.
 

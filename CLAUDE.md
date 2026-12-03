@@ -138,6 +138,11 @@ Este archivo resume el trabajo hecho en conversaciones anteriores. Las respuesta
     - párrafo de estructura de la introducción ("existence of minimizers if and only if…" y "study of the temporal and spatial accuracy and a comparison of the computational cost… at equal accuracy").
   - **Sin color (solo formato):** las fórmulas de $\widehat u_{j;\lambda,\mu}(\zeta+h)$ (4.1) y de $\epsilon_{l,m}$ (4.2) pasaron a ecuación aparte (`align*`, sin número). Ya no hay desbordes de 45 y 35 pt. El artículo tiene 35 páginas.
   - **Afiliaciones:** las arreglan las autoras.
+  - **De vuelta a 34 páginas (03/12/2026, en verde):** se condensaron tres pasajes del texto original de la 5.3:
+    - la descripción del experimento del Cuadro 1;
+    - la ecuación aparte $E\sim C(L)h^p$, que pasó al texto;
+    - las dos frases posteriores al Cuadro 2.
+  - Sin cambios de contenido. La carta dice ahora "40 to 34 pages".
   - **Carta:**
     - Reviewer 1, punto 2: respuesta nueva que explica por qué no se hace la comparación sistemática. Cita a Goldman–Kaper 1996, Hansen–Ostermann (BIT 49, 2009), Castella–Chartier–Descombes–Vilmart (BIT 49, 2009), Bao–Jaksch–Markowich (JCP 187, 2003) y Bao–Du (SISC 25, 2004); los datos de las cuatro últimas se verificaron por búsqueda web.
     - Reviewer 1, punto 6: residuo actualizado.
@@ -477,7 +482,7 @@ Los números de línea son de `BRS_CMA_rev.tex` y aproximados.
   - Lo que depende de algo pendiente está en **rojo** (`{\color{red} ...}`), con una nota en castellano entre corchetes para las autoras. Hay que borrar esas notas antes de enviar.
 - **Partes en rojo:**
   - Reviewer 1, punto 10: respuesta propuesta sobre experimentos; falta que la decidan las autoras.
-  - Reviewer 2, general 2 (longitud): el artículo pasó solo de 40 a 35 páginas.
+  - Reviewer 2, general 2 (longitud): el artículo pasó solo de 40 a 34 páginas.
   - M1–M2: las afiliaciones están comentadas.
   - M13 y Reviewer 3, punto 4: formato de las referencias.
 - **Longitud** (palabras separadas por espacios, fórmulas incluidas; mismo método que el ~11 240 de antes):
