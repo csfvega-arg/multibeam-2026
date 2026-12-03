@@ -30,7 +30,10 @@ Este archivo resume el trabajo hecho en conversaciones anteriores. Las respuesta
 
 - **Manuscrito:** clase `elsarticle`, codificación **latin-1** (`\usepackage[latin1]{inputenc}`). Leer y escribir el `.tex` como latin-1, no como UTF-8.
 - **Carta de respuesta:** está en **UTF-8** (`\usepackage[utf8]{inputenc}`).
-- **Marcado de cambios:** los cambios propuestos se marcan en azul con `{\color{blue} ...}`.
+- **Marcado de cambios:** los cambios propuestos se marcaban en azul con `{\color{blue} ...}` (magenta para el resultado sobre $P_0$; verde oscuro para la ronda del 03/12).
+  - **El 03/12/2026, a pedido de la autora, se pasó todo el artículo a negro:** se quitaron los 122 `\color{...}` fuera de comentarios (las llaves quedaron) y el `\definecolor{verde}`. El texto es idéntico; cambian levemente algunos cortes de línea y sigue en 34 páginas.
+  - **La versión marcada (con colores) es la del commit `e0617d8`**; sirve para generar la copia con cambios resaltados que suelen pedir las revistas.
+  - Si hay cambios nuevos, conviene marcarlos de nuevo con color, salvo que la autora diga otra cosa.
   - **No usar** `\textcolor{...}{...}` para bloques con varios párrafos: no admite líneas en blanco y ya causó un error de compilación.
 - **LaTeX de la autora:** su instalación es de 2017 (`siunitx` v2.7g). Por eso se propusieron tablas sin `siunitx`, con la macro `\newcommand{\sci}[2]{$#1\times 10^{#2}$}`. **Todavía no se aplicó:** los cuadros siguen usando columnas `S`.
 - **Al hacer cambios:**
